@@ -54,10 +54,50 @@ jobs:
 
   printmanagement:
     name: 中间层测试（npm test + e2e）
+    if: ${{ inputs.run_tests }}
     runs-on: windows-latest
-    timeout-minutes: 360
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bin
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: 启动打印服务（Spooler）
+        shell: cmd
+        run: sc config Spooler start= auto & net start Spooler & sc query Spooler
+      - name: 添加两台假打印机 PM-FakeZebra、PM-FakePDF
+        shell: cmd
+        working-directory: PrintManagement
+        run: call scripts\test-printers-install.bat /q
+      - name: 安装依赖
+        shell: cmd
+        working-directory: PrintManagement
+        run: npm ci
+      - name: npm test
+        id: unit
+        shell: cmd
+        working-directory: PrintManagement
+        timeout-minutes: 30
+        run: npm test
+      - name: e2e（本机 Chrome）
+        if: ${{ inputs.run_e2e && (success() || steps.unit.conclusion == 'failure') }}
+        shell: cmd
+        working-directory: PrintManagement
+        timeout-minutes: 40
+        run: npx playwright test --trace off
+
+  testenv:
+    name: 测试环境（trycloudflare）
+    if: ${{ inputs.tunnel_minutes != '0' }}
+    runs-on: windows-latest
+    timeout-minutes: 345
     permissions:
-      contents: write   # 只用来把测试环境的地址推到 tunnel 分支
+      contents: write   # 只用来把加密后的测试环境地址推到 tunnel 分支
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,19 +122,7 @@ jobs:
         shell: cmd
         working-directory: PrintManagement
         run: npm ci
-      - name: npm test
-        id: unit
-        if: ${{ inputs.run_tests }}
-        shell: cmd
-        working-directory: PrintManagement
-        run: npm test
-      - name: e2e（本机 Chrome）
-        if: ${{ inputs.run_tests && inputs.run_e2e && (success() || steps.unit.conclusion == 'failure') }}
-        shell: cmd
-        working-directory: PrintManagement
-        run: npx playwright test --trace off
       - name: 开测试环境（trycloudflare，地址推到 tunnel 分支）
-        if: ${{ always() && inputs.tunnel_minutes != '0' }}
         shell: cmd
         env:
           GITHUB_TOKEN: ${{ github.token }}
