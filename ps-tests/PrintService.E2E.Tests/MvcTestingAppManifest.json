@@ -1,0 +1,9 @@
+{
+  "FakeDevice, Version=0.1.18.0, Culture=neutral, PublicKeyToken=null": "~",
+  "FakeSnmpAgent, Version=0.1.18.0, Culture=neutral, PublicKeyToken=null": "~",
+  "PrinterProbing, Version=0.1.18.0, Culture=neutral, PublicKeyToken=null": "~",
+  "PrintService, Version=0.1.18.0, Culture=neutral, PublicKeyToken=null": "~",
+  "PrintService.Jobs, Version=0.1.18.0, Culture=neutral, PublicKeyToken=null": "~",
+  "PrintService.Monitoring, Version=0.1.18.0, Culture=neutral, PublicKeyToken=null": "~",
+  "PrintService.PdfWorker, Version=0.1.18.0, Culture=neutral, PublicKeyToken=null": "~"
+}

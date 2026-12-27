@@ -1,0 +1,244 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0/win-x64",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {},
+    ".NETCoreApp,Version=v10.0/win-x64": {
+      "PrintService/0.1.18": {
+        "dependencies": {
+          "Microsoft.Extensions.Hosting.WindowsServices": "10.0.13",
+          "PrintService.Jobs": "0.1.18",
+          "PrintService.Monitoring": "0.1.18",
+          "PrintService.PdfWorker": "0.1.18",
+          "PrinterProbing": "0.1.18",
+          "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.19041.57"
+        },
+        "runtime": {
+          "PrintService.dll": {}
+        }
+      },
+      "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.57": {
+        "runtime": {
+          "Microsoft.Windows.SDK.NET.dll": {
+            "assemblyVersion": "10.0.19041.38",
+            "fileVersion": "10.0.19041.55"
+          },
+          "WinRT.Runtime.dll": {
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.48161"
+          }
+        }
+      },
+      "Microsoft.Data.Sqlite/10.0.13": {
+        "dependencies": {
+          "Microsoft.Data.Sqlite.Core": "10.0.13",
+          "SQLitePCLRaw.bundle_e_sqlite3": "2.1.13",
+          "SQLitePCLRaw.core": "2.1.13"
+        }
+      },
+      "Microsoft.Data.Sqlite.Core/10.0.13": {
+        "dependencies": {
+          "SQLitePCLRaw.core": "2.1.13"
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.Data.Sqlite.dll": {
+            "assemblyVersion": "10.0.13.0",
+            "fileVersion": "10.0.1326.50504"
+          }
+        }
+      },
+      "Microsoft.Extensions.Hosting.WindowsServices/10.0.13": {
+        "dependencies": {
+          "System.ServiceProcess.ServiceController": "10.0.13"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Hosting.WindowsServices.dll": {
+            "assemblyVersion": "10.0.0.13",
+            "fileVersion": "10.0.1326.50504"
+          }
+        }
+      },
+      "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
+        "dependencies": {
+          "SQLitePCLRaw.lib.e_sqlite3": "2.1.13",
+          "SQLitePCLRaw.provider.e_sqlite3": "2.1.13"
+        },
+        "runtime": {
+          "lib/netstandard2.0/SQLitePCLRaw.batteries_v2.dll": {
+            "assemblyVersion": "2.1.13.3146",
+            "fileVersion": "2.1.13.3146"
+          }
+        }
+      },
+      "SQLitePCLRaw.core/2.1.13": {
+        "runtime": {
+          "lib/netstandard2.0/SQLitePCLRaw.core.dll": {
+            "assemblyVersion": "2.1.13.3146",
+            "fileVersion": "2.1.13.3146"
+          }
+        }
+      },
+      "SQLitePCLRaw.lib.e_sqlite3/2.1.13": {
+        "native": {
+          "runtimes/win-x64/native/e_sqlite3.dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "SQLitePCLRaw.provider.e_sqlite3/2.1.13": {
+        "dependencies": {
+          "SQLitePCLRaw.core": "2.1.13"
+        },
+        "runtime": {
+          "lib/net6.0-windows7.0/SQLitePCLRaw.provider.e_sqlite3.dll": {
+            "assemblyVersion": "2.1.13.3146",
+            "fileVersion": "2.1.13.3146"
+          }
+        }
+      },
+      "System.ServiceProcess.ServiceController/10.0.13": {
+        "runtime": {
+          "runtimes/win/lib/net10.0/System.ServiceProcess.ServiceController.dll": {
+            "assemblyVersion": "10.0.0.13",
+            "fileVersion": "10.0.1326.50504"
+          }
+        }
+      },
+      "PrinterProbing/0.1.18": {
+        "runtime": {
+          "PrinterProbing.dll": {
+            "assemblyVersion": "0.1.18.0",
+            "fileVersion": "0.1.18.0"
+          }
+        }
+      },
+      "PrintService.Jobs/0.1.18": {
+        "dependencies": {
+          "Microsoft.Data.Sqlite": "10.0.13",
+          "PrinterProbing": "0.1.18",
+          "System.ServiceProcess.ServiceController": "10.0.13"
+        },
+        "runtime": {
+          "PrintService.Jobs.dll": {
+            "assemblyVersion": "0.1.18.0",
+            "fileVersion": "0.1.18.0"
+          }
+        }
+      },
+      "PrintService.Monitoring/0.1.18": {
+        "dependencies": {
+          "PrinterProbing": "0.1.18",
+          "System.ServiceProcess.ServiceController": "10.0.13"
+        },
+        "runtime": {
+          "PrintService.Monitoring.dll": {
+            "assemblyVersion": "0.1.18.0",
+            "fileVersion": "0.1.18.0"
+          }
+        }
+      },
+      "PrintService.PdfWorker/0.1.18": {
+        "dependencies": {
+          "PrinterProbing": "0.1.18"
+        },
+        "runtime": {
+          "PrintService.PdfWorker.dll": {
+            "assemblyVersion": "0.1.18.0",
+            "fileVersion": "0.1.18.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PrintService/0.1.18": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.57": {
+      "type": "runtimepack",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Data.Sqlite/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-w37nz3WFmDtRfXxWEwIXX2OgqDRiwhD1JGbFwfpFCF8GkCrV/yO6Y2JF5058J2RGoI2sCcdn02wrk0yEcekWcw==",
+      "path": "microsoft.data.sqlite/10.0.13",
+      "hashPath": "microsoft.data.sqlite.10.0.13.nupkg.sha512"
+    },
+    "Microsoft.Data.Sqlite.Core/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Gge8XsSCOwcbkbdmt2UDAe6kIv9Q0vA6yb3wsTStjjexaMFLTWfc/1gH4kbhJ+zWiXRTRA4lG2sOQNVfir204w==",
+      "path": "microsoft.data.sqlite.core/10.0.13",
+      "hashPath": "microsoft.data.sqlite.core.10.0.13.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Hosting.WindowsServices/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-sk3VNcYEmgwYGPF4ze/112jpaeDKSsKGhmEZ8IlhOR8F6JT+1DYaZUb14jobVXiKhuXWIKcYXV7mkSPeA4dc3g==",
+      "path": "microsoft.extensions.hosting.windowsservices/10.0.13",
+      "hashPath": "microsoft.extensions.hosting.windowsservices.10.0.13.nupkg.sha512"
+    },
+    "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NlDixlC7uHmo+ojXRgkNvN0tQtVGpLDZ3x2OpgNj+G07VHh5cXSszFDrAiC4BpUiPwkcaeuQkMV9WQ123xVtmQ==",
+      "path": "sqlitepclraw.bundle_e_sqlite3/2.1.13",
+      "hashPath": "sqlitepclraw.bundle_e_sqlite3.2.1.13.nupkg.sha512"
+    },
+    "SQLitePCLRaw.core/2.1.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-2joofoinuHBFs0nMX3nKuXgxpXryRkCOdM2Ua6HBqQLLy6IW+5f28ZI+HAvMyF8vG7XfNz/lwfBfE6V4juru8Q==",
+      "path": "sqlitepclraw.core/2.1.13",
+      "hashPath": "sqlitepclraw.core.2.1.13.nupkg.sha512"
+    },
+    "SQLitePCLRaw.lib.e_sqlite3/2.1.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-D2UAuiGxFYBqeRXjjjGgvJ5UQifzn6wefmSqeKU7XcNGKLbJRP6X7kcPZ6opOBJGdCIlgbSxTvDpBbLvsN594A==",
+      "path": "sqlitepclraw.lib.e_sqlite3/2.1.13",
+      "hashPath": "sqlitepclraw.lib.e_sqlite3.2.1.13.nupkg.sha512"
+    },
+    "SQLitePCLRaw.provider.e_sqlite3/2.1.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZU60dSqoSNRe49KcQDUmOVgdRtjITOssVXFtiISs+zJXDI4D2Sndwpn2NOtzDQNPu0ZAvpoLPQ+GLKv6iEZn8Q==",
+      "path": "sqlitepclraw.provider.e_sqlite3/2.1.13",
+      "hashPath": "sqlitepclraw.provider.e_sqlite3.2.1.13.nupkg.sha512"
+    },
+    "System.ServiceProcess.ServiceController/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0Zh/U/1+hy1MCxx1BTikJi4L5o1Ys6VhB8PKlTNOB4/n2d6ua2+TuoD6T7xN9RV0uiOGod575pQrUSTXg+aYGQ==",
+      "path": "system.serviceprocess.servicecontroller/10.0.13",
+      "hashPath": "system.serviceprocess.servicecontroller.10.0.13.nupkg.sha512"
+    },
+    "PrinterProbing/0.1.18": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PrintService.Jobs/0.1.18": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PrintService.Monitoring/0.1.18": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PrintService.PdfWorker/0.1.18": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

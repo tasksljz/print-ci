@@ -1,0 +1,1669 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PrinterProbing</name>
+    </assembly>
+    <members>
+        <member name="T:PrinterProbing.Json.UtcTime">
+            <summary>
+            对外 JSON 的时间格式（API.md §0）：ISO 8601 UTC，毫秒精度，<c>Z</c> 结尾，如 <c>2026-10-21T08:30:00.123Z</c>。
+            打印任务与打印机监控共用，全服务只有这一种。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Json.UtcDateTimeOffsetConverter">
+            <summary><see cref="T:PrinterProbing.Json.UtcTime"/> 的 System.Text.Json 转换器；读取接受任何 ISO 8601 写法。</summary>
+        </member>
+        <member name="T:PrinterProbing.Pdf.PdfWorkerProtocol">
+            <summary>
+            PrintService 与 PDF 子进程（<c>PrintService.exe --pdf-worker</c>，代码在 PrintService.PdfWorker）之间的协议：子进程的 stdin / stdout，一问一答，小端二进制（BinaryWriter）。
+            请求 = 操作码 + 参数；应答 = <see cref="F:PrinterProbing.Pdf.PdfWorkerProtocol.Ok"/> + 结果，或 <see cref="F:PrinterProbing.Pdf.PdfWorkerProtocol.Error"/> + 错误码（string）+ 消息（string）。
+            子进程一次只开一个文档；stdin 关闭即退出。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Pdf.PdfWorkerProtocol.Argument">
+            <summary>以子进程模式启动 PrintService.exe 的命令行参数。</summary>
+        </member>
+        <member name="F:PrinterProbing.Pdf.PdfWorkerProtocol.Open">
+            <summary>int 长度 + PDF 字节 → int 页数。已开的文档先关闭。</summary>
+        </member>
+        <member name="F:PrinterProbing.Pdf.PdfWorkerProtocol.PageSize">
+            <summary>int 页号（0 起）→ double 宽、double 高（DIP，1/96 英寸，即 PdfPage.Size）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Pdf.PdfWorkerProtocol.Render">
+            <summary>
+            int 页号、int 宽、int 高（像素）、bool 是否只渲染一块 [+ double x、y、宽、高（DIP，显示方向）]
+            → int 长度 + BGRA（宽 × 高 × 4，自上而下，白底不透明，已按请求尺寸重采样）。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Pdf.PdfWorkerProtocol.Close">
+            <summary>关闭当前文档 → 无结果。</summary>
+        </member>
+        <member name="F:PrinterProbing.Pdf.PdfWorkerProtocol.InvalidPdf">
+            <summary>错误码：PDF 无法解析。</summary>
+        </member>
+        <member name="F:PrinterProbing.Pdf.PdfWorkerProtocol.RenderFailed">
+            <summary>错误码：其他渲染错误。</summary>
+        </member>
+        <member name="T:PrinterProbing.Ports.PortType">
+            <summary>端口类型（API.md §2.2 <c>port.type</c>）。</summary>
+        </member>
+        <member name="T:PrinterProbing.Ports.PortAddress">
+            <summary>端口类型识别与设备地址解析。只处理已经读出来的字符串，不读注册表、不发网络请求。</summary>
+        </member>
+        <member name="M:PrinterProbing.Ports.PortAddress.Classify(System.String,System.String)">
+            <summary>
+            按端口监视器名（<c>PORT_INFO_2.pMonitorName</c>）识别端口类型；监视器名缺失时按端口名惯例推断。
+            打印池的端口名是逗号分隔列表，取第一个。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Ports.PortAddress.FromTcpMonitor(System.String,System.String)">
+            <summary>
+            Standard TCP/IP 端口注册表值（<c>Monitors\Standard TCP/IP Port\Ports\&lt;port&gt;</c>）→ 设备地址。
+            按 IP 配置的端口只有 <c>IPAddress</c>，按主机名配置的只有 <c>HostName</c>；都为空返回 null。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Ports.PortAddress.TryParseWsdLocation(System.String,System.String@)">
+            <summary>
+            WSD 设备 PnP 节点的 <c>LocationInformation</c>（如 <c>http://192.168.1.20:80/WebServices/Device</c>）→ 主机地址。
+            可能是空格分隔的多个 URL，取第一个能解析的 http/https 地址；IPv6 去掉方括号。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Ports.PortAddress.FirstPortName(System.String)">
+            <summary>打印池端口名是逗号分隔列表（如 <c>USB001,USB002</c>），返回第一个；空返回空串。</summary>
+        </member>
+        <member name="M:PrinterProbing.Ports.PortAddress.IsFileLike(System.String)">
+            <summary>输出到文件的本地端口：<c>FILE:</c>、<c>PORTPROMPT:</c>（如 Microsoft Print to PDF）、文件路径。</summary>
+        </member>
+        <member name="M:PrinterProbing.Ports.PortAddress.UsbPortPattern">
+            <remarks>
+            Pattern:<br/>
+            <code>^USB\\d+$</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase | RegexOptions.CultureInvariant</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match if at the beginning of the string.<br/>
+            ○ Match a character in the set [Uu].<br/>
+            ○ Match a character in the set [Ss].<br/>
+            ○ Match a character in the set [Bb].<br/>
+            ○ Match a Unicode digit atomically at least once.<br/>
+            ○ Match if at the end of the string or if before an ending newline.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PrinterProbing.Ports.PortAddress.LocalPortPattern">
+            <remarks>
+            Pattern:<br/>
+            <code>^(LPT\\d+|COM\\d+|NUL):?$</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase | RegexOptions.CultureInvariant</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match if at the beginning of the string.<br/>
+            ○ 1st capture group.<br/>
+                ○ Match with 3 alternative expressions.<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Ll].<br/>
+                        ○ Match a character in the set [Pp].<br/>
+                        ○ Match a character in the set [Tt].<br/>
+                        ○ Match a Unicode digit atomically at least once.<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Cc].<br/>
+                        ○ Match a character in the set [Oo].<br/>
+                        ○ Match a character in the set [Mm].<br/>
+                        ○ Match a Unicode digit atomically at least once.<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Nn].<br/>
+                        ○ Match a character in the set [Uu].<br/>
+                        ○ Match a character in the set [Ll].<br/>
+            ○ Match ':' atomically, optionally.<br/>
+            ○ Match if at the end of the string or if before an ending newline.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="T:PrinterProbing.Ports.UsbDeviceId">
+            <summary>
+            USB 打印设备标识：从设备实例路径（<c>USB\VID_0A5F&amp;PID_0181\D8J225302248</c>）或设备接口符号链接名
+            （<c>##?#USB#VID_0A5F&amp;PID_0181#D8J225302248#{28d78fad-…}</c>）解析 VID、PID、序列号。只解析字符串，不读注册表。
+            </summary>
+            <param name="Vid">厂商 id（4 位十六进制，大写）。</param>
+            <param name="Pid">产品 id（4 位十六进制，大写）。</param>
+            <param name="Serial">
+            设备自带的序列号；Windows 为无序列号设备生成的实例 id（含 <c>&amp;</c>，如 <c>6&amp;1a2b3c&amp;0&amp;1</c>）
+            与复合设备的接口节点（<c>MI_xx</c>）不是序列号，为 null。
+            </param>
+        </member>
+        <member name="M:PrinterProbing.Ports.UsbDeviceId.#ctor(System.String,System.String,System.String)">
+            <summary>
+            USB 打印设备标识：从设备实例路径（<c>USB\VID_0A5F&amp;PID_0181\D8J225302248</c>）或设备接口符号链接名
+            （<c>##?#USB#VID_0A5F&amp;PID_0181#D8J225302248#{28d78fad-…}</c>）解析 VID、PID、序列号。只解析字符串，不读注册表。
+            </summary>
+            <param name="Vid">厂商 id（4 位十六进制，大写）。</param>
+            <param name="Pid">产品 id（4 位十六进制，大写）。</param>
+            <param name="Serial">
+            设备自带的序列号；Windows 为无序列号设备生成的实例 id（含 <c>&amp;</c>，如 <c>6&amp;1a2b3c&amp;0&amp;1</c>）
+            与复合设备的接口节点（<c>MI_xx</c>）不是序列号，为 null。
+            </param>
+        </member>
+        <member name="P:PrinterProbing.Ports.UsbDeviceId.Vid">
+            <summary>厂商 id（4 位十六进制，大写）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Ports.UsbDeviceId.Pid">
+            <summary>产品 id（4 位十六进制，大写）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Ports.UsbDeviceId.Serial">
+            <summary>
+            设备自带的序列号；Windows 为无序列号设备生成的实例 id（含 <c>&amp;</c>，如 <c>6&amp;1a2b3c&amp;0&amp;1</c>）
+            与复合设备的接口节点（<c>MI_xx</c>）不是序列号，为 null。
+            </summary>
+        </member>
+        <member name="P:PrinterProbing.Ports.UsbDeviceId.IsUnique">
+            <summary>可作为设备级指纹：有真实序列号。只有 VID/PID 时同型号设备会撞车，不能用于识别同一台设备。</summary>
+        </member>
+        <member name="M:PrinterProbing.Ports.UsbDeviceId.ToString">
+            <summary>指纹值，如 <c>0A5F:0181:D8J225302248</c>。</summary>
+        </member>
+        <member name="M:PrinterProbing.Ports.UsbDeviceId.Pattern">
+            <remarks>
+            Pattern:<br/>
+            <code>^(?:\\\\\\\\\\?\\\\|##\\?#)?USB[\\\\#]VID_(?&lt;vid&gt;[0-9A-Fa-f]{4})&amp;PID_(?&lt;pid&gt;[0-9A-Fa-f]{4})(?&lt;mi&gt;&amp;MI_[0-9A-Fa-f]{2})?[\\\\#](?&lt;instance&gt;[^\\\\#{}]*)</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase | RegexOptions.CultureInvariant</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match if at the beginning of the string.<br/>
+            ○ Optional (greedy).<br/>
+                ○ Match with 2 alternative expressions.<br/>
+                    ○ Match the string "\\\\?\\".<br/>
+                    ○ Match the string "##?#".<br/>
+            ○ Match a character in the set [Uu].<br/>
+            ○ Match a character in the set [Ss].<br/>
+            ○ Match a character in the set [Bb].<br/>
+            ○ Match a character in the set [#\\].<br/>
+            ○ Match a character in the set [Vv].<br/>
+            ○ Match a character in the set [Ii].<br/>
+            ○ Match a character in the set [Dd].<br/>
+            ○ Match '_'.<br/>
+            ○ "vid" capture group.<br/>
+                ○ Match a hexadecimal digit exactly 4 times.<br/>
+            ○ Match '&amp;'.<br/>
+            ○ Match a character in the set [Pp].<br/>
+            ○ Match a character in the set [Ii].<br/>
+            ○ Match a character in the set [Dd].<br/>
+            ○ Match '_'.<br/>
+            ○ "pid" capture group.<br/>
+                ○ Match a hexadecimal digit exactly 4 times.<br/>
+            ○ Optional (greedy).<br/>
+                ○ "mi" capture group.<br/>
+                    ○ Match '&amp;'.<br/>
+                    ○ Match a character in the set [Mm].<br/>
+                    ○ Match a character in the set [Ii].<br/>
+                    ○ Match '_'.<br/>
+                    ○ Match a hexadecimal digit exactly 2 times.<br/>
+            ○ Match a character in the set [#\\].<br/>
+            ○ "instance" capture group.<br/>
+                ○ Match a character in the set [^#\\{}] atomically any number of times.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="T:PrinterProbing.Printers.PrinterIds">
+            <summary>
+            打印机 id：<c>prn_</c> + 小写队列名 SHA-256 的前 12 位十六进制。由队列名确定性生成，不需要存储，重启后不变；
+            打印任务与打印机监控用同一个 id（队列名大小写不同视为同一台，与 Windows 一致）。队列改名 = 新 id。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.PrtAlertSeverity">
+            <summary><c>prtAlertSeverityLevel</c>（RFC 3805 PrtAlertSeverityLevelTC）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.PrtAlertSeverity.Critical">
+            <summary>严重：设备停止工作，要处理后才能继续。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.PrtAlertSeverity.Warning">
+            <summary>警告：设备还能工作。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.PrinterAlert">
+            <summary>设备告警表（<c>prtAlertTable</c>）的一行：设备自己说的「哪里、什么问题、多严重」。</summary>
+            <param name="Severity"><c>prtAlertSeverityLevel</c> 原始值。</param>
+            <param name="Group"><c>prtAlertGroup</c>：出问题的部件类别（8 = 进纸盒）；未取到为 null。</param>
+            <param name="GroupIndex"><c>prtAlertGroupIndex</c>：该类部件表里的行号（进纸盒即 <c>prtInputIndex</c>）；未取到为 null。</param>
+            <param name="Code"><c>prtAlertCode</c>；未取到为 null。</param>
+            <param name="Description"><c>prtAlertDescription</c>：设备给的原文（语言由设备决定）；没有为 null。</param>
+        </member>
+        <member name="M:PrinterProbing.Snmp.PrinterAlert.#ctor(System.Int32,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)">
+            <summary>设备告警表（<c>prtAlertTable</c>）的一行：设备自己说的「哪里、什么问题、多严重」。</summary>
+            <param name="Severity"><c>prtAlertSeverityLevel</c> 原始值。</param>
+            <param name="Group"><c>prtAlertGroup</c>：出问题的部件类别（8 = 进纸盒）；未取到为 null。</param>
+            <param name="GroupIndex"><c>prtAlertGroupIndex</c>：该类部件表里的行号（进纸盒即 <c>prtInputIndex</c>）；未取到为 null。</param>
+            <param name="Code"><c>prtAlertCode</c>；未取到为 null。</param>
+            <param name="Description"><c>prtAlertDescription</c>：设备给的原文（语言由设备决定）；没有为 null。</param>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterAlert.Severity">
+            <summary><c>prtAlertSeverityLevel</c> 原始值。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterAlert.Group">
+            <summary><c>prtAlertGroup</c>：出问题的部件类别（8 = 进纸盒）；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterAlert.GroupIndex">
+            <summary><c>prtAlertGroupIndex</c>：该类部件表里的行号（进纸盒即 <c>prtInputIndex</c>）；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterAlert.Code">
+            <summary><c>prtAlertCode</c>；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterAlert.Description">
+            <summary><c>prtAlertDescription</c>：设备给的原文（语言由设备决定）；没有为 null。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.PrinterAlert.InputGroup">
+            <summary><c>PrtAlertGroupTC</c> 的进纸盒。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterAlert.SeverityName">
+            <summary>对外的级别名：<c>critical</c> / <c>warning</c> / <c>other</c>。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterAlert.GroupName">
+            <summary>部件类别的小驼峰名（<c>PrtAlertGroupTC</c>）；未列出的为 <c>other</c>。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.AlertsMib">
+            <summary>读 <c>prtAlertTable</c>（按 hrDeviceIndex、prtAlertIndex 索引）的请求构造与应答解读。纯函数。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.AlertsMib.ColumnIds">
+            <summary>severity、group、groupIndex、code、description 五列。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.AlertsMib.Columns(System.Int32)">
+            <summary>第一次 GETNEXT 用的五列起点。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.AlertsMib.Row(System.Int32,System.UInt32)">
+            <summary>某一行的五个对象：读完这一行后，用它继续 GETNEXT。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.AlertsMib.ParseRow(PrinterProbing.Snmp.SnmpPdu,System.Int32)">
+            <summary>一次 GETNEXT（五列并行）的应答 → 一行告警；表读完或应答不符返回 null。某一列缺这一行时该字段为 null。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.HrPrinterStatus">
+            <summary><c>hrPrinterStatus</c>（RFC 2790 HOST-RESOURCES-MIB）。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.HrDeviceStatus">
+            <summary><c>hrDeviceStatus</c>（RFC 2790）。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.HrPrinterDetectedErrors">
+            <summary>
+            <c>hrPrinterDetectedErrorState</c> 的各位（RFC 3805 对 RFC 2790 的修订，第 0~14 位）。
+            枚举值 = 1 &lt;&lt; 位序号；线上编码中第 0 位是第一个字节的最高位（0x80），见 <see cref="M:PrinterProbing.Snmp.PrinterMib.DecodeErrorState(System.ReadOnlySpan{System.Byte})"/>。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpStatusOutcome">
+            <summary>状态查询结果分类。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpStatusOutcome.Ok">
+            <summary>取到 hrPrinterStatus 或 hrPrinterDetectedErrorState 至少一项。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpStatusOutcome.NoPrinterInstance">
+            <summary>
+            该设备索引下没有打印机对象（v1 noSuchName / v2c noSuchObject、noSuchInstance，或只有 hrDeviceStatus）：
+            应改用 GETNEXT 找打印机设备索引。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpStatusOutcome.AgentError">
+            <summary>代理返回其他 error-status（tooBig、genErr……）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpStatusOutcome.Malformed">
+            <summary>应答的变量绑定与请求不对应。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpPrinterStatusResponse">
+            <param name="Outcome">结果分类。</param>
+            <param name="PrinterStatus"><c>hrPrinterStatus</c>；未取到为 null。</param>
+            <param name="DetectedErrorState">OCTET STRING 原始字节；未取到为 null。</param>
+            <param name="DeviceStatus"><c>hrDeviceStatus</c>；未取到为 null。</param>
+            <param name="SysDescr">设备描述（诊断用）。</param>
+            <param name="ErrorStatus">应答的 error-status。</param>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpPrinterStatusResponse.#ctor(PrinterProbing.Snmp.SnmpStatusOutcome,System.Nullable{System.Int32},System.Byte[],System.Nullable{System.Int32},System.String,PrinterProbing.Snmp.SnmpErrorStatus)">
+            <param name="Outcome">结果分类。</param>
+            <param name="PrinterStatus"><c>hrPrinterStatus</c>；未取到为 null。</param>
+            <param name="DetectedErrorState">OCTET STRING 原始字节；未取到为 null。</param>
+            <param name="DeviceStatus"><c>hrDeviceStatus</c>；未取到为 null。</param>
+            <param name="SysDescr">设备描述（诊断用）。</param>
+            <param name="ErrorStatus">应答的 error-status。</param>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPrinterStatusResponse.Outcome">
+            <summary>结果分类。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPrinterStatusResponse.PrinterStatus">
+            <summary><c>hrPrinterStatus</c>；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPrinterStatusResponse.DetectedErrorState">
+            <summary>OCTET STRING 原始字节；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPrinterStatusResponse.DeviceStatus">
+            <summary><c>hrDeviceStatus</c>；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPrinterStatusResponse.SysDescr">
+            <summary>设备描述（诊断用）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPrinterStatusResponse.ErrorStatus">
+            <summary>应答的 error-status。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.DeviceWalkResult.Found">
+            <summary>找到打印机设备：<see cref="P:PrinterProbing.Snmp.DeviceWalkStep.Index"/> 有效。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.DeviceWalkResult.Continue">
+            <summary>当前行不是打印机，用 <see cref="P:PrinterProbing.Snmp.DeviceWalkStep.Next"/> 继续 GETNEXT。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.DeviceWalkResult.End">
+            <summary>已走出 <c>hrDeviceType</c> 列或代理报错：没有打印机设备。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.PrinterMib">
+            <summary>
+            Printer-MIB（RFC 3805）/ HOST-RESOURCES-MIB（RFC 2790）中本系统读取的对象，及其请求构造与应答解读。纯函数。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.PrinterMib.DefaultDeviceIndex">
+            <summary>默认的打印机设备索引（<c>hrDeviceIndex</c>）。多数单功能打印机为 1。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterMib.HrDeviceType">
+            <summary><c>hrDeviceType</c> 列（值为设备类型 OID）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterMib.HrDeviceStatus">
+            <summary><c>hrDeviceStatus</c> 列。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterMib.HrDevicePrinter">
+            <summary><c>hrDevicePrinter</c>：<c>hrDeviceType</c> 取此值表示打印机。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterMib.HrPrinterStatus">
+            <summary><c>hrPrinterStatus</c> 列（按 hrDeviceIndex 索引）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterMib.HrPrinterDetectedErrorState">
+            <summary><c>hrPrinterDetectedErrorState</c> 列（按 hrDeviceIndex 索引）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.PrinterMib.PrtGeneralSerialNumber">
+            <summary><c>prtGeneralSerialNumber</c> 列（prtGeneralTable 按 hrDeviceIndex 索引）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.PrinterMib.HighestDefinedErrorBit">
+            <summary>RFC 3805 定义的最高位序号；更高位视为未定义。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.PrinterMib.StatusQuery(System.Int32)">
+            <summary>一次 GET 打包的状态 OID：hrPrinterStatus、hrPrinterDetectedErrorState、hrDeviceStatus（索引同一设备）、sysDescr。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.PrinterMib.ParseStatus(PrinterProbing.Snmp.SnmpPdu,System.Int32)">
+            <summary>解读 <see cref="M:PrinterProbing.Snmp.PrinterMib.StatusQuery(System.Int32)"/> 的应答。类型不符或 v2c 异常值的字段为 null。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.PrinterMib.EvaluateDeviceWalk(PrinterProbing.Snmp.SnmpPdu)">
+            <summary>
+            GETNEXT 遍历 <c>hrDeviceType</c> 找打印机设备索引的一步。从 <see cref="P:PrinterProbing.Snmp.PrinterMib.HrDeviceType"/> 开始，
+            结果为 <see cref="F:PrinterProbing.Snmp.DeviceWalkResult.Continue"/> 时以 <see cref="P:PrinterProbing.Snmp.DeviceWalkStep.Next"/> 继续；调用方需限制步数。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.PrinterMib.ParseSerialNumber(PrinterProbing.Snmp.SnmpPdu,System.Int32)">
+            <summary>解读序列号 GET 的应答：非空文本才算取到。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.PrinterMib.DecodeErrorState(System.ReadOnlySpan{System.Byte})">
+            <summary>
+            <c>hrPrinterDetectedErrorState</c>（OCTET STRING）→ 已定义位 + 未定义的置位序号。
+            第 0 位是第一个字节的最高位；字节数不定（常见 1 或 2 字节，也可能为空），缺的位视为 0。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.PrinterMib.EncodeErrorState(PrinterProbing.Snmp.HrPrinterDetectedErrors)">
+            <summary>已定义位 → 线上编码（2 字节）。测试与假代理用。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpCodec">
+            <summary>
+            SNMP v1/v2c 报文的 BER 编解码（RFC 1157、RFC 3416，X.690 BER 子集）。
+            解码面对的是网络上任意来源的字节：任何畸形输入（截断、长度超界、错误标签、超长长度、不定长）都返回 false，
+            不抛异常。只支持单字节标签与定长编码（SNMP 不使用其余形式）。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpCodec.MaxMessageSize">
+            <summary>UDP 载荷上限；超过直接视为畸形。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpCodec.TryDecode(System.ReadOnlySpan{System.Byte},PrinterProbing.Snmp.SnmpMessage@,System.String@)">
+            <summary>解码一个完整报文。失败时 <paramref name="error"/> 给出原因（诊断用）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpCodec.DecodeInteger32(System.ReadOnlySpan{System.Byte},System.String)">
+            <summary>二进制补码，1~4 字节（Integer32）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpCodec.DecodeUnsigned(System.ReadOnlySpan{System.Byte},System.Int32,System.String)">
+            <summary>无符号大端，最多 <paramref name="maxBytes"/> 字节；多一个前导 0x00 也接受（最高位为 1 时的规范编码）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpCodec.BerReader.ReadTag(System.ReadOnlySpan{System.Byte}@)">
+            <summary>读一个 TLV，返回标签与内容。长度必须是定长形式且不超出剩余数据。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpCodec.BerWriter">
+            <summary>先写内容、结束时回填长度。嵌套用 <see cref="M:PrinterProbing.Snmp.SnmpCodec.BerWriter.Begin(System.Byte)"/> / <see cref="M:PrinterProbing.Snmp.SnmpCodec.BerWriter.End(System.Int32)"/> 配对。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpCodec.BerWriter.EncodeSigned(System.Int64)">
+            <summary>最短二进制补码。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpCodec.BerWriter.EncodeUnsigned(System.UInt64)">
+            <summary>最短无符号大端；最高位为 1 时补前导 0x00。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpVersion">
+            <summary>SNMP 版本字段的取值（v1 = 0，v2c = 1）。不支持 v3。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpPduType">
+            <summary>
+            支持的 PDU 类型。刻意只有读：GetRequest / GetNextRequest 与其应答 GetResponse。
+            没有 SetRequest——本库无法构造写请求（打印机监控是只读观察者，docs/README.md §2 原则 3）。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpErrorStatus">
+            <summary>error-status（RFC 1157 0~5，RFC 3416 扩展到 18）。未定义的值原样保留为整数。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpErrorStatus.NoSuchName">
+            <summary>v1：请求的某个 OID 不存在（error-index 指出是第几个，从 1 起）。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpPdu">
+            <param name="Type">PDU 类型。</param>
+            <param name="RequestId">请求 id；应答原样带回，用于匹配。</param>
+            <param name="ErrorStatus">错误状态；请求中为 0。</param>
+            <param name="VarBinds">变量绑定；请求中值为 NULL。</param>
+            <param name="ErrorIndex">出错的变量绑定序号，从 1 起；0 表示不针对某个绑定。</param>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpPdu.#ctor(PrinterProbing.Snmp.SnmpPduType,System.Int32,PrinterProbing.Snmp.SnmpErrorStatus,System.Int32,System.Collections.Generic.IReadOnlyList{PrinterProbing.Snmp.SnmpVarBind})">
+            <param name="Type">PDU 类型。</param>
+            <param name="RequestId">请求 id；应答原样带回，用于匹配。</param>
+            <param name="ErrorStatus">错误状态；请求中为 0。</param>
+            <param name="VarBinds">变量绑定；请求中值为 NULL。</param>
+            <param name="ErrorIndex">出错的变量绑定序号，从 1 起；0 表示不针对某个绑定。</param>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPdu.Type">
+            <summary>PDU 类型。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPdu.RequestId">
+            <summary>请求 id；应答原样带回，用于匹配。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPdu.ErrorStatus">
+            <summary>错误状态；请求中为 0。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPdu.ErrorIndex">
+            <summary>出错的变量绑定序号，从 1 起；0 表示不针对某个绑定。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpPdu.VarBinds">
+            <summary>变量绑定；请求中值为 NULL。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpMessage">
+            <summary>一个 SNMP v1/v2c 报文。<paramref name="Community"/> 按 UTF-8 编解码。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpMessage.#ctor(PrinterProbing.Snmp.SnmpVersion,System.String,PrinterProbing.Snmp.SnmpPdu)">
+            <summary>一个 SNMP v1/v2c 报文。<paramref name="Community"/> 按 UTF-8 编解码。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpMessage.Get(PrinterProbing.Snmp.SnmpVersion,System.String,System.Int32,System.Collections.Generic.IEnumerable{PrinterProbing.Snmp.SnmpOid})">
+            <summary>GET 请求：每个 OID 配 NULL 值。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpMessage.GetNext(PrinterProbing.Snmp.SnmpVersion,System.String,System.Int32,System.Collections.Generic.IEnumerable{PrinterProbing.Snmp.SnmpOid})">
+            <summary>GETNEXT 请求：返回每个 OID 之后的第一个对象。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpMessage.IsAnsweredBy(PrinterProbing.Snmp.SnmpMessage)">
+            <summary>
+            <paramref name="response"/> 是否是本请求的应答：GetResponse、request-id 相同、版本与 community 相同。
+            不匹配的报文（迟到的旧应答、别的请求的应答）应丢弃并继续等待。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpOid">
+            <summary>
+            SNMP 对象标识（OID），如 <c>1.3.6.1.2.1.25.3.5.1.1.1</c>。不可变；按值比较；按子标识逐位比较排序（即 GETNEXT 的字典序）。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpOid.MinLength">
+            <summary>BER 编码要求至少两个子标识，第一个 0~2；第一个为 0/1 时第二个 0~39。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpOid.MaxLength">
+            <summary>超过即拒绝解析（RFC 2578：OID 最多 128 个子标识）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpOid.TryCreate(System.ReadOnlySpan{System.UInt32},PrinterProbing.Snmp.SnmpOid@)">
+            <summary>从子标识创建；不满足 BER 约束（首两位）返回 false。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpOid.Append(System.ReadOnlySpan{System.UInt32})">
+            <summary>追加子标识，如表列 OID 加索引。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpOid.StartsWith(PrinterProbing.Snmp.SnmpOid)">
+            <summary>本 OID 位于 <paramref name="prefix"/> 子树内（含相等）。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpValueType">
+            <summary>变量绑定值的 BER 标签（RFC 1157 / RFC 3416 / RFC 2578）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpValueType.NoSuchObject">
+            <summary>v2c 异常值：对象不存在（整列/整个对象缺失）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpValueType.NoSuchInstance">
+            <summary>v2c 异常值：对象存在但该实例（索引）不存在。</summary>
+        </member>
+        <member name="F:PrinterProbing.Snmp.SnmpValueType.EndOfMibView">
+            <summary>v2c 异常值：GETNEXT 走到 MIB 末尾。</summary>
+        </member>
+        <member name="T:PrinterProbing.Snmp.SnmpValue">
+            <summary>
+            变量绑定的值。不可变，按值比较。数值类（INTEGER、Counter32、Gauge32、TimeTicks、Counter64）存为整数，
+            字节类（OCTET STRING、IpAddress、Opaque）存为字节，OID 存为 <see cref="T:PrinterProbing.Snmp.SnmpOid"/>。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpValue.Integer(System.Int32)">
+            <summary>INTEGER（Integer32）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Snmp.SnmpValue.OctetString(System.String)">
+            <summary>文本按 UTF-8 编码为 OCTET STRING。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpValue.IsException">
+            <summary>v2c 异常值（noSuchObject / noSuchInstance / endOfMibView）：请求的对象不可用。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpValue.AsInteger">
+            <summary>INTEGER 的值；其他类型为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpValue.AsUnsigned32">
+            <summary>Counter32 / Gauge32 / TimeTicks 的值；其他类型为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpValue.AsBytes">
+            <summary>OCTET STRING / IpAddress / Opaque 的原始字节（副本）；其他类型为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Snmp.SnmpValue.AsText">
+            <summary>
+            OCTET STRING 按 UTF-8 解为文本，去掉首尾空白与末尾的 NUL（部分打印机会补 NUL）；其他类型为 null。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.PrinterCondition">
+            <summary>
+            归一化的打印机状况。打印机监控的 <c>conditions</c> 与打印任务的 <c>blockedBy</c> 共用这一套码。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Status.PrinterConditions.ToCode(PrinterProbing.Status.PrinterCondition)">
+            <summary>对外契约中的码，如 <c>PAPER_OUT</c>。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.PrinterState">
+            <summary>
+            归一化后的主状态（docs/API.md §2.2）。
+            与 <see cref="T:PrinterProbing.Status.StatusNormalizer"/> 同在共享库：判定规则表与其输出枚举必须定义在同一处。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Status.PrinterState.Paused">
+            <summary>系统队列被暂停。</summary>
+        </member>
+        <member name="F:PrinterProbing.Status.PrinterState.Error">
+            <summary>存在需要处理的故障，看 conditions。</summary>
+        </member>
+        <member name="F:PrinterProbing.Status.PrinterState.Offline">
+            <summary>设备不可达或 spooler 报离线。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.StatusConfidence">
+            <summary>主状态是否得到设备层证实。spooler 说「就绪」不等于设备就绪。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.ReachabilityMethod">
+            <summary>可达性的判定方式：SNMP 有响应的设备以 SNMP 应答为准，否则 ICMP ping，ping 不通再连管理端口（TCP，内部设计 §4.5）。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.ReachabilityProbe">
+            <summary>一次可达性探测的结果。</summary>
+            <param name="Method">探测方式。</param>
+            <param name="Ok">是否得到应答。</param>
+            <param name="Latency">往返耗时；失败为 null。</param>
+            <param name="At">探测时间。</param>
+            <param name="TcpChecked">
+            ping 不通后另连了设备的管理端口（<see cref="F:PrinterProbing.Status.ReachabilityMethod.Ping"/> 方式）：<paramref name="Ok"/> 为 TCP 的结果。
+            失败即 ICMP 与 TCP 都没有回应，是离线证据；成功而 ping 不通说明网络屏蔽了 ICMP。
+            </param>
+        </member>
+        <member name="M:PrinterProbing.Status.ReachabilityProbe.#ctor(PrinterProbing.Status.ReachabilityMethod,System.Boolean,System.Nullable{System.TimeSpan},System.DateTimeOffset,System.Boolean)">
+            <summary>一次可达性探测的结果。</summary>
+            <param name="Method">探测方式。</param>
+            <param name="Ok">是否得到应答。</param>
+            <param name="Latency">往返耗时；失败为 null。</param>
+            <param name="At">探测时间。</param>
+            <param name="TcpChecked">
+            ping 不通后另连了设备的管理端口（<see cref="F:PrinterProbing.Status.ReachabilityMethod.Ping"/> 方式）：<paramref name="Ok"/> 为 TCP 的结果。
+            失败即 ICMP 与 TCP 都没有回应，是离线证据；成功而 ping 不通说明网络屏蔽了 ICMP。
+            </param>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityProbe.Method">
+            <summary>探测方式。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityProbe.Ok">
+            <summary>是否得到应答。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityProbe.Latency">
+            <summary>往返耗时；失败为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityProbe.At">
+            <summary>探测时间。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityProbe.TcpChecked">
+            <summary>
+            ping 不通后另连了设备的管理端口（<see cref="F:PrinterProbing.Status.ReachabilityMethod.Ping"/> 方式）：<paramref name="Ok"/> 为 TCP 的结果。
+            失败即 ICMP 与 TCP 都没有回应，是离线证据；成功而 ping 不通说明网络屏蔽了 ICMP。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.ReachabilityState">
+            <summary>
+            可达性的滞回状态（内部设计 §5.2）：判离线需连续 <see cref="F:PrinterProbing.Status.ReachabilityHysteresis.OfflineAfterFailures"/> 次失败，恢复只需 1 次成功。
+            状态由调用方保存并在每次探测后用 <see cref="M:PrinterProbing.Status.ReachabilityHysteresis.Next(PrinterProbing.Status.ReachabilityState,PrinterProbing.Status.ReachabilityProbe)"/> 推进，归一化函数因此保持纯函数。
+            </summary>
+            <param name="Method">探测方式。</param>
+            <param name="ConsecutiveFailures">同一方式下的连续失败次数；成功清零。</param>
+            <param name="HasSucceeded">
+            同一方式下是否成功过（用于区分「从未通过」与「曾经通过」）：ping 从未通过时连续失败视为疑似 ICMP 被屏蔽，曾经通过则作离线证据（内部设计 §4.5）。
+            </param>
+            <param name="Last">最近一次探测；其时间用于判定状态是否过期。</param>
+        </member>
+        <member name="M:PrinterProbing.Status.ReachabilityState.#ctor(PrinterProbing.Status.ReachabilityMethod,System.Int32,System.Boolean,PrinterProbing.Status.ReachabilityProbe)">
+            <summary>
+            可达性的滞回状态（内部设计 §5.2）：判离线需连续 <see cref="F:PrinterProbing.Status.ReachabilityHysteresis.OfflineAfterFailures"/> 次失败，恢复只需 1 次成功。
+            状态由调用方保存并在每次探测后用 <see cref="M:PrinterProbing.Status.ReachabilityHysteresis.Next(PrinterProbing.Status.ReachabilityState,PrinterProbing.Status.ReachabilityProbe)"/> 推进，归一化函数因此保持纯函数。
+            </summary>
+            <param name="Method">探测方式。</param>
+            <param name="ConsecutiveFailures">同一方式下的连续失败次数；成功清零。</param>
+            <param name="HasSucceeded">
+            同一方式下是否成功过（用于区分「从未通过」与「曾经通过」）：ping 从未通过时连续失败视为疑似 ICMP 被屏蔽，曾经通过则作离线证据（内部设计 §4.5）。
+            </param>
+            <param name="Last">最近一次探测；其时间用于判定状态是否过期。</param>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityState.Method">
+            <summary>探测方式。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityState.ConsecutiveFailures">
+            <summary>同一方式下的连续失败次数；成功清零。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityState.HasSucceeded">
+            <summary>
+            同一方式下是否成功过（用于区分「从未通过」与「曾经通过」）：ping 从未通过时连续失败视为疑似 ICMP 被屏蔽，曾经通过则作离线证据（内部设计 §4.5）。
+            </summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityState.Last">
+            <summary>最近一次探测；其时间用于判定状态是否过期。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityState.IsUnreachable">
+            <summary>连续失败达到阈值。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.ReachabilityState.IsConfirmedReachable">
+            <summary>最近一次探测成功：设备层在线证据。</summary>
+        </member>
+        <member name="F:PrinterProbing.Status.ReachabilityHysteresis.OfflineAfterFailures">
+            <summary>判离线所需的连续失败次数。</summary>
+        </member>
+        <member name="M:PrinterProbing.Status.ReachabilityHysteresis.Next(PrinterProbing.Status.ReachabilityState,PrinterProbing.Status.ReachabilityProbe)">
+            <summary>
+            推进滞回状态。换了探测方式（SNMP ↔ ping）从头计数；早于上次探测的结果（乱序到达）忽略。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SnmpStatusReading">
+            <summary>一次 SNMP 状态解读的结果。离线、打印中不是状况码，而是主状态判定的输入（与 <see cref="T:PrinterProbing.Status.SpoolerStatusReading"/> 同构）。</summary>
+            <param name="Conditions">映射出的状况，不含 <see cref="F:PrinterProbing.Status.PrinterCondition.Offline"/>。</param>
+            <param name="IsOffline">设备自报离线（<c>hrPrinterDetectedErrorState</c> 的 <c>offline</c> 位）。</param>
+            <param name="IsPrinting"><c>hrPrinterStatus = printing</c>。</param>
+            <param name="Errors">已定义的错误位。</param>
+            <param name="UnrecognizedBits">RFC 3805 未定义的置位序号（15 起）；不参与判定，留给诊断。</param>
+        </member>
+        <member name="M:PrinterProbing.Status.SnmpStatusReading.#ctor(System.Collections.Generic.IReadOnlySet{PrinterProbing.Status.PrinterCondition},System.Boolean,System.Boolean,PrinterProbing.Snmp.HrPrinterDetectedErrors,System.Collections.Generic.IReadOnlyList{System.Int32})">
+            <summary>一次 SNMP 状态解读的结果。离线、打印中不是状况码，而是主状态判定的输入（与 <see cref="T:PrinterProbing.Status.SpoolerStatusReading"/> 同构）。</summary>
+            <param name="Conditions">映射出的状况，不含 <see cref="F:PrinterProbing.Status.PrinterCondition.Offline"/>。</param>
+            <param name="IsOffline">设备自报离线（<c>hrPrinterDetectedErrorState</c> 的 <c>offline</c> 位）。</param>
+            <param name="IsPrinting"><c>hrPrinterStatus = printing</c>。</param>
+            <param name="Errors">已定义的错误位。</param>
+            <param name="UnrecognizedBits">RFC 3805 未定义的置位序号（15 起）；不参与判定，留给诊断。</param>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusReading.Conditions">
+            <summary>映射出的状况，不含 <see cref="F:PrinterProbing.Status.PrinterCondition.Offline"/>。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusReading.IsOffline">
+            <summary>设备自报离线（<c>hrPrinterDetectedErrorState</c> 的 <c>offline</c> 位）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusReading.IsPrinting">
+            <summary><c>hrPrinterStatus = printing</c>。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusReading.Errors">
+            <summary>已定义的错误位。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusReading.UnrecognizedBits">
+            <summary>RFC 3805 未定义的置位序号（15 起）；不参与判定，留给诊断。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SnmpStatusMap">
+            <summary>
+            SNMP 状态 → 状况的映射表（内部设计 §5.1）。与 <see cref="T:PrinterProbing.Status.SpoolerStatusMap"/> 一样是数据表，
+            打印机监控判主状态与打印任务判投递阻塞共用。
+            </summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusMap.ConditionBits">
+            <summary>
+            直接映射为状况的错误位。未列出的位：<c>offline</c> 是离线标志；<c>outputNearFull</c>、<c>overduePreventMaint</c>
+            没有对应的状况码，只在原始值中可见。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Status.SnmpStatusMap.WithOverrides(System.Collections.Generic.IReadOnlyDictionary{PrinterProbing.Snmp.HrPrinterDetectedErrors,System.Nullable{PrinterProbing.Status.PrinterCondition}})">
+            <summary>
+            在缺省表 <see cref="P:PrinterProbing.Status.SnmpStatusMap.ConditionBits"/> 上应用覆盖项，得到一台设备用的完整映射表。
+            覆盖值为 null 表示该位不产生状况（只在原始值中可见）；也可为缺省表未映射的位（如 <c>outputNearFull</c>）指定状况。
+            </summary>
+            <exception cref="T:System.ArgumentException">键不是单个已定义的错误位、是 <c>offline</c>（离线标志，不是状况），或值为 <see cref="F:PrinterProbing.Status.PrinterCondition.Offline"/> / <see cref="F:PrinterProbing.Status.PrinterCondition.Paused"/>（由主状态表达）。</exception>
+        </member>
+        <member name="M:PrinterProbing.Status.SnmpStatusMap.IsOverridableBit(PrinterProbing.Snmp.HrPrinterDetectedErrors)">
+            <summary>可在映射表中覆盖的位：单个已定义的位，<c>offline</c> 除外。</summary>
+        </member>
+        <member name="M:PrinterProbing.Status.SnmpStatusMap.Read(System.Nullable{System.Int32},System.ReadOnlySpan{System.Byte},System.Nullable{System.Int32},System.Collections.Generic.IReadOnlyDictionary{PrinterProbing.Snmp.HrPrinterDetectedErrors,PrinterProbing.Status.PrinterCondition},System.Collections.Generic.IReadOnlyList{PrinterProbing.Snmp.PrinterAlert})">
+            <param name="printerStatus"><c>hrPrinterStatus</c>；未取到为 null。</param>
+            <param name="errorState"><c>hrPrinterDetectedErrorState</c> 原始字节；未取到为空。</param>
+            <param name="deviceStatus"><c>hrDeviceStatus</c>；未取到为 null。</param>
+            <param name="conditionBits">错误位 → 状况映射表；null = 缺省表 <see cref="P:PrinterProbing.Status.SnmpStatusMap.ConditionBits"/>。</param>
+            <param name="alerts">设备告警表；null = 没读到。</param>
+            <remarks>
+            <c>hrPrinterStatus = warmup</c> → <see cref="F:PrinterProbing.Status.PrinterCondition.WarmingUp"/>。
+            <c>hrDeviceStatus = down</c> 且错误位没有给出任何故障类状况 → <see cref="F:PrinterProbing.Status.PrinterCondition.Error"/>（有具体故障时不再叠加笼统的 ERROR）。
+            <c>inputTrayMissing</c> 且设备自己只当作警告（<see cref="M:PrinterProbing.Status.SnmpStatusMap.IsTrayOpenWarning(System.Nullable{System.Int32},System.Collections.Generic.IReadOnlyList{PrinterProbing.Snmp.PrinterAlert})"/>）→ 提示类的 <see cref="F:PrinterProbing.Status.PrinterCondition.TrayOpen"/>，不算故障：
+            有几个纸盒时拉开一个不影响从别的纸盒打印（Canon iR-ADV C256 III 实测）。
+            </remarks>
+        </member>
+        <member name="M:PrinterProbing.Status.SnmpStatusMap.IsTrayOpenWarning(System.Nullable{System.Int32},System.Collections.Generic.IReadOnlyList{PrinterProbing.Snmp.PrinterAlert})">
+            <summary>
+            纸盒没关好、但设备还能工作：告警表里有进纸盒的警告，没有任何严重告警，<c>hrDeviceStatus</c> 也不是 down。
+            告警表没读到或里面没有进纸盒时不猜，仍按故障处理（有的机型开前盖报的也是 <c>inputTrayMissing</c>）。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SpoolerJobStatus">
+            <summary>winspool <c>JOB_STATUS_*</c> 位（<c>JOB_INFO_2.Status</c>）。数值与 winspool.h 一致。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SpoolerJobStatusMap">
+            <summary>作业状态位 → 对外状态码（API.md §2.3 <c>QueueJob.status</c>）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Status.SpoolerJobStatusMap.FaultBits">
+            <summary>作业处于故障：出错、离线、缺纸、被阻塞、需人工干预。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SpoolerJobStatusMap.Codes">
+            <summary>
+            对外码，列表顺序即输出顺序。<see cref="F:PrinterProbing.Status.SpoolerJobStatus.RenderingLocally"/> 是客户端渲染细节，不对外。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SpoolerPrinterStatus">
+            <summary>winspool <c>PRINTER_STATUS_*</c> 位（<c>PRINTER_INFO_2.Status</c>）。数值与 winspool.h 一致。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SpoolerPrinterAttributes">
+            <summary>winspool <c>PRINTER_ATTRIBUTE_*</c> 位（<c>PRINTER_INFO_2.Attributes</c>）。数值与 winspool.h 一致。</summary>
+        </member>
+        <member name="F:PrinterProbing.Status.SpoolerPrinterAttributes.WorkOffline">
+            <summary>「脱机使用打印机」：队列被设为脱机，与 <see cref="F:PrinterProbing.Status.SpoolerPrinterStatus.Offline"/> 同义。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SpoolerStatusReading">
+            <summary>一次 spooler 状态位解读的结果。暂停、离线、打印中不是状况码，而是主状态判定的输入。</summary>
+            <param name="Conditions">映射出的状况；不含 <see cref="F:PrinterProbing.Status.PrinterCondition.Offline"/> / <see cref="F:PrinterProbing.Status.PrinterCondition.Paused"/>，二者由主状态表达。</param>
+            <param name="IsPaused">队列被暂停（<c>PAUSED</c>）。</param>
+            <param name="IsOffline">spooler 报离线（<see cref="F:PrinterProbing.Status.SpoolerStatusMap.OfflineBits"/> 或属性 <c>WORK_OFFLINE</c>）。</param>
+            <param name="IsPrinting">正在打印（<see cref="F:PrinterProbing.Status.SpoolerStatusMap.PrintingBits"/>）。</param>
+            <param name="UnrecognizedBits">
+            winspool.h 未定义的置位。打印机监控只上报、不映射（不参与主状态判定）；
+            打印任务的投递闸门可据此自行按故障处理（不认识的状态不投递）。
+            </param>
+        </member>
+        <member name="M:PrinterProbing.Status.SpoolerStatusReading.#ctor(System.Collections.Generic.IReadOnlySet{PrinterProbing.Status.PrinterCondition},System.Boolean,System.Boolean,System.Boolean,System.UInt32)">
+            <summary>一次 spooler 状态位解读的结果。暂停、离线、打印中不是状况码，而是主状态判定的输入。</summary>
+            <param name="Conditions">映射出的状况；不含 <see cref="F:PrinterProbing.Status.PrinterCondition.Offline"/> / <see cref="F:PrinterProbing.Status.PrinterCondition.Paused"/>，二者由主状态表达。</param>
+            <param name="IsPaused">队列被暂停（<c>PAUSED</c>）。</param>
+            <param name="IsOffline">spooler 报离线（<see cref="F:PrinterProbing.Status.SpoolerStatusMap.OfflineBits"/> 或属性 <c>WORK_OFFLINE</c>）。</param>
+            <param name="IsPrinting">正在打印（<see cref="F:PrinterProbing.Status.SpoolerStatusMap.PrintingBits"/>）。</param>
+            <param name="UnrecognizedBits">
+            winspool.h 未定义的置位。打印机监控只上报、不映射（不参与主状态判定）；
+            打印任务的投递闸门可据此自行按故障处理（不认识的状态不投递）。
+            </param>
+        </member>
+        <member name="P:PrinterProbing.Status.SpoolerStatusReading.Conditions">
+            <summary>映射出的状况；不含 <see cref="F:PrinterProbing.Status.PrinterCondition.Offline"/> / <see cref="F:PrinterProbing.Status.PrinterCondition.Paused"/>，二者由主状态表达。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SpoolerStatusReading.IsPaused">
+            <summary>队列被暂停（<c>PAUSED</c>）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SpoolerStatusReading.IsOffline">
+            <summary>spooler 报离线（<see cref="F:PrinterProbing.Status.SpoolerStatusMap.OfflineBits"/> 或属性 <c>WORK_OFFLINE</c>）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SpoolerStatusReading.IsPrinting">
+            <summary>正在打印（<see cref="F:PrinterProbing.Status.SpoolerStatusMap.PrintingBits"/>）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SpoolerStatusReading.UnrecognizedBits">
+            <summary>
+            winspool.h 未定义的置位。打印机监控只上报、不映射（不参与主状态判定）；
+            打印任务的投递闸门可据此自行按故障处理（不认识的状态不投递）。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SpoolerStatusMap">
+            <summary>
+            spooler 打印机状态位 → 状况的映射表。打印机监控判主状态、打印任务判投递阻塞共用这一张表。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Status.SpoolerStatusMap.KnownStatusBits">
+            <summary>winspool.h 定义的全部状态位。</summary>
+        </member>
+        <member name="F:PrinterProbing.Status.SpoolerStatusMap.OfflineBits">
+            <summary>任一置位即视为 spooler 报离线（另：属性 <see cref="F:PrinterProbing.Status.SpoolerPrinterAttributes.WorkOffline"/>）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Status.SpoolerStatusMap.PrintingBits">
+            <summary>任一置位即视为正在打印（规则表 #6）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SpoolerStatusMap.ConditionBits">
+            <summary>
+            直接映射为状况的位。其余位要么是标志（暂停/离线/打印中），要么是纯信息位
+            （待删除、I/O 活动、忙、等待、服务器状态未知），不产生状况。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SpoolerStatusObservation">
+            <summary>spooler 层观测：一次 <c>EnumPrinters(level 2)</c> 中某台打印机的原始值。</summary>
+        </member>
+        <member name="M:PrinterProbing.Status.SpoolerStatusObservation.#ctor(System.UInt32,System.UInt32,System.DateTimeOffset)">
+            <summary>spooler 层观测：一次 <c>EnumPrinters(level 2)</c> 中某台打印机的原始值。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.SnmpStatusObservation">
+            <summary>
+            SNMP 层观测：一次状态 GET 的原始值。只有设备应答了才有观测，所以有效的 SNMP 观测本身就是设备在线的证据。
+            </summary>
+            <param name="PrinterStatus"><c>hrPrinterStatus</c>；未取到为 null。</param>
+            <param name="DetectedErrorState"><c>hrPrinterDetectedErrorState</c> 原始字节；未取到为 null。</param>
+            <param name="DeviceStatus"><c>hrDeviceStatus</c>；未取到为 null。</param>
+            <param name="At">采集时间。</param>
+        </member>
+        <member name="M:PrinterProbing.Status.SnmpStatusObservation.#ctor(System.Nullable{System.Int32},System.Byte[],System.Nullable{System.Int32},System.DateTimeOffset)">
+            <summary>
+            SNMP 层观测：一次状态 GET 的原始值。只有设备应答了才有观测，所以有效的 SNMP 观测本身就是设备在线的证据。
+            </summary>
+            <param name="PrinterStatus"><c>hrPrinterStatus</c>；未取到为 null。</param>
+            <param name="DetectedErrorState"><c>hrPrinterDetectedErrorState</c> 原始字节；未取到为 null。</param>
+            <param name="DeviceStatus"><c>hrDeviceStatus</c>；未取到为 null。</param>
+            <param name="At">采集时间。</param>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusObservation.PrinterStatus">
+            <summary><c>hrPrinterStatus</c>；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusObservation.DetectedErrorState">
+            <summary><c>hrPrinterDetectedErrorState</c> 原始字节；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusObservation.DeviceStatus">
+            <summary><c>hrDeviceStatus</c>；未取到为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusObservation.At">
+            <summary>采集时间。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.SnmpStatusObservation.Alerts">
+            <summary>设备告警表；空 = 设备没有报错误位（不读）或表是空的，null = 该读但没读到。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.ConditionSources">
+            <summary>状况的来源。同一状况可被多个来源同时报告。</summary>
+        </member>
+        <member name="T:PrinterProbing.Status.NormalizationInput">
+            <summary>
+            归一化输入：各来源的最新观测（各带采集时间）+ 采集间隔（用于判定过期）。每个来源都是可选的。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Status.NormalizationInput.DefaultDevicePollInterval">
+            <summary>SNMP 与可达性采集间隔的缺省值（内部设计 §10）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizationInput.SpoolerServiceRunning">
+            <summary>Spooler 服务是否在运行。不在运行时一切观测都不可信（规则 #1）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizationInput.SpoolerPollInterval">
+            <summary>spooler 状态采集间隔；观测超过 <see cref="F:PrinterProbing.Status.StatusNormalizer.StaleAfterIntervals"/> 倍即过期。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizationInput.QueueHasPrintingJob">
+            <summary>队列中是否有作业处于 printing（规则 #6）。仅在 spooler 观测有效时参与判定。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizationInput.SnmpPollInterval">
+            <summary>SNMP 采集间隔；也是 SNMP 方式可达性状态的过期基准。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizationInput.Reachability">
+            <summary>可达性滞回状态（由调用方用 <see cref="M:PrinterProbing.Status.ReachabilityHysteresis.Next(PrinterProbing.Status.ReachabilityState,PrinterProbing.Status.ReachabilityProbe)"/> 维护）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizationInput.ReachabilityPollInterval">
+            <summary>ping 采集间隔；ping 方式可达性状态的过期基准。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizationInput.SnmpConditionBits">
+            <summary>
+            该设备的 SNMP 错误位 → 状况映射表（按打印机覆盖时由 <see cref="M:PrinterProbing.Status.SnmpStatusMap.WithOverrides(System.Collections.Generic.IReadOnlyDictionary{PrinterProbing.Snmp.HrPrinterDetectedErrors,System.Nullable{PrinterProbing.Status.PrinterCondition}})"/> 生成）；null = 缺省表 <see cref="P:PrinterProbing.Status.SnmpStatusMap.ConditionBits"/>。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.NormalizedStatus">
+            <param name="State">主状态。</param>
+            <param name="Conditions">按 <see cref="T:PrinterProbing.Status.PrinterCondition"/> 定义顺序排列，不重复；各带来源。</param>
+            <param name="Confidence">主状态为 <see cref="F:PrinterProbing.Status.PrinterState.Unknown"/> 时为 null。</param>
+            <param name="MatchedRule">命中的规则表行号（内部设计 §5.2），用于诊断与测试。</param>
+        </member>
+        <member name="M:PrinterProbing.Status.NormalizedStatus.#ctor(PrinterProbing.Status.PrinterState,System.Collections.Generic.IReadOnlyList{PrinterProbing.Status.SourcedCondition},System.Nullable{PrinterProbing.Status.StatusConfidence},System.Int32)">
+            <param name="State">主状态。</param>
+            <param name="Conditions">按 <see cref="T:PrinterProbing.Status.PrinterCondition"/> 定义顺序排列，不重复；各带来源。</param>
+            <param name="Confidence">主状态为 <see cref="F:PrinterProbing.Status.PrinterState.Unknown"/> 时为 null。</param>
+            <param name="MatchedRule">命中的规则表行号（内部设计 §5.2），用于诊断与测试。</param>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizedStatus.State">
+            <summary>主状态。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizedStatus.Conditions">
+            <summary>按 <see cref="T:PrinterProbing.Status.PrinterCondition"/> 定义顺序排列，不重复；各带来源。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizedStatus.Confidence">
+            <summary>主状态为 <see cref="F:PrinterProbing.Status.PrinterState.Unknown"/> 时为 null。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizedStatus.MatchedRule">
+            <summary>命中的规则表行号（内部设计 §5.2），用于诊断与测试。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizedStatus.Reachable">
+            <summary>可达性结论：true 可达；false 判定不可达（滞回后）；null 未检测、已过期、从未成功过或疑似 ping 被屏蔽。</summary>
+        </member>
+        <member name="P:PrinterProbing.Status.NormalizedStatus.PingSuspectedBlocked">
+            <summary>
+            网络屏蔽 ICMP（内部设计 §4.5），在诊断中提示：ping 不通但管理端口有回应（可达性按 TCP 判定）；
+            或没有做 TCP 探测时 ping 从未成功、连续失败而 spooler 正常（疑似，不判离线）。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Status.StatusNormalizer">
+            <summary>
+            状态归一化（docs/内部设计-打印机监控.md §5）：各来源观测 → 主状态 + 状况 + 置信度。纯函数。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Status.StatusNormalizer.StaleAfterIntervals">
+            <summary>观测超过「采集间隔 × 该倍数」视为过期，不参与判定。</summary>
+        </member>
+        <member name="M:PrinterProbing.Status.StatusNormalizer.Normalize(PrinterProbing.Status.NormalizationInput)">
+            <summary>按规则表从上到下取第一个命中。</summary>
+        </member>
+        <member name="T:PrinterProbing.Tokens.JobToken">
+            <summary>
+            打印任务写进 spooler 文档名的作业身份：<c>｟{jobId}#{copyIndex}#{attempt}｠{单据名}</c>。
+            spooler 的 JobId 会被复用，身份只能依赖我方赋值且被原样保留的文档名。
+            打印任务生成，打印机监控识别（在队列作业上标出 jobId）。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Tokens.JobToken.ToDocumentName(System.String)">
+            <summary>
+            token 放在最前面：驱动从尾部截断文档名时先丢掉可读部分，身份完好。
+            单据名中的定界符与控制字符被清除，防止外部输入伪造 token。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Tokens.JobToken.TryParseDocumentName(System.String,PrinterProbing.Tokens.JobToken@)">
+            <summary>只认以完整 token 开头的文档名；只有半个定界符或格式不符一律不认。</summary>
+        </member>
+        <member name="T:PrinterProbing.Webhooks.WebhookSignature">
+            <summary>
+            Webhook / 任务回调的签名：请求头 <c>X-Signature: sha256=&lt;HMAC-SHA256(secret, body) 十六进制小写&gt;</c>。
+            任务回调与订阅推送共用；接收方用同一个密钥对原始请求体计算后比较。
+            反向连接（API.md §7）用另一种签名，见 <see cref="T:PrinterProbing.Webhooks.UpstreamSignature"/>。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Webhooks.WebhookSignature.Headers(System.String,System.String,System.ReadOnlySpan{System.Byte},System.DateTimeOffset)">
+            <summary>
+            一个出站推送要加的签名头：<paramref name="serviceId"/> 为 null 时是普通签名（<c>X-Signature</c>），
+            否则是反向连接推事件（<c>POST {Url}/events</c>）的签名（<see cref="T:PrinterProbing.Webhooks.UpstreamSignature"/>）。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Webhooks.UpstreamSignature">
+            <summary>
+            反向连接的签名（API.md §7.2，格式 v2）。签名串各段以 <c>\n</c> 连接：
+            <list type="bullet">
+            <item>请求（PrintService → 管理端）：<c>v2、时间戳、随机数、方法（大写）、资源、规范查询串</c>，最后接原始 body；
+            头 <c>X-Service-Id</c>、<c>X-Timestamp</c>（Unix 秒）、<c>X-Nonce</c>、<c>X-Signature: sha256=…</c>。</item>
+            <item>应答（管理端 → PrintService，<c>GET requests</c> 和 <c>GET content/…</c> 的 200）：<c>v2、时间戳、这次请求的随机数、RESPONSE、资源、空串</c>，最后接应答 body；
+            头 <c>X-Timestamp</c>、<c>X-Signature</c>。应答绑在请求的随机数上，截下来的旧应答套不到别的请求上。</item>
+            </list>
+            资源 = 地址在 <c>Upstream:Url</c> 之后、不带开头斜杠的路径（<c>requests</c>、<c>responses</c>、<c>events</c>、<c>content/{token}</c>），
+            不签完整路径：管理端前面的反向代理改了路径前缀也不影响。管理端拒绝 10 分钟内重复的随机数。
+            </summary>
+        </member>
+        <member name="F:PrinterProbing.Webhooks.UpstreamSignature.MaxClockSkew">
+            <summary>允许的时钟偏差：超过即拒绝。</summary>
+        </member>
+        <member name="M:PrinterProbing.Webhooks.UpstreamSignature.NewNonce">
+            <summary>每个请求新生成：128 位随机数，32 个小写十六进制字符。</summary>
+        </member>
+        <member name="M:PrinterProbing.Webhooks.UpstreamSignature.RequestPrefix(System.Int64,System.String,System.String,System.String,System.String)">
+            <summary>签名串里 body 之前的部分。</summary>
+        </member>
+        <member name="M:PrinterProbing.Webhooks.UpstreamSignature.RequestHeaders(System.String,System.String,System.String,System.String,System.String,System.ReadOnlySpan{System.Byte},System.DateTimeOffset)">
+            <summary>一个出站请求的签名头和它的随机数（校验应答要用）。<paramref name="rawQuery"/> 为地址里 <c>?</c> 之后的部分（可空）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Webhooks.UpstreamSignature.TryTimestamp(System.String,System.DateTimeOffset,System.Int64@)">
+            <summary>时间戳可解析且与 <paramref name="now"/> 相差不超过 <see cref="F:PrinterProbing.Webhooks.UpstreamSignature.MaxClockSkew"/>。</summary>
+        </member>
+        <member name="M:PrinterProbing.Webhooks.UpstreamSignature.VerifyResponse(System.String,System.String,System.String,System.String,System.String,System.ReadOnlySpan{System.Byte},System.DateTimeOffset)">
+            <summary>校验应答签名（body 已整块在手时）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Webhooks.UpstreamSignature.SignatureEquals(System.String,System.String)">
+            <summary>定长比较两个签名头的值。</summary>
+        </member>
+        <member name="M:PrinterProbing.Webhooks.UpstreamSignature.CanonicalQuery(System.String)">
+            <summary>
+            规范查询串：参数按名字（再按值）排序，名字和值各自解码后按 RFC 3986 百分号编码（未保留字符 <c>A-Z a-z 0-9 - . _ ~</c> 不编码，其余 UTF-8 字节编成大写 <c>%XX</c>），
+            写成 <c>name=value</c> 用 <c>&amp;</c> 连接；没有参数为空串。<c>+</c> 按字面处理，不当空格。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Zpl.MonoBitmap">
+            <summary>1 位黑白位图，按行打包，每行高位在前，1 = 黑点。</summary>
+        </member>
+        <member name="T:PrinterProbing.Zpl.ZplGraphic">
+            <summary><c>^GFA</c> 图形域的编码与解码（未压缩 Hex）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplGraphic.EncodeGfaHex(PrinterProbing.Zpl.MonoBitmap)">
+            <summary>
+            <c>^GFA,总字节,总字节,每行字节,数据</c>。第三个参数是每行<b>字节</b>数，填点数会打出斜条纹。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplGraphic.TryDecodeGf(System.String,PrinterProbing.Zpl.MonoBitmap@)">
+            <summary>
+            解码一条 <c>^GF</c> 指令（可带 <c>^FS</c> 尾）。只支持 A 格式未压缩 Hex；
+            含 Zebra ASCII 压缩字符（G–Z、g–z、逗号、冒号、感叹号）时返回 false。
+            宽度只能恢复到字节边界。
+            </summary>
+        </member>
+        <member name="T:PrinterProbing.Zpl.ZplHostStatus">
+            <summary>
+            <c>~HS</c> 应答（三行，各以 STX…ETX 包围）中与出纸判定相关的字段。
+            <c>~HQES</c> 不报暂停、也不报接收缓冲里还压着多少标签——这两项只在这里。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplHostStatus.#ctor(System.Boolean,System.Boolean,System.Int32,System.Int32,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Int64)">
+            <summary>
+            <c>~HS</c> 应答（三行，各以 STX…ETX 包围）中与出纸判定相关的字段。
+            <c>~HQES</c> 不报暂停、也不报接收缓冲里还压着多少标签——这两项只在这里。
+            </summary>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplHostStatus.HasPendingLabels">
+            <summary>
+            设备里还有没出纸的东西：缓冲中的格式、正在接收的半个格式、批次剩余张数。
+            此时计数器不动不能证明「没打」，也不能作为下一份的计数基线。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplHostStatusCodec.Parse(System.String)">
+            <summary>
+            从缓冲中解析 <c>~HS</c>：取所有 STX…ETX 块中不属于 <c>~HQES</c> 的三块
+            （因此 <c>~HQES~HS</c> 合并查询的应答也能直接解析）。格式不符返回 null。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplHostStatusCodec.IsComplete(System.String,System.Boolean)">
+            <summary>三行都到齐（含合并查询时前面的 <c>~HQES</c> 块）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplHostStatusCodec.Format(PrinterProbing.Zpl.ZplHostStatus)">
+            <summary>按设备格式生成 <c>~HS</c> 应答（假设备与测试用）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplHostStatusCodec.Block">
+            <remarks>
+            Pattern:<br/>
+            <code>\u0002([^\u0002\u0003]*)\u0003</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match '\u0002'.<br/>
+            ○ 1st capture group.<br/>
+                ○ Match a character in the set [^\u0002\u0003] atomically any number of times.<br/>
+            ○ Match '\u0003'.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplLabelOptions.PrintWidthDots">
+            <summary><c>^PW</c> 打印宽度（点）。null = 用位图宽度。</summary>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplLabelOptions.LabelLengthDots">
+            <summary><c>^LL</c> 标签长度（点）。null = 沿用设备设置（盲改会走纸错位）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplLabelOptions.TopOffsetDots">
+            <summary><c>^LT</c> 顶部单边偏移（点，可负）。</summary>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplLabelOptions.LeftShiftDots">
+            <summary><c>^LS</c> 左移（点，可负）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplLabel.FromBitmap(PrinterProbing.Zpl.MonoBitmap,PrinterProbing.Zpl.ZplLabelOptions)">
+            <summary>整页一块图形组成一张标签：<c>^XA ^PW ^LL ^LT ^LS ^FO0,0 ^GFA… ^FS ^XZ</c>。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplLabel.TryExtractGraphic(System.String,PrinterProbing.Zpl.MonoBitmap@)">
+            <summary>标签内第一条 <c>^GF</c> 指令的解码结果。</summary>
+        </member>
+        <member name="T:PrinterProbing.Zpl.ZplErrorStatus">
+            <summary><c>~HQES</c> 应答：两组 32 位错误位图与警告位图。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplErrorStatus.#ctor(System.Boolean,System.UInt64,System.Boolean,System.UInt64)">
+            <summary><c>~HQES</c> 应答：两组 32 位错误位图与警告位图。</summary>
+        </member>
+        <member name="T:PrinterProbing.Zpl.ZplStatus">
+            <summary>ZPL 状态查询指令的构造与应答解析。</summary>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplStatus.DefaultErrorBitMap">
+            <summary>
+            <c>~HQES</c> 低 32 位的默认位定义。高位与第二组的分配随固件不同，须按机型覆盖。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.GetVar(System.String)">
+            <summary>SGD 查询，如 <c>! U1 getvar "odometer.total_label_count"</c>。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.ParseHostQueryErrors(System.String)">
+            <summary>解析 <c>~HQES</c> 应答；格式不符返回 null。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.FormatHostQueryErrors(System.UInt64,System.UInt64)">
+            <summary>按设备格式生成 <c>~HQES</c> 应答（假设备与测试用）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.IsHostQueryErrorsComplete(System.String)">
+            <summary><c>~HQES</c> 应答以 ETX（0x03）结束。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.MapErrors(System.UInt64,System.Collections.Generic.IReadOnlyDictionary{System.Int32,PrinterProbing.Status.PrinterCondition})">
+            <summary>错误位图 → 状况集合。未登记的置位一律算 <see cref="F:PrinterProbing.Status.PrinterCondition.Error"/>（失败关闭）。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.TryReadSgdValue(System.String,System.String@,System.Int32@)">
+            <summary>
+            从缓冲中取出一个 SGD 应答值（双引号包围）。应答尚不完整返回 false。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.ParseCounter(System.String)">
+            <summary>计数器值。读不到、非纯数字（如 <c>?</c>）返回 null——绝不返回 0，0 会被误判为「打了 0 张」。</summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.ParseUptime(System.String)">
+            <summary>
+            开机时长 <c>device.uptime</c>，如 <c>00 days 00 hours 01 mins 53 secs</c>（ZD421 V93 实测）。
+            用于判断设备是否重启过：ZD421 断电会丢失最近的计数增量（实测回退到任务开始前的值），重启后计数差值不能证明「没打」。
+            读不到或格式不符返回 null。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.UptimePattern">
+            <remarks>
+            Pattern:<br/>
+            <code>^\\s*(?&lt;d&gt;\\d{1,5})\\s+days?\\s+(?&lt;h&gt;\\d{1,2})\\s+hours?\\s+(?&lt;m&gt;\\d{1,2})\\s+mins?\\s+(?&lt;s&gt;\\d{1,2})\\s+secs?\\s*$</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match if at the beginning of the string.<br/>
+            ○ Match a whitespace character atomically any number of times.<br/>
+            ○ "d" capture group.<br/>
+                ○ Match a Unicode digit atomically at least 1 and at most 5 times.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ Match a character in the set [Dd].<br/>
+            ○ Match a character in the set [Aa].<br/>
+            ○ Match a character in the set [Yy].<br/>
+            ○ Match a character in the set [Ss] atomically, optionally.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ "h" capture group.<br/>
+                ○ Match a Unicode digit atomically at least 1 and at most 2 times.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ Match a character in the set [Hh].<br/>
+            ○ Match a character in the set [Oo].<br/>
+            ○ Match a character in the set [Uu].<br/>
+            ○ Match a character in the set [Rr].<br/>
+            ○ Match a character in the set [Ss] atomically, optionally.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ "m" capture group.<br/>
+                ○ Match a Unicode digit atomically at least 1 and at most 2 times.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ Match a character in the set [Mm].<br/>
+            ○ Match a character in the set [Ii].<br/>
+            ○ Match a character in the set [Nn].<br/>
+            ○ Match a character in the set [Ss] atomically, optionally.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ "s" capture group.<br/>
+                ○ Match a Unicode digit atomically at least 1 and at most 2 times.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ Match a character in the set [Ss].<br/>
+            ○ Match a character in the set [Ee].<br/>
+            ○ Match a character in the set [Cc].<br/>
+            ○ Match a character in the set [Ss] atomically, optionally.<br/>
+            ○ Match a whitespace character greedily any number of times.<br/>
+            ○ Match if at the end of the string or if before an ending newline.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStatus.GroupPattern">
+            <remarks>
+            Pattern:<br/>
+            <code>(?&lt;label&gt;ERRORS|WARNINGS):\\s*(?&lt;flag&gt;[01])\\s+(?&lt;hi&gt;[0-9A-Fa-f]{8})\\s+(?&lt;lo&gt;[0-9A-Fa-f]{8})</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ "label" capture group.<br/>
+                ○ Match with 2 alternative expressions.<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Ee].<br/>
+                        ○ Match a character in the set [Rr] exactly 2 times.<br/>
+                        ○ Match a character in the set [Oo].<br/>
+                        ○ Match a character in the set [Rr].<br/>
+                        ○ Match a character in the set [Ss].<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Ww].<br/>
+                        ○ Match a character in the set [Aa].<br/>
+                        ○ Match a character in the set [Rr].<br/>
+                        ○ Match a character in the set [Nn].<br/>
+                        ○ Match a character in the set [Ii].<br/>
+                        ○ Match a character in the set [Nn].<br/>
+                        ○ Match a character in the set [Gg].<br/>
+                        ○ Match a character in the set [Ss].<br/>
+            ○ Match ':'.<br/>
+            ○ Match a whitespace character atomically any number of times.<br/>
+            ○ "flag" capture group.<br/>
+                ○ Match a character in the set [01].<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ "hi" capture group.<br/>
+                ○ Match a hexadecimal digit exactly 8 times.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ "lo" capture group.<br/>
+                ○ Match a hexadecimal digit exactly 8 times.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="F:PrinterProbing.Zpl.ZplCommandKind.Label">
+            <summary><c>^XA … ^XZ</c>，一张标签。</summary>
+        </member>
+        <member name="F:PrinterProbing.Zpl.ZplCommandKind.HostQueryErrors">
+            <summary><c>~HQES</c> 主机状态查询（错误/警告位图）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Zpl.ZplCommandKind.HostStatus">
+            <summary><c>~HS</c> 主机状态（三行）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Zpl.ZplCommandKind.CancelAll">
+            <summary><c>~JA</c> 取消全部（清接收缓冲）。</summary>
+        </member>
+        <member name="F:PrinterProbing.Zpl.ZplCommandKind.Calibrate">
+            <summary><c>~JC</c> 介质校准。</summary>
+        </member>
+        <member name="F:PrinterProbing.Zpl.ZplCommandKind.Sgd">
+            <summary><c>! U1 getvar|setvar|do</c> SGD 指令。</summary>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplCommand.SgdVerb">
+            <summary>仅 <see cref="F:PrinterProbing.Zpl.ZplCommandKind.Sgd"/>：getvar / setvar / do。</summary>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplCommand.SgdName">
+            <summary>仅 <see cref="F:PrinterProbing.Zpl.ZplCommandKind.Sgd"/>：变量名。</summary>
+        </member>
+        <member name="P:PrinterProbing.Zpl.ZplCommand.SgdValue">
+            <summary>仅 <see cref="F:PrinterProbing.Zpl.ZplCommandKind.Sgd"/>：setvar / do 的值。</summary>
+        </member>
+        <member name="T:PrinterProbing.Zpl.ZplStream">
+            <summary>
+            把设备收到的字节流切成指令。字节按 Latin-1 一一映射，不丢信息。
+            不认识的字符跳过；不完整的尾部（未闭合的 <c>^XA</c>、没有换行的 SGD）留给下一批数据。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStream.CountLabels(System.ReadOnlySpan{System.Byte})">
+            <summary>
+            透传 ZPL 的预期出纸张数。含 <c>^PQ</c> 数量大于 1 等无法预知的情况返回 null（只能做到 L2）。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStream.IsPrintingFormat(System.String)">
+            <summary>
+            格式（<c>^XA…^XZ</c>）是否出纸：含字段数据或图形才出纸。只有设置指令（如 <c>^XA^MD5^XZ</c>）的格式
+            真机不走纸、odometer 不计数（ZD421 实测）——计入预期张数会把计数器差值误判为少打/多打。
+            </summary>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStream.SgdPattern">
+            <remarks>
+            Pattern:<br/>
+            <code>^!\\s*U1?\\s+(?&lt;verb&gt;getvar|setvar|do)\\s+"(?&lt;name&gt;[^"]*)"(?:\\s+"(?&lt;value&gt;[^"]*)")?</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match if at the beginning of the string.<br/>
+            ○ Match '!'.<br/>
+            ○ Match a whitespace character atomically any number of times.<br/>
+            ○ Match a character in the set [Uu].<br/>
+            ○ Match '1' atomically, optionally.<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ "verb" capture group.<br/>
+                ○ Match with 3 alternative expressions.<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Gg].<br/>
+                        ○ Match a character in the set [Ee].<br/>
+                        ○ Match a character in the set [Tt].<br/>
+                        ○ Match a character in the set [Vv].<br/>
+                        ○ Match a character in the set [Aa].<br/>
+                        ○ Match a character in the set [Rr].<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Ss].<br/>
+                        ○ Match a character in the set [Ee].<br/>
+                        ○ Match a character in the set [Tt].<br/>
+                        ○ Match a character in the set [Vv].<br/>
+                        ○ Match a character in the set [Aa].<br/>
+                        ○ Match a character in the set [Rr].<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Dd].<br/>
+                        ○ Match a character in the set [Oo].<br/>
+            ○ Match a whitespace character atomically at least once.<br/>
+            ○ Match '"'.<br/>
+            ○ "name" capture group.<br/>
+                ○ Match a character other than '"' atomically any number of times.<br/>
+            ○ Match '"'.<br/>
+            ○ Optional (greedy).<br/>
+                ○ Match a whitespace character atomically at least once.<br/>
+                ○ Match '"'.<br/>
+                ○ "value" capture group.<br/>
+                    ○ Match a character other than '"' atomically any number of times.<br/>
+                ○ Match '"'.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStream.PqPattern">
+            <remarks>
+            Pattern:<br/>
+            <code>\\^PQ(?&lt;q&gt;\\d*)</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match '^'.<br/>
+            ○ Match a character in the set [Pp].<br/>
+            ○ Match a character in the set [Qq].<br/>
+            ○ "q" capture group.<br/>
+                ○ Match a Unicode digit atomically any number of times.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="M:PrinterProbing.Zpl.ZplStream.PrintingCommandPattern">
+            <remarks>
+            Pattern:<br/>
+            <code>\\^(FD|FV|GB|GC|GD|GE|GF|GS|XG|IM|IL)</code><br/>
+            Options:<br/>
+            <code>RegexOptions.IgnoreCase</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match '^'.<br/>
+            ○ 1st capture group.<br/>
+                ○ Match with 4 alternative expressions, atomically.<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Ff].<br/>
+                        ○ Match a character in the set [DVdv].<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Gg].<br/>
+                        ○ Match a character in the set [B-FSb-fs].<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Xx].<br/>
+                        ○ Match a character in the set [Gg].<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match a character in the set [Ii].<br/>
+                        ○ Match a character in the set [LMlm].<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.UsbPortPattern_0">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the UsbPortPattern method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.UsbPortPattern_0.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UsbPortPattern_0.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.UsbPortPattern_0.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UsbPortPattern_0.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.UsbPortPattern_0.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UsbPortPattern_0.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UsbPortPattern_0.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UsbPortPattern_0.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.LocalPortPattern_1">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the LocalPortPattern method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.LocalPortPattern_1.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.LocalPortPattern_1.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.LocalPortPattern_1.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.LocalPortPattern_1.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.LocalPortPattern_1.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.LocalPortPattern_1.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.LocalPortPattern_1.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.LocalPortPattern_1.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Pattern_2">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the Pattern method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Pattern_2.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Pattern_2.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Pattern_2.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Pattern_2.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Pattern_2.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Pattern_2.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Pattern_2.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Pattern_2.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Block_3">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the Block method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Block_3.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Block_3.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Block_3.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Block_3.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Block_3.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Block_3.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Block_3.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Block_3.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.UptimePattern_4">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the UptimePattern method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.UptimePattern_4.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UptimePattern_4.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.UptimePattern_4.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UptimePattern_4.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.UptimePattern_4.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UptimePattern_4.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UptimePattern_4.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.UptimePattern_4.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.GroupPattern_5">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the GroupPattern method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.GroupPattern_5.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.GroupPattern_5.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.GroupPattern_5.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.GroupPattern_5.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.GroupPattern_5.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.GroupPattern_5.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.GroupPattern_5.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.GroupPattern_5.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.SgdPattern_6">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the SgdPattern method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.SgdPattern_6.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.SgdPattern_6.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.SgdPattern_6.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.SgdPattern_6.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.SgdPattern_6.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.SgdPattern_6.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.SgdPattern_6.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.SgdPattern_6.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.PqPattern_7">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the PqPattern method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.PqPattern_7.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PqPattern_7.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.PqPattern_7.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PqPattern_7.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.PqPattern_7.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PqPattern_7.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PqPattern_7.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PqPattern_7.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the PrintingCommandPattern method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.PrintingCommandPattern_8.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Utilities">
+            <summary>Helper methods used by generated <see cref="T:System.Text.RegularExpressions.Regex"/>-derived implementations.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout">
+            <summary>Default timeout value set in <see cref="T:System.AppContext"/>, or <see cref="F:System.Text.RegularExpressions.Regex.InfiniteMatchTimeout"/> if none was set.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_hasTimeout">
+            <summary>Whether <see cref="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout"/> is non-infinite.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Utilities.StackPush(System.Int32[]@,System.Int32@,System.Int32,System.Int32)">
+            <summary>Pushes 2 values onto the backtracking stack.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_ascii_80000000000001000000028">
+            <summary>Supports searching for characters in or not in "#\\{}".</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_indexOfAnyStrings_OrdinalIgnoreCase_8C33D6F7D8C840408DC87346741EA6C691F7E2BA18C003BC5692FCB11D3A4404">
+            <summary>Supports searching for the specified strings.</summary>
+        </member>
+    </members>
+</doc>

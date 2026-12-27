@@ -1,0 +1,41 @@
+/*! © 2026 effwerk · build 5a04b769975cb75c */
+import{LitElement as g,css as w,html as n,keyed as u,nothing as h}from"../../../lit.js";import{tokens as $}from"../../../components/theme.js";import{stateChanged as p}from"../../../utils/state.js";import{Lifetime as k}from"../../../utils/lifetime.js";import{source as v,subscribe as P,unsubscribe as y}from"../../../utils/i18n.js";import*as d from"../../../service/api.js";import*as m from"./registryapi.js";import"./printers-printer-ipp.js";import"../../../components/effwerk-page.js";import"../../../components/effwerk-form.js";import"../../../components/effwerk-fieldset.js";import"../../../components/effwerk-input.js";import"../../../components/effwerk-select.js";const e=v("printers"),l=f=>f===""||f===null||f===void 0?null:Number.parseInt(String(f),10);class S extends g{static properties={printerName:{attribute:!1}};static styles=[$,w`
+      :host {
+        display: contents;
+      }
+
+      effwerk-select {
+        --effwerk-select-height: 42px;
+      }
+    `];#a=null;get#i(){return this.#a}set#i(i){const t=this.#a;this.#a=i,p(this,"#data",t,i)}#l=null;get#e(){return this.#l}set#e(i){const t=this.#l;this.#l=i,p(this,"#draft",t,i)}#o=!1;get#r(){return this.#o}set#r(i){const t=this.#o;this.#o=i,p(this,"#busy",t,i)}#f=null;get#t(){return this.#f}set#t(i){const t=this.#f;this.#f=i,p(this,"#result",t,i)}#p=!1;get#s(){return this.#p}set#s(i){const t=this.#p;this.#p=i,p(this,"#failed",t,i)}#h=0;#n=0;#d=new k;#u=d.submission();constructor(){super(),this.printerName=null}connectedCallback(){super.connectedCallback(),P(this),this.#d.start(),this.#m()}disconnectedCallback(){super.disconnectedCallback(),y(this),this.#d.stop()}async#m(){try{const i=await m.profile(this.printerName,{signal:this.#d.signal});this.#i=i,this.#e=i.profile??i.templates.find(t=>t.id==="office")?.profile??null,this.#n=0,this.#s=!1,this.#h+=1}catch(i){i?.name!=="AbortError"&&(this.#s=!0,this.#t={text:i?.message??e("The operation failed"),ok:!1})}}#c(){this.dispatchEvent(new CustomEvent("printers-printer-sub-close",{bubbles:!0,composed:!0}))}#b(i){const t=this.#e??{},a=i.language==="zpl";return{...t,language:a?"zpl":null,transport:a?i.transport:"spooler",endpoint:a&&i.endpoint?String(i.endpoint).trim():null,dpi:l(i.dpi)??t.dpi??203,printableDotsPerLine:a?l(i.dots):null,media:a?{widthMm:l(i.widthMm),heightMm:l(i.heightMm),sensing:i.sensing||"gap"}:null,binarization:{...t.binarization??{method:"threshold"},threshold:l(i.threshold)??t.binarization?.threshold??128},offsetDots:{top:l(i.offsetTop)??0,left:l(i.offsetLeft)??0},defaultMaxWaitSeconds:l(i.maxWait),keepPrintedJobs:i.keepPrintedJobs==="1"}}async#g(i){if(i.stopPropagation(),!this.#r){this.#r=!0,this.#t=null;try{const t=await m.saveProfile(this.printerName,this.#b(i.detail.values),this.#u.key);this.#u.fresh(),this.#i={...this.#i,profile:t.profile,profileState:t.profileState},this.#e=t.profile,this.#n=0,this.#h+=1,this.#t={text:t.profileState==="calibrated"||t.profile?.language!=="zpl"?e("Printer settings saved"):e("Printer settings saved. Calibrate the printer before printing PDFs with barcodes."),ok:!0},this.dispatchEvent(new CustomEvent("printers-printer-panel-changed",{bubbles:!0,composed:!0}))}catch(t){t instanceof d.ApiError&&t.status>=400&&t.status<500&&this.#u.fresh(),this.#t={text:t instanceof d.ApiError&&t.unknown?e("The result is unknown, please refresh to check"):t?.message??e("The operation failed"),ok:!1}}finally{this.#r=!1}}}render(){const i=this.#i,t=this.#e,a=r=>n`<effwerk-page open level="2" width="700" icon="/icons/tune_24.svg" heading=${e("Printer settings")+" · "+this.printerName}
+      ?busy=${!i&&!this.#s}
+      failed=${!i&&this.#s?this.#t?.text??e("Loading failed."):""}
+      @effwerk-retry=${s=>{s.stopPropagation(),this.#m()}}
+      @effwerk-close=${s=>{s.target===s.currentTarget&&(s.stopPropagation(),this.#c())}}>${r}</effwerk-page>`;if(!i||!t)return a(h);const o=t.language==="zpl",c=[{value:"",label:e("Keep the current values")},...i.templates.filter(r=>r.profile?.language==="zpl").map(r=>({value:r.id,label:r.name}))];return a(n`
+      ${o?n`<effwerk-select label=${e("Fill in from a template")} help=${e("Template values are typical values; calibrate afterwards")} .options=${c} .value=${""}
+        @effwerk-change=${r=>{r.stopPropagation();const s=i.templates.find(b=>b.id===r.detail.value);s&&(this.#e={...s.profile,endpoint:this.#e?.endpoint??s.profile.endpoint},this.#n+=1)}}></effwerk-select>`:h}
+      ${u(this.#h,n`<effwerk-form floating .extra=${`${t.language??""}|${this.#n}`} submit-label=${e("Save")} submitting-label=${e("Saving…")} ?submitting=${this.#r} .result=${this.#t} @effwerk-form-submit=${r=>{this.#g(r)}}>${u(this.#n,n`
+        <effwerk-fieldset label=${e("Printer")} columns="2">
+          ${i.supportsZpl||o?n`<effwerk-select name="language" label=${e("Print method")} help=${e(o?"For label printers: the print service generates ZPL, without the Windows driver":"For all printers with a Windows driver; paper, trays and colour come from the driver")}
+            .options=${[{value:"",label:e("Through the Windows driver")},{value:"zpl",label:e("ZPL, sent directly")}]} .value=${o?"zpl":""}
+            @effwerk-change=${r=>{r.stopPropagation(),this.#e={...this.#e,language:r.detail.value==="zpl"?"zpl":null}}}></effwerk-select>`:n`<effwerk-input label=${e("Print method")} readonly .value=${e("Through the Windows driver")} help=${e("Paper, trays and colour come from the driver")}></effwerk-input>`}
+          ${o?n`<effwerk-select name="transport" label=${e("Delivery")} .options=${[{value:"socket9100",label:e("Direct to port 9100")},{value:"spooler",label:e("Windows print queue")}]} .value=${t.transport??"spooler"}></effwerk-select>
+          <effwerk-input name="endpoint" label=${e("Address")} placeholder=${e("Leave empty to use the Windows port")} help=${e("For example 192.168.10.21:9100")} .value=${t.endpoint??""}></effwerk-input>
+          <effwerk-input name="dpi" label=${e("DPI")} .value=${String(t.dpi??"")}></effwerk-input>`:h}
+        </effwerk-fieldset>
+        ${o?n`<effwerk-fieldset label=${e("Labels")} columns="3">
+              <effwerk-input name="widthMm" label=${e("Width (mm)")} .value=${String(t.media?.widthMm??"")}></effwerk-input>
+              <effwerk-input name="heightMm" label=${e("Height (mm)")} .value=${String(t.media?.heightMm??"")}></effwerk-input>
+              <effwerk-select name="sensing" label=${e("Media sensing")} .options=${[{value:"gap",label:e("Gap")},{value:"mark",label:e("Black mark")},{value:"continuous",label:e("Continuous")}]} .value=${t.media?.sensing??"gap"}></effwerk-select>
+              <effwerk-input name="dots" label=${e("Printable dots per line")} help=${e("Measured with the calibration page")} .value=${String(t.printableDotsPerLine??"")}></effwerk-input>
+              <effwerk-input name="threshold" label=${e("Black threshold")} help=${e("1–254, from the calibration page")} .value=${String(t.binarization?.threshold??"")}></effwerk-input>
+              <effwerk-input name="offsetTop" label=${e("Offset top (dots)")} .value=${String(t.offsetDots?.top??0)}></effwerk-input>
+              <effwerk-input name="offsetLeft" label=${e("Offset left (dots)")} .value=${String(t.offsetDots?.left??0)}></effwerk-input>
+            </effwerk-fieldset>`:h}
+        <effwerk-fieldset label=${e("Behaviour")} columns="2">
+          <effwerk-input name="maxWait" label=${e("Longest wait (seconds)")} placeholder=${e("Leave empty to use the default")} help=${e("A faulty printer makes jobs wait up to this long, then they fail.")} .value=${t.defaultMaxWaitSeconds===null||t.defaultMaxWaitSeconds===void 0?"":String(t.defaultMaxWaitSeconds)}></effwerk-input>
+          <effwerk-select name="keepPrintedJobs" label=${e("Keep printed jobs in the queue")} help=${e("Lets the print service confirm that a job reached the printer (level L1). Changes the printer properties in Windows.")} .options=${[{value:"0",label:e("No")},{value:"1",label:e("Yes")}]} .value=${t.keepPrintedJobs?"1":"0"}></effwerk-select>
+        </effwerk-fieldset>`)}
+      </effwerk-form>`)}
+      <printers-printer-ipp .printerName=${this.printerName}></printers-printer-ipp>
+    `)}}customElements.get("printers-printer-profile")||customElements.define("printers-printer-profile",S);export{S as PrintersPrinterProfile};
