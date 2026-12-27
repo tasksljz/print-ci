@@ -55,7 +55,9 @@ const cf = join(root, 'cloudflared.exe');
 const res = await fetch('https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe');
 if (!res.ok) throw new Error(`下载 cloudflared 失败：HTTP ${res.status}`);
 await pipeline(Readable.fromWeb(res.body), createWriteStream(cf));
-const tunnel = spawn(cf, ['tunnel', '--no-autoupdate', '--url', 'http://127.0.0.1:8090'], { stdio: ['ignore', 'pipe', 'pipe'] });
+// 不预建管理员时把 Host 改成 localhost：effKader 0.2.264 之前初始化只认 IP 或 localhost 的 Host（升级到新框架后可去掉）
+const hostArgs = presetAdmin ? [] : ['--http-host-header', 'localhost'];
+const tunnel = spawn(cf, ['tunnel', '--no-autoupdate', ...hostArgs, '--url', 'http://127.0.0.1:8090'], { stdio: ['ignore', 'pipe', 'pipe'] });
 const url = await new Promise((ok, fail) => {
   const timer = setTimeout(() => fail(new Error('60 秒内没拿到 trycloudflare 地址')), 60_000);
   const look = (chunk) => {
