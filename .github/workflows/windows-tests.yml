@@ -11,6 +11,14 @@ on:
         description: 跑中间层的浏览器测试（e2e）
         type: boolean
         default: true
+      run_tests:
+        description: 跑测试（不勾只开测试环境）
+        type: boolean
+        default: true
+      preset_admin:
+        description: 测试环境预建管理员（不勾就保留初始化页面）
+        type: boolean
+        default: true
       tunnel_minutes:
         description: 测试跑完后开 trycloudflare 测试环境保持多少分钟（0 = 不开，最多 330）
         default: '60'
@@ -20,6 +28,7 @@ permissions:
 
 jobs:
   printservice:
+    if: ${{ inputs.run_tests }}
     name: PrintService 测试
     runs-on: windows-latest
     timeout-minutes: 90
@@ -75,11 +84,12 @@ jobs:
         run: npm ci
       - name: npm test
         id: unit
+        if: ${{ inputs.run_tests }}
         shell: cmd
         working-directory: PrintManagement
         run: npm test
       - name: e2e（本机 Chrome）
-        if: ${{ inputs.run_e2e && (success() || steps.unit.conclusion == 'failure') }}
+        if: ${{ inputs.run_tests && inputs.run_e2e && (success() || steps.unit.conclusion == 'failure') }}
         shell: cmd
         working-directory: PrintManagement
         run: npx playwright test --trace off
@@ -88,4 +98,4 @@ jobs:
         shell: cmd
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node _main\ci\tunnel.mjs ${{ inputs.tunnel_minutes }}
+        run: node _main\ci\tunnel.mjs ${{ inputs.tunnel_minutes }} ${{ !inputs.preset_admin && '--no-setup' || '' }}

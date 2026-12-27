@@ -1,9 +1,10 @@
 // 测试跑完后在这台 Windows 测试机上开一个临时的测试环境，经 trycloudflare 给人打开：
 //   1. 运行 PrintService（127.0.0.1:5100）和中间层（编译版，8090）；
-//   2. 用随机密码建管理员 admin@example.com，密码用 ci/tunnel_pub.pem 加密（只有持有私钥的人能解开）；
-//   3. 开 trycloudflare 隧道，把地址和加密后的密码推到本仓库的 tunnel 分支（tunnel.json）；
+//   2. 用随机密码建管理员 admin@example.com（给 --no-setup 时不建，留着初始化页面给人自己做）；
+//   3. 开 trycloudflare 隧道，地址和密码一起用 ci/tunnel_pub.pem 加密（只有持有私钥的人能解开），推到本仓库的 tunnel 分支（tunnel.json）；
+//      公开日志里不打印地址：没预建管理员时，谁先拿到地址谁就能抢先初始化。
 //   4. 保持 MINUTES 分钟后退出（测试机随之销毁，数据不留）。
-// 用法：node <本文件> <分钟>   （工作目录是 bin 分支的根；环境变量 GITHUB_TOKEN、GITHUB_REPOSITORY 由流程给）
+// 用法：node <本文件> <分钟> [--no-setup]   （工作目录是 bin 分支的根；环境变量 GITHUB_TOKEN、GITHUB_REPOSITORY 由流程给）
 import { spawn, execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, createWriteStream } from 'node:fs';
 import { publicEncrypt, randomBytes, constants } from 'node:crypto';
@@ -13,6 +14,7 @@ import { pipeline } from 'node:stream/promises';
 
 const minutes = Math.max(1, Math.min(330, Number(process.argv[2]) || 60));
 const root = resolve('.');
+const presetAdmin = !process.argv.includes('--no-setup');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function waitHttp(url, seconds) {
@@ -37,7 +39,8 @@ const pmLog = createWriteStream(join(root, 'pm-run.log'));
 const server = spawn(process.execPath, ['Server/Main.mjs'], { cwd: pm, stdio: ['ignore', 'pipe', 'pipe'] });
 server.stdout.pipe(pmLog); server.stderr.pipe(pmLog);
 await waitHttp('http://127.0.0.1:8090/', 60);
-const password = randomBytes(12).toString('base64url');
+const password = presetAdmin ? randomBytes(12).toString('base64url') : null;
+if (presetAdmin) {
 const setup = await fetch('http://127.0.0.1:8090/api/v1/auth/setup', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', 'X-System-Request': '1' },
@@ -45,6 +48,7 @@ const setup = await fetch('http://127.0.0.1:8090/api/v1/auth/setup', {
 });
 if (!setup.ok) throw new Error(`建管理员失败：HTTP ${setup.status}`);
 console.log('中间层已在 8090 运行，管理员已建好（密码已加密，不写进日志）');
+} else console.log('中间层已在 8090 运行，没有预建管理员（打开后先做初始化）');
 
 // 3. trycloudflare
 const cf = join(root, 'cloudflared.exe');
@@ -61,14 +65,15 @@ const url = await new Promise((ok, fail) => {
   tunnel.stdout.on('data', look); tunnel.stderr.on('data', look);
 });
 await waitHttp(url, 90);
-console.log(`测试地址：${url}`);
+console.log('trycloudflare 隧道已通（地址已加密，不写进日志）');
 
 // 推到 tunnel 分支
 const pub = readFileSync(join(import.meta.dirname, 'tunnel_pub.pem'), 'utf8');
-const enc = publicEncrypt({ key: pub, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, Buffer.from(password)).toString('base64');
+const secret = JSON.stringify({ url, email: presetAdmin ? 'admin@example.com' : null, password });
+const enc = publicEncrypt({ key: pub, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, Buffer.from(secret)).toString('base64');
 const until = new Date(Date.now() + minutes * 60_000).toISOString();
 const dir = join(root, '.tunnel'); mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, 'tunnel.json'), JSON.stringify({ url, email: 'admin@example.com', passwordEncrypted: enc, until, printService: version, run: process.env.GITHUB_RUN_ID }, null, 2));
+writeFileSync(join(dir, 'tunnel.json'), JSON.stringify({ encrypted: enc, presetAdmin, until, printService: version, run: process.env.GITHUB_RUN_ID }, null, 2));
 const git = (...a) => execFileSync('git', a, { cwd: dir, stdio: 'inherit' });
 git('init', '-q', '-b', 'tunnel');
 git('-c', 'user.name=print-ci', '-c', 'user.email=print-ci@users.noreply.github.com', 'add', '-A');
