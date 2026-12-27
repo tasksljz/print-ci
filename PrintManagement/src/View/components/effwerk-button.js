@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as e,html as r,css as o}from"../lit.js";import{tokens as i,resetButton as n,trimTextBox as s}from"./theme.js";class l extends e{static formAssociated=!0;#t=typeof this.attachInternals=="function"?this.attachInternals():null;get#e(){return!!this.closest?.("fieldset:disabled")}static properties={color:{type:String,reflect:!0},type:{type:String},disabled:{type:Boolean,reflect:!0}};static styles=[i,n,o`
       :host {
         display: inline-block;

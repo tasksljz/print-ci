@@ -1,5 +1,5 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
-import{LitElement as n,html as i,css as a,nothing as o,repeat as d}from"../lit.js";import{tokens as c,skeleton as p}from"./theme.js";import{T as l,subscribe as f,unsubscribe as u}from"./utils/i18n.js";const h=[60,45,70];class b extends n{static properties={items:{attribute:!1},emptyText:{type:String,attribute:"empty-text"},busy:{type:Boolean,reflect:!0}};static styles=[c,p,a`
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
+import{LitElement as l,html as i,css as a,nothing as o,repeat as d}from"../lit.js";import{tokens as c,skeleton as p}from"./theme.js";import{T as n,subscribe as f,unsubscribe as u}from"./utils/i18n.js";const h=[60,45,70];class b extends l{static properties={items:{attribute:!1},emptyText:{type:String,attribute:"empty-text"},busy:{type:Boolean,reflect:!0}};static styles=[c,p,a`
       :host {
         display: block;
         color: var(--effwerk-text);
@@ -80,7 +80,7 @@ import{LitElement as n,html as i,css as a,nothing as o,repeat as d}from"../lit.j
       .empty {
         color: var(--effwerk-text-placeholder);
       }
-    `];constructor(){super(),this.items=[],this.emptyText=""}connectedCallback(){super.connectedCallback(),f(this)}disconnectedCallback(){super.disconnectedCallback(),u(this)}#e(){const t=new Set,e=[];for(const r of this.items??[]){const s=String(r?.key);if(t.has(s)){console.warn("effwerk-timeline: 重复的 key，只保留第一条",r.key);continue}t.add(s),e.push(r)}return e}#t(t){const e=[t.time,t.meta].filter(r=>r!=null&&r!=="");return e.length?i`<div class="meta">${e.join(" · ")}</div>`:o}render(){const t=this.#e();return!t.length&&this.busy?i`<ol class="skel" role="status" aria-label=${l("Loading…")}>
+    `];constructor(){super(),this.items=[],this.emptyText=""}connectedCallback(){super.connectedCallback(),f(this)}disconnectedCallback(){super.disconnectedCallback(),u(this)}#e=new Set;#t(){const t=new Set,e=[];for(const s of this.items??[]){const r=String(s?.key);if(t.has(r)){this.#e.has(r)||(this.#e.add(r),console.warn("effwerk-timeline: 重复的 key，只保留第一条",s.key));continue}t.add(r),e.push(s)}return e}#i(t){const e=[t.time,t.meta].filter(s=>s!=null&&s!=="");return e.length?i`<div class="meta">${e.join(" · ")}</div>`:o}render(){const t=this.#t();return!t.length&&this.busy?i`<ol class="skel" role="status" aria-label=${n("Loading…")}>
         ${h.map(e=>i`<li aria-hidden="true">
             <span class="dot grey"></span>
             <div class="title"><i class="bone" style=${"width: "+e+"%"}></i></div>
@@ -90,7 +90,7 @@ import{LitElement as n,html as i,css as a,nothing as o,repeat as d}from"../lit.j
       ${d(t,e=>e.key,e=>i`<li>
           <span class="dot ${e.tone??"grey"} ${e.current?"current":""}" aria-hidden="true"></span>
           <div class="title">${e.title}</div>
-          ${this.#t(e)}
+          ${this.#i(e)}
           <slot name="detail-${e.key}">${e.detail?i`<div class="detail">${e.detail}</div>`:o}</slot>
         </li>`)}
-    </ol>`:i`<div class="empty" role="status">${this.emptyText||l("No records yet")}</div>`}}customElements.get("effwerk-timeline")||customElements.define("effwerk-timeline",b);export{b as EffwerkTimeline};
+    </ol>`:i`<div class="empty" role="status">${this.emptyText||n("No records yet")}</div>`}}customElements.get("effwerk-timeline")||customElements.define("effwerk-timeline",b);export{b as EffwerkTimeline};

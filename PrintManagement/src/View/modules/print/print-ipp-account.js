@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as h,css as f,html as o,nothing as p}from"../../lit.js";import{tokens as m}from"../../components/theme.js";import{stateChanged as r}from"../../utils/state.js";import{Lifetime as g}from"../../utils/lifetime.js";import{formatTyped as l}from"../../utils/format.js";import{source as k,subscribe as w,unsubscribe as b}from"../../utils/i18n.js";import*as a from"../../service/api.js";import*as n from"../../service/toast.js";import*as d from"./service/ippapi.js";import"../../components/effwerk-page.js";import"../../components/effwerk-fieldset.js";import"../../components/effwerk-input.js";const s=k("print");class y extends h{static properties={userId:{attribute:!1},account:{attribute:!1}};static styles=[m,f`
       :host {
         display: contents;

@@ -1,5 +1,5 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
-import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js";import{tokens as _,resetButton as W,trimTextBox as j,clampLines as y,skeleton as H,registerArialCjk as G,trimLine as K,selectMenu as U}from"./theme.js";import"./effwerk-scroll.js";import{stateChanged as $}from"./utils/state.js";import{sortRows as X}from"./utils/sort.js";import{keyOf as Y,stateOf as A,toggleKeys as V,headToggleChecked as Z}from"./utils/selection.js";import"./effwerk-button.js";import"./effwerk-checkbox.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import"./effwerk-menu.js";import"./effwerk-readout.js";import"./effwerk-progress.js";import{T as u,locale as J,subscribe as Q,unsubscribe as ee}from"./utils/i18n.js";import{DASH as te,formatTyped as R}from"./utils/format.js";import{layoutScale as z}from"./utils/motion.js";const re=Object.freeze({stacked:!0}),L=600,m=20,M=40,P=1,ie=globalThis.CSS?.supports?.("timeline-scope","--effwerk-table-x")??!1,se=20,oe=50,ae=[50,100,200],D=6,N=[62,78,48,70,55,66],T="effwerk-table-page-size",F=()=>{try{const g=Number(localStorage.getItem(T));return Number.isFinite(g)&&g>0?Math.floor(g):null}catch{return null}},le=Symbol("no-group"),ne=g=>{try{localStorage.setItem(T,String(g))}catch{}},ce=g=>{for(let e=g;e&&e!==document.documentElement;){if(e instanceof Element){const{overflowY:t}=getComputedStyle(e);if((t==="auto"||t==="scroll")&&e.scrollHeight>e.clientHeight)return e}e=e.assignedSlot??e.parentElement??e.getRootNode().host}return document.scrollingElement},E=new CSSStyleSheet,B=()=>{const g=window.devicePixelRatio||1;E.replaceSync(":host { --hairline: "+Math.max(1,Math.floor(g))/g+"px; }"),matchMedia("(resolution: "+g+"dppx)").addEventListener("change",B,{once:!0})};B();class de extends I{static properties={variant:{type:String,reflect:!0},label:{type:String},ariaLabel:{type:String,attribute:"aria-label"},blank:{type:Boolean,reflect:!0},emptyText:{type:String,attribute:"empty-text"},clearFilters:{type:Boolean,attribute:"clear-filters"},pending:{type:String},busy:{type:Boolean,reflect:!0},failed:{type:String},editable:{type:Boolean},pickable:{type:Boolean},openable:{type:Boolean},frozen:{type:Number,reflect:!0},pageSize:{type:Number,attribute:"page-size"},pageSizes:{attribute:!1},total:{type:Number},page:{type:Number},columns:{attribute:!1},rows:{attribute:!1},sort:{attribute:!1},cell:{attribute:!1},rowActions:{attribute:!1},rowMenu:{attribute:!1},selectionMode:{type:String,attribute:"selection-mode",reflect:!0},rowKey:{attribute:"row-key"},selected:{attribute:!1},reorderable:{type:Boolean,reflect:!0},reorderHandle:{type:String,attribute:"reorder-handle",reflect:!0},rowLocked:{attribute:!1},stack:{type:String,reflect:!0},stackBelow:{type:Number,attribute:"stack-below"},stackItem:{attribute:!1},stackCompact:{type:Boolean,attribute:"stack-compact"},group:{attribute:!1},groupCollapsible:{type:Boolean,attribute:"group-collapsible"},groupLabel:{attribute:!1}};static styles=[_,W,H,O`
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
+import{LitElement as W,html as o,css as j,nothing as p,live as R}from"../lit.js";import{tokens as H,resetButton as G,trimTextBox as K,clampLines as S,skeleton as U,registerArialCjk as X,trimLine as Y,selectMenu as V}from"./theme.js";import"./effwerk-scroll.js";import{stateChanged as z}from"./utils/state.js";import{sortRows as Z}from"./utils/sort.js";import{keyOf as J,stateOf as P,toggleKeys as Q,headToggleChecked as ee}from"./utils/selection.js";import"./effwerk-button.js";import"./effwerk-checkbox.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import"./effwerk-menu.js";import"./effwerk-readout.js";import"./effwerk-progress.js";import{T as u,locale as te,subscribe as re,unsubscribe as ie}from"./utils/i18n.js";import{DASH as se,formatTyped as M}from"./utils/format.js";import{layoutScale as C}from"./utils/motion.js";const oe=Object.freeze({stacked:!0}),D=600,x=20,T=40,N=1,ae=globalThis.CSS?.supports?.("timeline-scope","--effwerk-table-x")??!1,ne=20,le=50,ce=[50,100,200],F=6,B=[62,78,48,70,55,66],q="effwerk-table-page-size",I=()=>{try{const w=Number(localStorage.getItem(q));return Number.isFinite(w)&&w>0?Math.floor(w):null}catch{return null}},de=Symbol("no-group"),he=w=>{try{localStorage.setItem(q,String(w))}catch{}},O=w=>{for(let e=w;e&&e!==document.documentElement;){if(e instanceof Element){const{overflowY:t}=getComputedStyle(e);if((t==="auto"||t==="scroll")&&e.scrollHeight>e.clientHeight)return e}e=e.assignedSlot??e.parentElement??e.getRootNode().host}return document.scrollingElement},A=new CSSStyleSheet,_=()=>{const w=window.devicePixelRatio||1;A.replaceSync(":host { --hairline: "+Math.max(1,Math.floor(w))/w+"px; }"),matchMedia("(resolution: "+w+"dppx)").addEventListener("change",_,{once:!0})};_();class fe extends W{static properties={variant:{type:String,reflect:!0},label:{type:String},ariaLabel:{type:String,attribute:"aria-label"},blank:{type:Boolean,reflect:!0},emptyText:{type:String,attribute:"empty-text"},clearFilters:{type:Boolean,attribute:"clear-filters"},pending:{type:String},busy:{type:Boolean,reflect:!0},failed:{type:String},editable:{type:Boolean},pickable:{type:Boolean},openable:{type:Boolean},frozen:{type:Number,reflect:!0},pageSize:{type:Number,attribute:"page-size"},pageSizes:{attribute:!1},total:{type:Number},page:{type:Number},columns:{attribute:!1},rows:{attribute:!1},sort:{attribute:!1},cell:{attribute:!1},rowActions:{attribute:!1},rowMenu:{attribute:!1},selectionMode:{type:String,attribute:"selection-mode",reflect:!0},rowKey:{attribute:"row-key"},selected:{attribute:!1},reorderable:{type:Boolean,reflect:!0},reorderHandle:{type:String,attribute:"reorder-handle",reflect:!0},rowLocked:{attribute:!1},stack:{type:String,reflect:!0},stackBelow:{type:Number,attribute:"stack-below"},stackItem:{attribute:!1},stackCompact:{type:Boolean,attribute:"stack-compact"},group:{attribute:!1},groupCollapsible:{type:Boolean,attribute:"group-collapsible"},groupLabel:{attribute:!1}};static styles=[H,G,U,j`
       :host {
         display: block;
         font-family: var(--effwerk-font);
@@ -17,7 +17,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
         margin-left: 3px;
       }
       .title > span {
-        ${j}
+        ${K}
       }
 
       /* 框：规格照表单分组（1px #DDDDDD、圆角 3、内边距 14）。
@@ -152,7 +152,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
         /* 列与列之间留一个 COLUMN_GAP：文件名、地址这种撑满 1fr 列的长文本，不留缝就直接贴上下一列的字
            （附件表里「…-160.pdf箱唛」连成一串）。
            **缝是从格子自己的宽里让出来的，不是加在外面**，见 #track。 */
-        column-gap: ${m}px;
+        column-gap: ${x}px;
         border-radius: var(--effwerk-radius);
         /* **行距 20**（14px 的字）—— 折成两行的单元格（「WX1115部分仓储+部分快速中转 荷兰」
            这种）行高 1 时两行字贴在一起，糊成一团。
@@ -166,7 +166,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
          而按钮是 inline-block 坐在基线上，居中的是那个行盒不是按钮，
          按钮因此比行中心高 4。 */
       .row > span:not(.cell-action):not(.frozen) {
-        ${y}
+        ${S}
       }
       /* 列的 subText：值和浅色的第二行各占一行、放不下省略号（格子本身照旧是两行的 clamp，这两行正好放下）；
          第二行 12 / 16、--effwerk-text-muted，同 Demo 状态列的变更时间 */
@@ -189,7 +189,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       }
       /* 冻结格的里层才是被 clamp 的那个块（外层要撑满行高、当背景板，见下面那段） */
       .row > .frozen > span {
-        ${y}
+        ${S}
         min-width: 0;
       }
       /* **表头不折行**（使用方反馈：「最近一次错误」在窄屏上折成两行）：fr 列的下限至少是表头文字的宽
@@ -254,7 +254,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       /* 靠右列后面紧跟的靠左列（见 WIDE_GAP）：轨道已经加宽了这么多（#track），这里让出来 */
       .row > span.after-end:not(.frozen),
       .row > .frozen.after-end > span {
-        padding-left: ${M-m}px;
+        padding-left: ${T-x}px;
       }
       .row > span.align-end {
         text-align: right;
@@ -287,7 +287,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
            （同「名字那格上下各撑 3」那条的路子，只是换了个方向）。 */
         margin-left: calc(var(--frozen-bleed) * -1);
         padding-left: var(--frozen-bleed);
-        --frozen-bleed: ${m}px;
+        --frozen-bleed: ${x}px;
       }
       /* **相邻两格叠 1px（FROZEN_OVERLAP），不是刚好挨着**：两格各是一个 sticky 层、各自按设备像素取整，
          125% 这种缩放下接缝会空出一个设备像素，底下横滚过去的文字从缝里透成一条竖虚线（实测选择列和订单号之间）。
@@ -295,16 +295,16 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
          后一格在上层，正好压住前一格内容的最后一个像素：内容撑满格子时（68 宽的列放 48 的缩略图）右边被切掉一条。
          往右铺的那 1px 落在后一格的底色范围里（同色），谁在上都不压内容。 */
       .row > .frozen:not(.frozen-end) {
-        margin-right: -${P}px;
-        padding-right: ${P}px;
+        margin-right: -${N}px;
+        padding-right: ${N}px;
       }
       /* **固定区最后一格的底色往右也铺一个列缝**（使用方反馈）：它和后面可横滚的列之间那条缝原来没人盖，
          一滚开缝里就露出滚过去的内容、紧贴着固定列的字（内容撑满时右边留白是 0），看着两列粘在一起。
          铺上之后滚开时右边照样留一个列缝的白，和没滚时一样；投影画在这个盒子的右沿，也就跟着落到留白的外沿。
          等量负外边距：格子在轨道里的位置、后一列的位置都不动；#syncFrozen 只用左沿，不受影响。 */
       .row > .frozen-end {
-        margin-right: -${m}px;
-        padding-right: ${m}px;
+        margin-right: -${x}px;
+        padding-right: ${x}px;
       }
       /* 第一格两件事：
          1. **只铺到行自己的左内边距**（= 表的左沿）。再往左是滚动区让出来的那条留白，
@@ -552,15 +552,14 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       .box.dim .group-pin > * {
         opacity: 0.4;
       }
-      /* 组标题只压暗里面的图标和文字：底色照旧不透明，钉住时盖得住底下滑过的行和卡；横滚那档钉住的那份（.gdock）也在 .box 里，一起压暗。
-         压在 .group-pin 的子元素上，和 .group-pin 自己的淡出（--group-fade）、收起组条整条的淡出各管各的，busy 的 200ms 延迟不拖慢滚动时的淡出 */
+      /* 组标题只压暗里面的外壳（组名、条数、收起图标）：组标题这一行的底色照旧，钉住时盖得住底下滑过的行和卡；横滚那档钉住的那份（.gdock）也在 .box 里，一起压暗。
+         压在 .group-pin 的子元素（外壳）上，和 .group-pin 自己的淡出（--group-fade）、收起组条整条的淡出各管各的，busy 的 200ms 延迟不拖慢滚动时的淡出 */
       :host([busy]) .gdock-clip > .group-row { pointer-events: none; }
       :host([busy]) .tbody .row,
       :host([busy]) .stack .item,
       :host([busy]) .group-pin > * {
         transition: opacity calc(0.15s * var(--effwerk-motion, 1)) 200ms;
       }
-      :host([busy]) .group-pin > .group-chev { transition: opacity calc(0.15s * var(--effwerk-motion, 1)) 200ms, transform calc(0.15s * var(--effwerk-motion, 1)); }
       /* 加载失败那一行：说明 + 重试，一格跨满 */
       .failed-row > .failed,
       .stack-failed {
@@ -613,7 +612,9 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
         padding: 0 20px;
         border: 0;
         border-bottom: 1px solid var(--effwerk-table-divider, light-dark(#ececec, #2c2c2c));
-        background: var(--effwerk-fill);
+        /* 这一行的底色（能收起的外壳也铺它，看着透明）：一行一张卡那档换成托盘的底色 */
+        --group-bg: var(--effwerk-fill);
+        background: var(--group-bg);
         color: var(--effwerk-text);
         font: inherit;
         font-size: 14px;
@@ -625,18 +626,48 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
         top: calc(var(--effwerk-table-sticky-top, 0px) + var(--effwerk-table-card-sticky-offset, 0px) + var(--effwerk-table-head-height, 44px));
         z-index: 2;
       }
-      button.group-row { cursor: pointer; }
-      @media (hover: hover) and (pointer: fine) {
-        button.group-row:not(.in-stack):hover { background: var(--effwerk-fill-input); }
-        button.group-row.in-stack.closed:hover { border-color: var(--effwerk-border-button-strong, var(--effwerk-border)); }
+      .group-pin { display: inline-flex; align-items: center; min-width: 0; }
+      /* 组名外壳（组件库修订 478，用户定）：组名、条数（能收起时连同收起图标）装进一个圆角外壳。
+         有边框 = 能点（框架规则，用户定）：只分组时点不动，外壳只铺底色、不画边框；往左伸出自己的内边距 12，组名的字和第一列的字对齐 */
+      .group-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-sizing: border-box;
+        height: 26px;
+        min-width: 0;
+        margin: 0;
+        margin-inline-start: -12px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 13px;
+        background: var(--effwerk-fill-tag);
+        color: inherit;
+        font: inherit;
+        text-align: start;
       }
-      .group-pin { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
-      .group-label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-      .group-count { color: var(--effwerk-text-muted); font-weight: normal; }
+      /* 能收起：外壳是一颗按钮（点击只在外壳里，不是整行），画边框；底色同这一行（看着透明，挡住从后面穿过来的线）。
+         收起图标贴外壳左边：外壳 26 高含描边、图标 20，左内边距 2，上下左空一样（图标和外壳左端的半圆同心）；
+         往左伸出描边 1 + 内边距 2，图标落在这一行的内边距上、和第一列的字对齐 */
+      button.group-tag {
+        margin-inline-start: -3px;
+        padding-inline-start: 2px;
+        /* 描边用 border-strong（用户在原型上定的深浅：底色透明时要一眼看得出是颗按钮，button 那档的描边太淡） */
+        border: 1px solid var(--effwerk-border-strong);
+        background: var(--group-bg);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        button.group-tag:hover { background: var(--effwerk-fill-input); }
+      }
+      /* 外壳 26 高、不长高：组名只画一行，窄了截掉（不折行冲出外壳）；条数不截 */
+      .group-label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; }
+      .group-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .group-count { flex: none; color: var(--effwerk-text-muted); font-weight: normal; }
       /* 收起 / 展开的图标在组名前面（用户定）：expand_circle_down，收起朝下、展开转 180 度朝上；淡色 */
       .group-chev {
         flex: none;
-        margin-inline-start: -2px;
         color: var(--effwerk-text-muted);
         transform: rotate(180deg);
         transition: transform calc(0.15s * var(--effwerk-motion, 1));
@@ -644,21 +675,27 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       @media (prefers-reduced-motion: reduce) {
         .group-chev { transition: none; }
       }
-      .closed > .group-pin > .group-chev { transform: none; }
-      /* 一行一张卡：跨满整排；展开的组名和收起的组条同一套内边距、描边（展开时透明），图标和组名上下对齐（用户定） */
+      .closed .group-chev { transform: none; }
+      /* 一行一张卡：跨满整排；这一行不画底色（只有外壳，下面的线和卡照样看得见，用户定），钉住时才铺托盘的底色挡住底下滑过的卡
+         （floating：离开了本来的位置，#syncStackPins 打；stuck：贴着钉住的卡片头，另外往下多铺 8、画底边） */
       .group-row.in-stack {
         grid-column: 1 / -1;
         min-height: 30px;
         padding: 0 12px;
         border: 1px solid transparent;
-        background: var(--table-card-bg, var(--effwerk-page));
+        --group-bg: var(--table-card-bg, var(--effwerk-page));
+        background: transparent;
         /* 卡片头底边下面那条缝是透明的（卡从底边底下滑进去，组件库修订 439），组名钉在底边下面、盖住这条缝 */
         top: calc(var(--effwerk-table-sticky-top, 0px) + var(--effwerk-table-card-sticky-offset, 0px) - var(--effwerk-table-sticky-lift, 0px) + var(--effwerk-card-head-top, 0px) + 2px);
         z-index: 3;
       }
-      /* 贴着钉住的卡片头时（stuck，#syncGroupPins 打）和底下滑过的卡分开：底色往下多铺 8，再画一条底边（同卡片头钉住时那条），
-         左右铺满托盘；box-shadow / 绝对定位都不占流内高度，钉住那一刻卡不跳。卡片头自己那条底边由卡片收起（宿主 data-grouped） */
-      .group-row.in-stack.stuck { box-shadow: 0 8px 0 var(--table-card-bg, var(--effwerk-page)); }
+      /* 贴着钉住的卡片头时（stuck，#syncStackPins 打）和底下滑过的卡分开：底色往下多铺 8，再画一条底边（同卡片头钉住时那条），
+         左右铺满托盘；box-shadow / 绝对定位都不占流内高度，钉住那一刻卡不跳。卡片头自己那条底边由卡片收起（宿主 data-grouped）；
+         被下一组顶上来、这条底边淡出时卡片头那条按 1 - fade 淡入（#setGrouped 写 --table-group-head-line，组件库修订 478） */
+      .group-row.in-stack.floating { background: var(--group-bg); }
+      .group-row.in-stack.stuck { background: var(--group-bg); box-shadow: 0 8px 0 var(--group-bg); }
+      /* 能收起的外壳左边和卡的左边对齐：伸出这一行的内边距 12 + 描边 1 */
+      .group-row.in-stack button.group-tag { margin-inline-start: -13px; }
       .group-row.in-stack.stuck::after {
         content: '';
         position: absolute;
@@ -669,18 +706,13 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
         height: 1px;
         background: var(--effwerk-border);
         pointer-events: none;
+        /* 被下一组顶走时跟着组名一起淡出：不然这条线从顶上来的那个外壳下面穿过去 */
+        opacity: var(--group-fade, 1);
       }
-      /* 钉住的组名被下一个顶上来时淡出（#syncGroupPins 写 --group-fade）：只淡文字和图标，底色留着，底下滑过的卡不透出来 */
+      /* 钉住的组名被下一个顶上来时淡出（#syncStackPins 写 --group-fade）：只淡外壳，这一行的底色留着，底下滑过的卡不透出来 */
       .group-row.in-stack > .group-pin { opacity: var(--group-fade, 1); }
       /* 收起的组下面没有行：不钉（钉着会和下一组钉住的组名叠在一起），跟着滚走 */
       .group-row.closed { position: relative; top: auto; }
-      /* 一行一张卡那档收起的组画成一张合起来的卡（同卡的描边、圆角、底色），全部收起时一页是一列卡、不是几行散字 */
-      button.group-row.in-stack.closed {
-        min-height: 46px;
-        border-color: var(--effwerk-border);
-        border-radius: var(--effwerk-radius);
-        background: var(--table-row);
-      }
       /* 表比卡片宽、横着滚的那一档：滚动区成了 sticky 的滚动祖先、纵向不滚，组标题在里面钉不住
          （偏移反而把第一个组标题推到第一行上面）：里面那份退回静态、文字横向钉在左边，纵向钉住交给滚动区外面的 .gdock（同表头的 dock） */
       .scroller.is-scrollable .group-row:not(.in-stack) { position: static; }
@@ -749,7 +781,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       }
       .pill > b,
       .pill > span {
-        ${K}
+        ${Y}
       }
       .pill b {
         color: var(--effwerk-text-count);
@@ -776,7 +808,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       /* 两颗菜单：浮层**和触发器等宽、盖住它**（同下拉、同日期框那套），
          最多露 6 项，再多自己滚。 */
       .pager effwerk-menu {
-        ${U}
+        ${V}
       }
 
       /* ───────── card：主界面卡片里那张列表 ─────────
@@ -873,7 +905,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
          - ::after 才是真正的灰底 + 圆角，叠在白底上
 
          于是「工具栏 → 缝 → 表头」在表头这一层里就是**连成一片的不透明白**，
-         卡片头压在它上面（z 4 对 2）。两层重叠的是整整一条缝（16），不是一条线 ——
+         卡片头压在它上面（z 4 对 3）。两层重叠的是整整一条缝（16），不是一条线 ——
          缩放取整怎么差也差不出一条透明的缝。卡片头仍在上层，它里面的排序菜单、提示气泡
          照旧盖得住表头。
 
@@ -1069,7 +1101,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
            控件在里面居中，左右边距就一样了（见 SELECT_TRACK）。后面还有钉住的列时，那一格照旧往左铺一个列缝、
            叠在这一格上面（同色），也就不需要那 1px 防接缝了 */
         padding-right: 0;
-        margin-right: -${m}px;
+        margin-right: -${x}px;
         justify-content: center;
         align-items: flex-start;
       }
@@ -1311,7 +1343,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       /* **标题中等粗细 500**（用户要的：iPhone 深色下标题 15 和字段的值 14 看着一样大、卡片层次不够；
          比过 16、17、16 + 500、15 + 600，选了 15 + 500：字号不变，卡片高度、标题和行尾按钮的对齐都不动；600 中文长标题偏重） */
       .item-title {
-        ${y}
+        ${S}
         --effwerk-clamp-lines: var(--effwerk-table-stack-title-lines, 1);
         font-size: 15px;
         font-weight: 500;
@@ -1404,7 +1436,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
         border-bottom: 1px solid var(--effwerk-border);
       }
       .item-key-label {
-        ${y}
+        ${S}
         min-width: 0;
         color: var(--effwerk-text-muted);
       }
@@ -1516,21 +1548,16 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
         -webkit-user-select: text;
         user-select: text;
       }
-    `];#k;#W;#j=0;#we=!1;#ve=-1;#w=0;#a=0;#v;#x;#R;#H=!1;#G=null;#xe;#f;get#g(){return this.#f}set#g(e){const t=this.#f;this.#f=e,$(this,"#page",t,e)}#y;get#$(){return this.#y}set#$(e){const t=this.#y;this.#y=e,$(this,"#size",t,e)}#z;#L=null;#K=!1;#U=!1;get#e(){return this.#U}set#e(e){const t=this.#U;this.#U=e,this.toggleAttribute("stacked",e),$(this,"#stacked",t,e)}get#ye(){const e=Number(this.stackBelow);return e>0?e:L}#X=1/0;#$e=-1;#Y=-1;#V=null;get#r(){return this.#V}set#r(e){const t=this.#V;this.#V=e,$(this,"#drag",t,e)}#Z=null;#M=null;#P=0;#ze=null;#D=null;#N=null;constructor(){super();for(const e of["effwerk-open","effwerk-close","effwerk-select"])this.addEventListener(e,t=>t.stopPropagation());this.#k=!1,this.#W=()=>{this.#Ge(),this.#Q({fromResize:!0}),this.#ee(),this.#B(),this.#te()},this.variant="",this.label="",this.ariaLabel="",this.blank=!1,this.emptyText="",this.clearFilters=!1,this.group=null,this.groupCollapsible=!1,this.groupLabel=null,this.pending="",this.busy=!1,this.failed="",this.stack="",this.stackBelow=L,this.stackItem=null,this.stackCompact=!1,this.#v=!1,this.#x=!1,this.editable=!1,this.pickable=!1,this.openable=!1,this.frozen=0,this.pageSize=oe,this.pageSizes=ae,this.total=null,this.page=1,this.#y=F(),this.#z=!1,this.#f=1,this.columns=[],this.rows=[],this.sort=null,this.cell=(e,t)=>t?.[e.key]??"",this.rowActions=null,this.rowMenu=null,this.selectionMode="",this.rowKey="id",this.selected=[],this.reorderable=!1,this.reorderHandle="end",this.rowLocked=null}get#i(){return this.variant==="card"}get#l(){const e=Number(this.pageSize);if(!Number.isFinite(e)||e<=0)return 0;const t=Number(this.#c?this.#z?this.#$:e:this.#$??e);return Number.isFinite(t)&&t>0?Math.floor(t):e}static rememberedPageSize(e){const t=F();return t!=null&&Array.isArray(e)&&e.includes(t)?t:null}get#c(){return this.total!=null&&Number.isFinite(Number(this.total))}get effectivePageSize(){return this.#l}get#J(){if(!this.#c)return this.#g;const e=Math.floor(Number(this.page));return Math.min(Math.max(Number.isFinite(e)?e:1,1),this.#T)}get#Se(){return[...new Set([...this.pageSizes??[],this.#l])].sort((t,r)=>t-r).map(t=>({value:t,label:String(t)}))}get#T(){const e=this.#l;if(!e)return 1;const t=this.#c?Math.max(0,Number(this.total)):this.rows.length;return Math.max(1,Math.ceil(t/e))}get#lt(){const e=this.#l;return this.#c?e?(this.#J-1)*e:0:!e||this.rows.length<=e?0:(this.#g-1)*e}#nt(e){this.#G={x:e.clientX,y:e.clientY}}#Ce(e,t,r){const i=this.#G;this.#G=null,!(i&&Math.hypot(e.clientX-i.x,e.clientY-i.y)>4)&&this.#ae("effwerk-pick",t,r)}get#ct(){const e=this.#xe,t=J();if(e&&e.rows===this.rows&&e.sort===this.sort&&e.columns===this.columns&&e.lang===t)return e.entries;const r=X(this.rows,this.sort,this.columns);return this.#xe={rows:this.rows,sort:this.sort,columns:this.columns,lang:t,entries:r},r}get#m(){const e=this.#ct,t=this.#l;if(this.#c||!t||e.length<=t)return e;const r=(this.#g-1)*t;return e.slice(r,r+t)}#dt(e){return!this.sort?.key||e.key!==this.sort.key?p:this.sort.direction==="desc"?"descending":"ascending"}#d=()=>{!this.group||this.#S||(this.#S=requestAnimationFrame(()=>{this.#S=0,this.#ht()}))};#S=0;#h=[];#p=void 0;#ht(){const e=this.renderRoot;e&&(this.#ut(e),this.#ft(e),this.#pt(e))}#ft(e){const t=[...e.querySelectorAll(".scroller .group-row:not(.in-stack)")],r=this.hasAttribute("data-dock"),i=r?[]:t.map(s=>s.getBoundingClientRect().top);t.forEach((s,a)=>{const c=!r&&a+1<t.length&&!s.classList.contains("closed")&&i[a+1]<=i[a]+.5;s.style.visibility=c?"hidden":""})}#pt(e){const t=e.querySelector(".gdock-clip");if(!t){this.#p=void 0;return}if(!this.hasAttribute("data-dock")){t.hidden=!0,this.#p=void 0;return}const r=t.parentElement.getBoundingClientRect().top,i=[...e.querySelectorAll(".scroller .group-row:not(.in-stack):not(.closed)")];let s=-1;for(let k=0;k<i.length&&i[k].getBoundingClientRect().top<r-.5;k++)s=k;if(s<0){t.hidden=!0,this.#p=void 0;return}const a=i[s],c=a.getBoundingClientRect().height,n=[...e.querySelectorAll(".scroller .group-row:not(.in-stack)")],l=n[n.indexOf(a)+1],h=e.querySelector(".scroller .tbody");let d=0;if(l&&(d=Math.min(0,l.getBoundingClientRect().top-r-c)),h&&(d=Math.min(d,h.getBoundingClientRect().bottom-r-c)),this.#p!==a.dataset.gkey||!t.firstElementChild){this.#p=a.dataset.gkey;const k=a.cloneNode(!0);k.removeAttribute("role"),k.removeAttribute("aria-expanded"),k.tabIndex=-1,k.addEventListener("click",()=>{this.busy||a.click()}),t.replaceChildren(k)}const f=e.querySelector(".scroller").getBoundingClientRect(),w=t.parentElement.getBoundingClientRect(),b=a.getBoundingClientRect(),v=a.querySelector(".group-pin")?.getBoundingClientRect(),S=Math.max(b.left,f.left),q=Math.min(b.right,f.right);t.style.left=`${f.left-w.left}px`,t.style.right="auto",t.style.width=`${f.width}px`;const x=t.firstElementChild;x.style.left=`${S-f.left}px`,x.style.width=`${Math.max(0,q-S)}px`,v&&(x.style.paddingLeft=`${v.left-S}px`),x.style.transform=d?`translateY(${d}px)`:"",t.style.height=`${c}px`,t.hidden=!1}#ut(e){const t=[...e.querySelectorAll(".group-row.in-stack")],r=this.closest("effwerk-table-card");if(!t.length){this.#F(!1);return}const i=r?.shadowRoot?.querySelector(".head");let s=null;if(i){const l=i.getBoundingClientRect(),h=getComputedStyle(i,"::after"),d=parseFloat(h.left),f=parseFloat(h.right);s={left:l.left+(Number.isFinite(d)?d:0),right:l.right-(Number.isFinite(f)?f:0)}}let a=!1;const c=!!i?.classList.contains("is-stuck");let n=-1/0;if(i){const l=parseFloat(getComputedStyle(i,"::after").bottom);n=i.getBoundingClientRect().bottom-(Number.isFinite(l)?l:0)}t.forEach((l,h)=>{const d=l.getBoundingClientRect(),f=l.classList.contains("closed"),w=c&&!f&&d.top-n<4;l.classList.toggle("stuck",w);let b=1;if(c){if(w){const v=t[h+1]?.getBoundingClientRect();v&&(b=Math.min(b,(v.top-d.top)/d.height))}d.top<n&&(b=Math.min(b,(d.bottom-n)/d.height))}b=Math.max(0,Math.min(1,b)),l.style.opacity=f&&b<1?String(b):"",l.style.setProperty("--group-fade",f?"1":String(b)),l.style.visibility=b===0?"hidden":"",w&&b>0&&(a=!0,s&&(l.style.setProperty("--gline-l",`${s.left-d.left}px`),l.style.setProperty("--gline-r",`${d.right-s.right}px`)))}),this.#F(a)}#F(e){const t=e?this.closest("effwerk-table-card"):this.#u;if(!e){this.#u?.removeAttribute("data-grouped"),this.#u=null;return}this.#u&&this.#u!==t&&this.#u.removeAttribute("data-grouped"),t?.setAttribute("data-grouped",""),this.#u=t}#u=null;#Ee(){if(!this.#h.length){this.#h=[window];for(let e=this.parentNode??this.getRootNode().host;e;e=e.parentNode??e.host)e instanceof Element&&this.#h.push(e),e instanceof Element&&e.shadowRoot&&this.#h.push(e.shadowRoot);for(const e of this.#h)e.addEventListener("scroll",this.#d,{passive:!0,capture:!0});window.addEventListener("resize",this.#d,{passive:!0})}}#Ae(){for(const e of this.#h)e.removeEventListener("scroll",this.#d,{capture:!0});this.#h.length&&window.removeEventListener("resize",this.#d),this.#h=[],cancelAnimationFrame(this.#S),this.#S=0}connectedCallback(){super.connectedCallback(),this.group&&(this.#Ee(),this.#d());const e=this.renderRoot;e&&!e.adoptedStyleSheets.includes(E)&&(e.adoptedStyleSheets=[...e.adoptedStyleSheets,E]),Q(this),G(),this.#R=new ResizeObserver(this.#W),this.#R.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this.#Ae(),this.#F(!1),ee(this),this.#R?.disconnect(),this.#R=null,cancelAnimationFrame(this.#w),this.#w=0,cancelAnimationFrame(this.#a),this.#a=0,this.#ge(),this.#Z?.()}#Q({fromResize:e=!1}={}){const t=this.renderRoot?.querySelector(".scroller");if(this.#e){t?.toggleAttribute("off",!0);const l=this.#Re(),h=this.#Y>0&&l>0?this.#$e+(l-this.#Y):this.clientWidth;if(this.#i&&(this.stack==="on"||this.stack==="auto"&&h<this.#ye&&h<this.#X-.5))return;this.#Le(e,!1);return}const r=t?.querySelector(".table"),i=t?.viewport;if(!t||!r||!i)return;const s=r.style.width;r.style.width=this.#i?"min-content":"max-content";const a=r.offsetWidth;r.style.width=s;let c;if(this.#i)c=this.clientWidth;else{const l=getComputedStyle(i);c=i.clientWidth-parseFloat(l.paddingLeft)-parseFloat(l.paddingRight)}const n=a>c+.5;if(this.#i&&(this.stack==="on"||this.stack==="auto"&&n&&c<this.#ye)){this.#X=a,this.#$e=c,this.#Y=this.#Re(),this.#k=!1,t.classList.remove("is-scrollable"),this.#Le(e,!0);return}if(t.toggleAttribute("off",!n),cancelAnimationFrame(this.#a),this.#a=0,n!==this.#k){if(e){this.#a=requestAnimationFrame(()=>{this.#a=0,this.#Q(),this.#ee(),this.#B(),this.#te()});return}this.#k=n,t.classList.toggle("is-scrollable",n)}}#Re(){for(let e=this.parentElement;e;e=e.parentElement)if(e.clientWidth>0)return e.clientWidth;return 0}#Le(e,t){if(cancelAnimationFrame(this.#a),this.#a=0,!e){this.#e=t;return}this.#a=requestAnimationFrame(()=>{this.#a=0,this.#e=t})}#B(){const e=this.renderRoot?.querySelector(".scroller"),t=e?.querySelector(".table"),r=t?.querySelector(".row");if(!t||!e||!r)return;const i=this.#Ue;e.classList.toggle("has-frozen",i>0);for(const h of[...t.style].filter(d=>d.startsWith("--frozen-")))t.style.removeProperty(h);const s=getComputedStyle(r).gridTemplateColumns.split(" ").map(h=>Number.parseFloat(h)),a=e.viewport;if(!a){if(this.#H)return;this.#H=!0,Promise.resolve(e.updateComplete).then(()=>{this.#H=!1,this.#B()});return}const c=Number.parseFloat(getComputedStyle(a).paddingLeft),n=Number.parseFloat(getComputedStyle(r).paddingLeft);let l=n;if(i){t.style.setProperty("--frozen-lip",`${n}px`);for(let h=0;h<i;h+=1){const d=h===0?-c:l-m;t.style.setProperty(`--frozen-${h}`,`${d}px`),l+=(s[h]||0)+m}}}#ee(){const e=this.renderRoot?.querySelector(".scroller .table");if(!e)return;let t=0,r=0,i=0;const s=[],a=z(e);for(const n of e.querySelectorAll(".tbody .row > .cell-tail")){r+=1;const l=[...n.children];if(!l.length)continue;i+=1,l.forEach(d=>d.getBoundingClientRect().width===0&&d.updateComplete&&s.push(d));const h=(l.at(-1).getBoundingClientRect().right-l[0].getBoundingClientRect().left)/a;t=Math.max(t,h)}if(s.length&&this.#ve!==this.#j&&(this.#ve=this.#j,Promise.all(s.map(n=>n.updateComplete)).then(()=>{this.isConnected&&(cancelAnimationFrame(this.#w),this.#w=requestAnimationFrame(()=>{this.#w=0,this.isConnected&&this.#W()}))}).catch(()=>{})),!r||i&&!t){e.style.removeProperty("--tail-w");return}const c=`${Math.ceil(t)}px`;e.style.getPropertyValue("--tail-w")!==c&&e.style.setProperty("--tail-w",c)}#bt(e){e.currentTarget.classList.toggle("is-scrolled",e.detail.left>.5),this.#re(),this.#d()}#te(){const e=this.#i&&this.#k;this.group&&e!==this.hasAttribute("data-dock")&&this.#d(),this.toggleAttribute("data-dock",e);const t=this.renderRoot?.querySelector(".dock-clip"),r=this.renderRoot?.querySelector(".scroller"),i=r?.querySelector(".table"),s=i?.querySelector(".thead"),a=t?.querySelector(".table"),c=t?.querySelector(".thead");if(!e||!t||!s||!c)return;c.style.gridTemplateColumns=getComputedStyle(s).gridTemplateColumns,a.style.width=`${i.getBoundingClientRect().width/z(i)}px`;for(const l of[...a.style].filter(h=>h.startsWith("--frozen-")))a.style.removeProperty(l);for(const l of[...i.style].filter(h=>h.startsWith("--frozen-")))a.style.setProperty(l,i.style.getPropertyValue(l));t.classList.toggle("has-frozen",r.classList.contains("has-frozen"));const n=r.viewport;n&&a.style.setProperty("--effwerk-table-dock-range",`${Math.max(0,n.scrollWidth-n.clientWidth)}px`),this.#re()}#re(){const e=this.renderRoot?.querySelector(".scroller"),t=this.renderRoot?.querySelector(".dock-clip");!e||!t||(t.scrollLeft=ie?0:e.viewport?.scrollLeft??0,t.classList.toggle("is-scrolled",e.classList.contains("is-scrolled")))}#gt(){const e=this.renderRoot?.querySelector(".scroller")?.viewport;e&&(e.scrollLeft=0,this.#re())}#Me(e){const t=e.target.name==="action",r=e.target.assignedNodes({flatten:!0}).some(i=>i.nodeType!==Node.TEXT_NODE||i.textContent.trim()!=="");(t?this.#x:this.#v)!==r&&(t?this.#x=r:this.#v=r,this.requestUpdate(),this.#Pe())}#Pe(){this.toggleAttribute("data-head",!!this.label||this.#v),this.toggleAttribute("data-action",this.#x)}willUpdate(e){(e.has("busy")||e.has("failed"))&&this.#ge(),e.has("columns")&&this.#e&&(this.#X=1/0),e.has("pageSize")&&this.hasUpdated&&(this.#y=null,this.#z=!1);const t=e.has("rows")&&!e.has("sort")&&this.#mt();this.#D=e.has("rows")?null:this.#D,(e.has("rows")||e.has("sort"))&&!t&&(this.#f=1),this.#f>this.#T&&(this.#f=this.#T),(e.has("page")||e.has("rows"))&&(this.#K=e.has("page")&&this.#L!=null&&Number(this.page)===this.#L,this.#L=null),["rows","rowActions","rowMenu","columns","sort","pageSize","page","total","#page","#size","reorderable"].some(i=>e.has(i))&&(this.#j+=1)}updated(e){if(e.has("label")&&this.#Pe(),this.#p=void 0,this.group?(this.isConnected&&this.#Ee(),this.#d()):e.has("group")&&(this.#Ae(),this.#F(!1)),this.stack==="on"&&this.#e&&(this.rows.length>0||this.busy)){const t=String(this.#Xe||1);this.getAttribute("stack-fit")!==t&&this.setAttribute("stack-fit",t)}else this.removeAttribute("stack-fit");if(this.#Ge(),this.#ee(),this.#Q(),this.#B(),this.#te(),e.has("columns")&&e.get("columns")&&this.#gt(),(e.has("#page")||this.#K)&&this.scrollIntoView({block:"start",inline:"nearest"}),this.#K=!1,this.#N!=null&&e.has("rows")){const t=this.rows.findIndex(r=>this.#t(r)===this.#N);this.#N=null,this.renderRoot.querySelector(`.tbody > [data-index="${t}"] .cell-drag effwerk-icon-button`)?.focus()}}get#s(){return!!this.reorderable&&!this.sort?.key&&!this.group}#ie(e){return typeof this.rowLocked=="function"&&!!this.rowLocked(e)}#mt(){const e=this.#D;return!e||e.length!==this.rows.length?!1:this.rows.every((t,r)=>this.#t(t)===e[r])}#De(e,t,r,i){const s=t.map(a=>this.#t(a));this.#D=s,this.dispatchEvent(new CustomEvent("effwerk-reorder",{detail:{keys:s,rows:t,key:this.#t(e),row:e,from:r,to:i},bubbles:!0,composed:!0}))}#Ne(e){return this.rows.every((t,r)=>!this.#ie(t)||e[r]===t)}#kt(e,t){const r=this.rows,i=r.indexOf(e);if(i<0||t<0||t>=r.length||t===i)return!1;const s=r.slice();return s.splice(i,1),s.splice(t,0,e),this.#Ne(s)?(this.#De(e,s,i,t),!0):!1}#se(e){return this.rows.find(t=>this.#t(t)===e)}#Te(e,t){const r=this.#se(e);if(!r)return null;const i=this.rows.indexOf(r),s=this.#m.filter(l=>l.row!==r),a=this.rows.filter(l=>l!==r);if(!s.length)return{next:this.rows,from:i,to:i};const c=t<s.length?a.indexOf(s[t].row):a.indexOf(s[s.length-1].row)+1,n=a.slice();return n.splice(c,0,r),this.#Ne(n)?{next:n,from:i,to:c}:null}#wt(e,t){const r=this.#m.filter(i=>this.#t(i.row)!==e).length;for(let i=0;i<=r;i+=1)for(const s of i?[t-i,t+i]:[t])if(s>=0&&s<=r&&this.#Te(e,s))return s;return-1}#vt(e,t){if(!this.#s||e.button>0||this.#ie(t)||this.#r||!e.composedPath().some(s=>s.classList?.contains("cell-drag")))return;const r=e.currentTarget.getBoundingClientRect(),i=this.renderRoot.querySelector(".scroller")?.getBoundingClientRect()??r;this.#M={key:this.#t(t),x:e.clientX,y:e.clientY,dy:e.clientY-r.top,left:r.left,width:r.width,height:r.height,clipLeft:Math.max(r.left,i.left),clipRight:Math.min(r.right,i.right)},e.preventDefault(),window.addEventListener("pointermove",this.#Be),window.addEventListener("pointerup",this.#qe),window.addEventListener("pointercancel",this.#q),this.#Z=this.#q,this.#xt(e.clientX,e.clientY)}#xt(e,t){const r=this.#M;this.#M=null,this.#ze=ce(this);const i=this.#m.filter(a=>this.#t(a.row)!==r.key),s=this.#m.findIndex(a=>this.#t(a.row)===r.key);this.#Fe(!0),this.#r={...r,x:e,y:t,at:s<0?-1:Math.min(s,i.length)},this.#P=requestAnimationFrame(this.#Oe)}#Fe(e){const t=this.renderRoot?.querySelector(".scroller .table");t&&(e&&!this.#e?t.style.minWidth=`${t.getBoundingClientRect().width/z(t)}px`:t.style.removeProperty("min-width"))}#Be=e=>{this.#r&&(e.preventDefault(),this.#Ie(e.clientX,e.clientY))};#qe=()=>{const e=this.#r;if(this.#q(),!e||e.at<0)return;const t=this.#Te(e.key,e.at);t&&t.to!==t.from&&this.#De(this.#se(e.key),t.next,t.from,t.to)};#q=()=>{window.removeEventListener("pointermove",this.#Be),window.removeEventListener("pointerup",this.#qe),window.removeEventListener("pointercancel",this.#q),cancelAnimationFrame(this.#P),this.#P=0,this.#M=null,this.#Z=null,this.#r&&this.#Fe(!1),this.#r=null};#Ie(e,t){const r=this.#r,i=this.renderRoot.querySelector(this.#e?".stack > .tbody":".table > .tbody");if(!i)return;const s=i.getBoundingClientRect(),a=e<s.left||e>s.right||t<s.top-r.height||t>s.bottom+r.height;let c=-1;if(!a){c=0;for(const n of i.querySelectorAll(":scope > [data-key]")){if(n.dataset.key===String(r.key))continue;const l=n.getBoundingClientRect();(this.#e?l.bottom<t||l.top<=t&&l.left+l.width/2<e:l.top+l.height/2<t)&&(c+=1)}c=this.#wt(r.key,c)}this.#r={...r,x:e,y:t,at:c}}#Oe=()=>{const e=this.#r;if(!e)return;const t=this.#ze,r=t===document.scrollingElement?{top:0,bottom:window.innerHeight}:t.getBoundingClientRect(),i=40,s=r.top+i-e.y,a=e.y-(r.bottom-i),c=s>0?-Math.min(s,i)/4:a>0?Math.min(a,i)/4:0;if(c){const n=t.scrollTop;t.scrollTop=n+c,t.scrollTop!==n&&this.#Ie(e.x,e.y)}this.#P=requestAnimationFrame(this.#Oe)};#oe(e){return this.#r!=null&&this.#r.key===this.#t(e)}#b=new Set;#_e(e,t,r){if(!this.group)return e.map(r);const i=new Map;for(const c of e){if(c.placeholder)continue;const n=this.group(c.row).key;i.set(n,(i.get(n)??0)+1)}const s=[];let a=le;for(const c of e){if(c.placeholder){s.push(r(c));continue}const n=this.group(c.row);n.key!==a&&(a=n.key,s.push(this.#yt(n,n.count??i.get(n.key),t))),!(this.groupCollapsible&&this.#b.has(n.key))&&s.push(r(c))}return s}#yt(e,t,r){const i=this.groupCollapsible&&this.#b.has(e.key),s=o`<span class="group-pin"
-      >${this.groupCollapsible?o`<effwerk-icon class="group-chev" name="expand_circle_down" aria-hidden="true"></effwerk-icon>`:""}<span
+    `];#k;#W;#j=0;#xe=!1;#ve=-1;#w=0;#a=0;#x;#v;#A;#H=!1;#G=null;#ye;#f;get#b(){return this.#f}set#b(e){const t=this.#f;this.#f=e,z(this,"#page",t,e)}#y;get#$(){return this.#y}set#$(e){const t=this.#y;this.#y=e,z(this,"#size",t,e)}#S;#L=null;#K=!1;#U=!1;get#e(){return this.#U}set#e(e){const t=this.#U;this.#U=e,this.toggleAttribute("stacked",e),z(this,"#stacked",t,e)}get#$e(){const e=Number(this.stackBelow);return e>0?e:D}#X=1/0;#Se=-1;#Y=-1;#V=null;get#r(){return this.#V}set#r(e){const t=this.#V;this.#V=e,z(this,"#drag",t,e)}#Z=null;#P=null;#M=0;#ze=null;#D=null;#T=null;constructor(){super();for(const e of["effwerk-open","effwerk-close","effwerk-select"])this.addEventListener(e,t=>t.stopPropagation());this.#k=!1,this.#W=()=>{this.#Ue(),this.#Q({fromResize:!0}),this.#ee(),this.#B(),this.#te()},this.variant="",this.label="",this.ariaLabel="",this.blank=!1,this.emptyText="",this.clearFilters=!1,this.group=null,this.groupCollapsible=!1,this.groupLabel=null,this.pending="",this.busy=!1,this.failed="",this.stack="",this.stackBelow=D,this.stackItem=null,this.stackCompact=!1,this.#x=!1,this.#v=!1,this.editable=!1,this.pickable=!1,this.openable=!1,this.frozen=0,this.pageSize=le,this.pageSizes=ce,this.total=null,this.page=1,this.#y=I(),this.#S=!1,this.#f=1,this.columns=[],this.rows=[],this.sort=null,this.cell=(e,t)=>t?.[e.key]??"",this.rowActions=null,this.rowMenu=null,this.selectionMode="",this.rowKey="id",this.selected=[],this.reorderable=!1,this.reorderHandle="end",this.rowLocked=null}get#i(){return this.variant==="card"}get#n(){const e=Number(this.pageSize);if(!Number.isFinite(e)||e<=0)return 0;const t=Number(this.#c?this.#S?this.#$:e:this.#$??e);return Number.isFinite(t)&&t>0?Math.floor(t):e}static rememberedPageSize(e){const t=I();return t!=null&&Array.isArray(e)&&e.includes(t)?t:null}get#c(){return this.total!=null&&Number.isFinite(Number(this.total))}get effectivePageSize(){return this.#n}get#J(){if(!this.#c)return this.#b;const e=Math.floor(Number(this.page));return Math.min(Math.max(Number.isFinite(e)?e:1,1),this.#N)}get#Ce(){return[...new Set([...this.pageSizes??[],this.#n])].sort((t,r)=>t-r).map(t=>({value:t,label:String(t)}))}get#N(){const e=this.#n;if(!e)return 1;const t=this.#c?Math.max(0,Number(this.total)):this.rows.length;return Math.max(1,Math.ceil(t/e))}get#ct(){const e=this.#n;return this.#c?e?(this.#J-1)*e:0:!e||this.rows.length<=e?0:(this.#b-1)*e}#dt(e){this.#G={x:e.clientX,y:e.clientY}}#Ee(e,t,r){const i=this.#G;this.#G=null,!(i&&Math.hypot(e.clientX-i.x,e.clientY-i.y)>4)&&this.#ne("effwerk-pick",t,r)}get#ht(){const e=this.#ye,t=te();if(e&&e.rows===this.rows&&e.sort===this.sort&&e.columns===this.columns&&e.lang===t)return e.entries;const r=Z(this.rows,this.sort,this.columns);return this.#ye={rows:this.rows,sort:this.sort,columns:this.columns,lang:t,entries:r},r}get#m(){const e=this.#ht,t=this.#n;if(this.#c||!t||e.length<=t)return e;const r=(this.#b-1)*t;return e.slice(r,r+t)}#ft(e){return!this.sort?.key||e.key!==this.sort.key?p:this.sort.direction==="desc"?"descending":"ascending"}#d=()=>{!this.group||this.#z||(this.#z=requestAnimationFrame(()=>{this.#z=0,this.#pt()}))};#z=0;#h=[];#p=void 0;#pt(){const e=this.renderRoot;e&&(this.#bt(e),this.#ut(e),this.#gt(e))}#ut(e){const t=[...e.querySelectorAll(".scroller .group-row:not(.in-stack)")],r=this.hasAttribute("data-dock"),i=r?[]:t.map(s=>s.getBoundingClientRect().top);t.forEach((s,a)=>{const c=!r&&a+1<t.length&&!s.classList.contains("closed")&&i[a+1]<=i[a]+.5;s.style.visibility=c?"hidden":""})}#gt(e){const t=e.querySelector(".gdock-clip");if(!t){this.#p=void 0;return}if(!this.hasAttribute("data-dock")){t.hidden=!0,this.#p=void 0;return}const r=t.parentElement.getBoundingClientRect().top,i=[...e.querySelectorAll(".scroller .group-row:not(.in-stack):not(.closed)")];let s=-1;for(let v=0;v<i.length&&i[v].getBoundingClientRect().top<r-.5;v++)s=v;if(s<0){t.hidden=!0,this.#p=void 0;return}const a=i[s],c=a.getBoundingClientRect().height,n=[...e.querySelectorAll(".scroller .group-row:not(.in-stack)")],l=n[n.indexOf(a)+1],h=e.querySelector(".scroller .tbody");let d=0;if(l&&(d=Math.min(0,l.getBoundingClientRect().top-r-c)),h&&(d=Math.min(d,h.getBoundingClientRect().bottom-r-c)),this.#p!==a.dataset.gkey||!t.firstElementChild){this.#p=a.dataset.gkey;const v=a.cloneNode(!0);v.removeAttribute("role");const b=v.querySelector("button.group-tag");b&&(b.removeAttribute("aria-expanded"),b.tabIndex=-1,b.addEventListener("click",()=>{this.busy||(this.#q=b,a.querySelector("button.group-tag")?.click(),this.#q=null)})),t.replaceChildren(v)}const f=e.querySelector(".scroller").getBoundingClientRect(),E=t.parentElement.getBoundingClientRect(),g=a.getBoundingClientRect(),k=a.querySelector(".group-pin")?.getBoundingClientRect(),m=Math.max(g.left,f.left),y=Math.min(g.right,f.right);t.style.left=`${f.left-E.left}px`,t.style.right="auto",t.style.width=`${f.width}px`;const $=t.firstElementChild;$.style.left=`${m-f.left}px`,$.style.width=`${Math.max(0,y-m)}px`,k&&($.style.paddingLeft=`${k.left-m}px`),$.style.transform=d?`translateY(${d}px)`:"",t.style.height=`${c}px`,t.hidden=!1}#bt(e){const t=[...e.querySelectorAll(".group-row.in-stack")],r=this.closest("effwerk-table-card");if(!t.length){this.#F(!1);return}const i=r?.shadowRoot?.querySelector(".head");let s=null;if(i){const g=i.getBoundingClientRect(),k=getComputedStyle(i,"::after"),m=parseFloat(k.left),y=parseFloat(k.right);s={left:g.left+(Number.isFinite(m)?m:0),right:g.right-(Number.isFinite(y)?y:0)}}let a=!1,c=0;const n=!!i?.classList.contains("is-stuck");let l=-1/0;if(i){const g=parseFloat(getComputedStyle(i,"::after").bottom);l=i.getBoundingClientRect().bottom-(Number.isFinite(g)?g:0)}const h=t[0].parentElement,d=parseFloat(getComputedStyle(h).rowGap)||0,f=h.getBoundingClientRect().top,E=t.map(g=>{let k=g.previousElementSibling;for(;k&&getComputedStyle(k).position==="absolute";)k=k.previousElementSibling;return k?k.getBoundingClientRect().bottom+d:f});t.forEach((g,k)=>{const m=g.getBoundingClientRect(),y=g.classList.contains("closed"),$=n&&!y&&m.top-l<4,v=!y&&m.top>E[k]+.5;g.classList.toggle("stuck",$),g.classList.toggle("floating",v);let b=1;if($||v){const L=t[k+1]?.getBoundingClientRect();L&&(b=Math.min(b,(L.top-m.top)/m.height))}n&&m.top<l&&(b=Math.min(b,(m.bottom-l)/m.height)),b=Math.max(0,Math.min(1,b)),g.style.opacity=y&&b<1?String(b):"",g.style.setProperty("--group-fade",y?"1":String(b)),g.style.visibility=b===0?"hidden":"",$&&b>0&&(a=!0,c=Math.max(c,b),s&&(g.style.setProperty("--gline-l",`${s.left-m.left}px`),g.style.setProperty("--gline-r",`${m.right-s.right}px`)))}),this.#F(a,a?1-c:0)}#F(e,t=0){const r=e?this.closest("effwerk-table-card"):this.#u,i=s=>{s?.removeAttribute("data-grouped"),s?.style.removeProperty("--table-group-head-line")};if(!e){i(this.#u),this.#u=null;return}this.#u&&this.#u!==r&&i(this.#u),r?.setAttribute("data-grouped",""),t>0?r?.style.setProperty("--table-group-head-line",String(t)):r?.style.removeProperty("--table-group-head-line"),this.#u=r}#u=null;#Re(){if(!this.#h.length){this.#h=[window];for(let e=this.parentNode??this.getRootNode().host;e;e=e.parentNode??e.host)e instanceof Element&&this.#h.push(e),e instanceof Element&&e.shadowRoot&&this.#h.push(e.shadowRoot);for(const e of this.#h)e.addEventListener("scroll",this.#d,{passive:!0,capture:!0});window.addEventListener("resize",this.#d,{passive:!0})}}#Ae(){for(const e of this.#h)e.removeEventListener("scroll",this.#d,{capture:!0});this.#h.length&&window.removeEventListener("resize",this.#d),this.#h=[],cancelAnimationFrame(this.#z),this.#z=0}connectedCallback(){super.connectedCallback(),this.group&&(this.#Re(),this.#d());const e=this.renderRoot;e&&!e.adoptedStyleSheets.includes(A)&&(e.adoptedStyleSheets=[...e.adoptedStyleSheets,A]),re(this),X(),this.#A=new ResizeObserver(this.#W),this.#A.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this.#Ae(),this.#F(!1),ie(this),this.#A?.disconnect(),this.#A=null,cancelAnimationFrame(this.#w),this.#w=0,cancelAnimationFrame(this.#a),this.#a=0,this.#me(),this.#Z?.()}#Q({fromResize:e=!1}={}){const t=this.renderRoot?.querySelector(".scroller");if(this.#e){t?.toggleAttribute("off",!0);const l=this.#Le(),h=this.#Y>0&&l>0?this.#Se+(l-this.#Y):this.clientWidth;if(this.#i&&(this.stack==="on"||this.stack==="auto"&&h<this.#$e&&h<this.#X-.5))return;this.#Pe(e,!1);return}const r=t?.querySelector(".table"),i=t?.viewport;if(!t||!r||!i)return;const s=r.style.width;r.style.width=this.#i?"min-content":"max-content";const a=r.offsetWidth;r.style.width=s;let c;if(this.#i)c=this.clientWidth;else{const l=getComputedStyle(i);c=i.clientWidth-parseFloat(l.paddingLeft)-parseFloat(l.paddingRight)}const n=a>c+.5;if(this.#i&&(this.stack==="on"||this.stack==="auto"&&n&&c<this.#$e)){this.#X=a,this.#Se=c,this.#Y=this.#Le(),this.#k=!1,t.classList.remove("is-scrollable"),this.#Pe(e,!0);return}if(t.toggleAttribute("off",!n),cancelAnimationFrame(this.#a),this.#a=0,n!==this.#k){if(e){this.#a=requestAnimationFrame(()=>{this.#a=0,this.#Q(),this.#ee(),this.#B(),this.#te()});return}this.#k=n,t.classList.toggle("is-scrollable",n)}}#Le(){for(let e=this.parentElement;e;e=e.parentElement)if(e.clientWidth>0)return e.clientWidth;return 0}#Pe(e,t){if(cancelAnimationFrame(this.#a),this.#a=0,!e){this.#e=t;return}this.#a=requestAnimationFrame(()=>{this.#a=0,this.#e=t})}#B(){const e=this.renderRoot?.querySelector(".scroller"),t=e?.querySelector(".table"),r=t?.querySelector(".row");if(!t||!e||!r)return;const i=this.#Ye;e.classList.toggle("has-frozen",i>0);for(const h of[...t.style].filter(d=>d.startsWith("--frozen-")))t.style.removeProperty(h);const s=getComputedStyle(r).gridTemplateColumns.split(" ").map(h=>Number.parseFloat(h)),a=e.viewport;if(!a){if(this.#H)return;this.#H=!0,Promise.resolve(e.updateComplete).then(()=>{this.#H=!1,this.#B()});return}const c=Number.parseFloat(getComputedStyle(a).paddingLeft),n=Number.parseFloat(getComputedStyle(r).paddingLeft);let l=n;if(i){t.style.setProperty("--frozen-lip",`${n}px`);for(let h=0;h<i;h+=1){const d=h===0?-c:l-x;t.style.setProperty(`--frozen-${h}`,`${d}px`),l+=(s[h]||0)+x}}}#ee(){const e=this.renderRoot?.querySelector(".scroller .table");if(!e)return;let t=0,r=0,i=0;const s=[],a=C(e);for(const n of e.querySelectorAll(".tbody .row > .cell-tail")){r+=1;const l=[...n.children];if(!l.length)continue;i+=1,l.forEach(d=>d.getBoundingClientRect().width===0&&d.updateComplete&&s.push(d));const h=(l.at(-1).getBoundingClientRect().right-l[0].getBoundingClientRect().left)/a;t=Math.max(t,h)}if(s.length&&this.#ve!==this.#j&&(this.#ve=this.#j,Promise.all(s.map(n=>n.updateComplete)).then(()=>{this.isConnected&&(cancelAnimationFrame(this.#w),this.#w=requestAnimationFrame(()=>{this.#w=0,this.isConnected&&this.#W()}))}).catch(()=>{})),!r||i&&!t){e.style.removeProperty("--tail-w");return}const c=`${Math.ceil(t)}px`;e.style.getPropertyValue("--tail-w")!==c&&e.style.setProperty("--tail-w",c)}#mt(e){e.currentTarget.classList.toggle("is-scrolled",e.detail.left>.5),this.#re(),this.#d()}#te(){const e=this.#i&&this.#k;this.group&&e!==this.hasAttribute("data-dock")&&this.#d(),this.toggleAttribute("data-dock",e);const t=this.renderRoot?.querySelector(".dock-clip"),r=this.renderRoot?.querySelector(".scroller"),i=r?.querySelector(".table"),s=i?.querySelector(".thead"),a=t?.querySelector(".table"),c=t?.querySelector(".thead");if(!e||!t||!s||!c)return;c.style.gridTemplateColumns=getComputedStyle(s).gridTemplateColumns,a.style.width=`${i.getBoundingClientRect().width/C(i)}px`;for(const l of[...a.style].filter(h=>h.startsWith("--frozen-")))a.style.removeProperty(l);for(const l of[...i.style].filter(h=>h.startsWith("--frozen-")))a.style.setProperty(l,i.style.getPropertyValue(l));t.classList.toggle("has-frozen",r.classList.contains("has-frozen"));const n=r.viewport;n&&a.style.setProperty("--effwerk-table-dock-range",`${Math.max(0,n.scrollWidth-n.clientWidth)}px`),this.#re()}#re(){const e=this.renderRoot?.querySelector(".scroller"),t=this.renderRoot?.querySelector(".dock-clip");!e||!t||(t.scrollLeft=ae?0:e.viewport?.scrollLeft??0,t.classList.toggle("is-scrolled",e.classList.contains("is-scrolled")))}#kt(){const e=this.renderRoot?.querySelector(".scroller")?.viewport;e&&(e.scrollLeft=0,this.#re())}#Me(e){const t=e.target.name==="action",r=e.target.assignedNodes({flatten:!0}).some(i=>i.nodeType!==Node.TEXT_NODE||i.textContent.trim()!=="");(t?this.#v:this.#x)!==r&&(t?this.#v=r:this.#x=r,this.requestUpdate(),this.#De())}#De(){this.toggleAttribute("data-head",!!this.label||this.#x),this.toggleAttribute("data-action",this.#v)}willUpdate(e){(e.has("busy")||e.has("failed"))&&this.#me(),e.has("columns")&&this.#e&&(this.#X=1/0),e.has("pageSize")&&this.hasUpdated&&(this.#y=null,this.#S=!1);const t=e.has("rows")&&!e.has("sort")&&this.#wt();this.#D=e.has("rows")?null:this.#D,(e.has("rows")||e.has("sort"))&&!t&&(this.#f=1),this.#f>this.#N&&(this.#f=this.#N),(e.has("page")||e.has("rows"))&&(this.#K=e.has("page")&&this.#L!=null&&Number(this.page)===this.#L,this.#L=null),["rows","rowActions","rowMenu","columns","sort","pageSize","page","total","#page","#size","reorderable"].some(i=>e.has(i))&&(this.#j+=1)}updated(e){if(e.has("label")&&this.#De(),this.#p=void 0,this.group?(this.isConnected&&this.#Re(),this.#d()):e.has("group")&&(this.#Ae(),this.#F(!1)),this.stack==="on"&&this.#e&&(this.rows.length>0||this.busy)){const t=String(this.#Ve||1);this.getAttribute("stack-fit")!==t&&this.setAttribute("stack-fit",t)}else this.removeAttribute("stack-fit");if(this.#Ue(),this.#ee(),this.#Q(),this.#B(),this.#te(),e.has("columns")&&e.get("columns")&&this.#kt(),(e.has("#page")||this.#K)&&this.scrollIntoView({block:"start",inline:"nearest"}),this.#K=!1,this.#T!=null&&e.has("rows")){const t=this.rows.findIndex(r=>this.#t(r)===this.#T);this.#T=null,this.renderRoot.querySelector(`.tbody > [data-index="${t}"] .cell-drag effwerk-icon-button`)?.focus()}}get#s(){return!!this.reorderable&&!this.sort?.key&&!this.group}#ie(e){return typeof this.rowLocked=="function"&&!!this.rowLocked(e)}#wt(){const e=this.#D;return!e||e.length!==this.rows.length?!1:this.rows.every((t,r)=>this.#t(t)===e[r])}#Te(e,t,r,i){const s=t.map(a=>this.#t(a));this.#D=s,this.dispatchEvent(new CustomEvent("effwerk-reorder",{detail:{keys:s,rows:t,key:this.#t(e),row:e,from:r,to:i},bubbles:!0,composed:!0}))}#Ne(e){return this.rows.every((t,r)=>!this.#ie(t)||e[r]===t)}#xt(e,t){const r=this.rows,i=r.indexOf(e);if(i<0||t<0||t>=r.length||t===i)return!1;const s=r.slice();return s.splice(i,1),s.splice(t,0,e),this.#Ne(s)?(this.#Te(e,s,i,t),!0):!1}#se(e){return this.rows.find(t=>this.#t(t)===e)}#Fe(e,t){const r=this.#se(e);if(!r)return null;const i=this.rows.indexOf(r),s=this.#m.filter(l=>l.row!==r),a=this.rows.filter(l=>l!==r);if(!s.length)return{next:this.rows,from:i,to:i};const c=t<s.length?a.indexOf(s[t].row):a.indexOf(s[s.length-1].row)+1,n=a.slice();return n.splice(c,0,r),this.#Ne(n)?{next:n,from:i,to:c}:null}#vt(e,t){const r=this.#m.filter(i=>this.#t(i.row)!==e).length;for(let i=0;i<=r;i+=1)for(const s of i?[t-i,t+i]:[t])if(s>=0&&s<=r&&this.#Fe(e,s))return s;return-1}#yt(e,t){if(!this.#s||e.button>0||this.#ie(t)||this.#r||!e.composedPath().some(s=>s.classList?.contains("cell-drag")))return;const r=e.currentTarget.getBoundingClientRect(),i=this.renderRoot.querySelector(".scroller")?.getBoundingClientRect()??r;this.#P={key:this.#t(t),pointer:e.pointerId,x:e.clientX,y:e.clientY,dy:e.clientY-r.top,left:r.left,width:r.width,height:r.height,clipLeft:Math.max(r.left,i.left),clipRight:Math.min(r.right,i.right)},e.preventDefault(),window.addEventListener("pointermove",this.#qe),window.addEventListener("pointerup",this.#Ie),window.addEventListener("pointercancel",this.#Oe),this.#Z=this.#oe,this.#$t(e.clientX,e.clientY)}#$t(e,t){const r=this.#P;this.#P=null,this.#ze=O(this);const i=this.#m.filter(a=>this.#t(a.row)!==r.key),s=this.#m.findIndex(a=>this.#t(a.row)===r.key);this.#Be(!0),this.#r={...r,x:e,y:t,at:s<0?-1:Math.min(s,i.length)},this.#M=requestAnimationFrame(this.#We)}#Be(e){const t=this.renderRoot?.querySelector(".scroller .table");t&&(e&&!this.#e?t.style.minWidth=`${t.getBoundingClientRect().width/C(t)}px`:t.style.removeProperty("min-width"))}#qe=e=>{this.#r&&e.pointerId===this.#r.pointer&&(e.preventDefault(),this.#_e(e.clientX,e.clientY))};#Ie=e=>{const t=this.#r;if(t&&e.pointerId!==t.pointer||(this.#oe(),!t||t.at<0))return;const r=this.#Fe(t.key,t.at);r&&r.to!==r.from&&this.#Te(this.#se(t.key),r.next,r.from,r.to)};#Oe=e=>{(!this.#r||e.pointerId===this.#r.pointer)&&this.#oe()};#oe=()=>{window.removeEventListener("pointermove",this.#qe),window.removeEventListener("pointerup",this.#Ie),window.removeEventListener("pointercancel",this.#Oe),cancelAnimationFrame(this.#M),this.#M=0,this.#P=null,this.#Z=null,this.#r&&this.#Be(!1),this.#r=null};#_e(e,t){const r=this.#r,i=this.renderRoot.querySelector(this.#e?".stack > .tbody":".table > .tbody");if(!i)return;const s=i.getBoundingClientRect(),a=e<s.left||e>s.right||t<s.top-r.height||t>s.bottom+r.height;let c=-1;if(!a){c=0;for(const n of i.querySelectorAll(":scope > [data-key]")){if(n.dataset.key===String(r.key))continue;const l=n.getBoundingClientRect();(this.#e?l.bottom<t||l.top<=t&&l.left+l.width/2<e:l.top+l.height/2<t)&&(c+=1)}c=this.#vt(r.key,c)}this.#r={...r,x:e,y:t,at:c}}#We=()=>{const e=this.#r;if(!e)return;const t=this.#ze,r=t===document.scrollingElement?{top:0,bottom:window.innerHeight}:t.getBoundingClientRect(),i=40,s=r.top+i-e.y,a=e.y-(r.bottom-i),c=s>0?-Math.min(s,i)/4:a>0?Math.min(a,i)/4:0;if(c){const n=t.scrollTop;t.scrollTop=n+c,t.scrollTop!==n&&this.#_e(e.x,e.y)}this.#M=requestAnimationFrame(this.#We)};#ae(e){return this.#r!=null&&this.#r.key===this.#t(e)}#g=new Set;#je(e,t,r){if(!this.group)return e.map(r);const i=new Map;for(const c of e){if(c.placeholder)continue;const n=this.group(c.row).key;i.set(n,(i.get(n)??0)+1)}const s=[];let a=de;for(const c of e){if(c.placeholder){s.push(r(c));continue}const n=this.group(c.row);n.key!==a&&(a=n.key,s.push(this.#St(n,n.count??i.get(n.key),t))),!(this.groupCollapsible&&this.#g.has(n.key))&&s.push(r(c))}return s}#St(e,t,r){const i=this.groupCollapsible&&this.#g.has(e.key),s=o`${this.groupCollapsible?o`<effwerk-icon class="group-chev" name="expand_circle_down" aria-hidden="true"></effwerk-icon>`:""}<span
         class="group-label"
-        >${this.groupLabel?this.groupLabel(e,{count:t,closed:i,stacked:r}):e.label}</span
-      ><span class="group-count">${t}</span></span
-    >`,a="group-row"+(r?" in-stack":"")+(i?" closed":"");return this.groupCollapsible?o`<button
-      type="button"
-      class=${a}
-      data-gkey=${e.key}
-      aria-expanded=${i?"false":"true"}
-      @click=${()=>this.#$t(e.key)}
-    >
-      ${s}
-    </button>`:o`<div class=${a} data-gkey=${e.key} role=${r?"presentation":"row"}>${s}</div>`}#$t(e){this.#b.has(e)?this.#b.delete(e):this.#b.add(e),this.#p=void 0,this.requestUpdate()}#We(e){const t=this.#r;if(!t||t.at<0)return e;const r=e.filter(i=>this.#t(i.row)!==t.key);return r.length===e.length?e:(r.splice(t.at,0,{placeholder:!0}),r)}#je(){return o`<div class="drag-placeholder" aria-hidden="true" style="height: ${this.#r.height}px"></div>`}#zt(){const e=this.#r,t=e&&this.#se(e.key);if(!t)return"";const r=this.rows.indexOf(t),i=Math.max(0,e.clipRight-e.clipLeft),s=this.#e?o`<div class="stack"><div class="item drag-preview">${this.#it(t,r)}</div></div>`:o`<div class="table" style="min-width: 0; width: ${e.width}px; margin-left: ${e.left-e.clipLeft}px">
-          <div class="tbody"><div class="row drag-preview" style=${this.#Ke}>${this.#st(t,r)}</div></div>
+        >${this.groupLabel?this.groupLabel(e,{count:t,closed:i,stacked:r}):o`<span class="group-text">${e.label}</span>`}</span
+      ><span class="group-count">${t}</span>`,a=this.groupCollapsible?o`<button
+          type="button"
+          class="group-tag"
+          aria-expanded=${i?"false":"true"}
+          @click=${n=>this.#zt(e.key,n.currentTarget)}
+        >${s}</button>`:o`<span class="group-tag">${s}</span>`,c="group-row"+(r?" in-stack":"")+(i?" closed":"");return o`<div class=${c} data-gkey=${e.key} role=${r?"presentation":"row"}><span class="group-pin">${a}</span></div>`}#zt(e,t){const r=this.#q??t;this.#q=null;const i=r?.isConnected?r.getBoundingClientRect().top:null,s=i==null?null:O(this);this.#g.has(e)?this.#g.delete(e):this.#g.add(e),this.#p=void 0,this.requestUpdate(),i!=null&&this.updateComplete.then(()=>{const a=String(e),n=[...this.renderRoot.querySelectorAll(".group-row")].find(h=>h.dataset.gkey===a&&!h.closest(".gdock-clip"))?.querySelector(".group-tag");if(!n)return;const l=n.getBoundingClientRect().top-i;l<-.5&&(s.scrollTop+=l)})}#q=null;#He(e){const t=this.#r;if(!t||t.at<0)return e;const r=e.filter(i=>this.#t(i.row)!==t.key);return r.length===e.length?e:(r.splice(t.at,0,{placeholder:!0}),r)}#Ge(){return o`<div class="drag-placeholder" aria-hidden="true" style="height: ${this.#r.height}px"></div>`}#Ct(){const e=this.#r,t=e&&this.#se(e.key);if(!t)return"";const r=this.rows.indexOf(t),i=Math.max(0,e.clipRight-e.clipLeft),s=this.#e?o`<div class="stack"><div class="item drag-preview">${this.#ot(t,r)}</div></div>`:o`<div class="table" style="min-width: 0; width: ${e.width}px; margin-left: ${e.left-e.clipLeft}px">
+          <div class="tbody"><div class="row drag-preview" style=${this.#Xe}>${this.#at(t,r)}</div></div>
         </div>`;return o`<div
       class="drag-layer"
       aria-hidden="true"
@@ -1538,28 +1565,28 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       style="top: ${e.y-e.dy}px; left: ${this.#e?e.left:e.clipLeft}px; width: ${this.#e?e.width:i}px"
     >
       ${s}
-    </div>`}#St(e,t){if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();const r=this.rows.indexOf(t)+(e.key==="ArrowUp"?-1:1);if(!this.#kt(t,r))return;this.#N=this.#t(t);const i=this.renderRoot.querySelector(".announce");i&&(i.textContent=u("Moved to position @{n} of @{total}",{n:r+1,total:this.rows.length}))}#C(e,t=this.#ne,r=!1){const i=r?"cell-drag":"cell-action cell-drag";return r&&(t=p),this.#ie(e)?o`<span class=${i} role=${t}></span>`:o`<span class=${i} role=${t}>
+    </div>`}#Et(e,t){if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();const r=this.rows.indexOf(t)+(e.key==="ArrowUp"?-1:1);if(!this.#xt(t,r))return;this.#T=this.#t(t);const i=this.renderRoot.querySelector(".announce");i&&(i.textContent=u("Moved to position @{n} of @{total}",{n:r+1,total:this.rows.length}))}#C(e,t=this.#ce,r=!1){const i=r?"cell-drag":"cell-action cell-drag";return r&&(t=p),this.#ie(e)?o`<span class=${i} role=${t}></span>`:o`<span class=${i} role=${t}>
       <effwerk-icon-button
         icon="drag_handle"
         tone="plain"
         label=${u("Drag to reorder")}
-        ?pressed=${this.#oe(e)}
-        @keydown=${s=>this.#St(s,e)}
+        ?pressed=${this.#ae(e)}
+        @keydown=${s=>this.#Et(s,e)}
         @click=${s=>s.stopPropagation()}
       ></effwerk-icon-button>
-    </span>`}#He(e,t=this.#ne){return this.#_?o`<span class="frozen grip-cell" role=${t} style="left:var(--frozen-${this.#n})"
+    </span>`}#Ke(e,t=this.#ce){return this.#_?o`<span class="frozen grip-cell" role=${t} style="left:var(--frozen-${this.#l})"
       >${e?this.#C(e,p):""}</span
-    >`:e?this.#C(e):o`<span role=${t}></span>`}#ae(e,t,r){this.dispatchEvent(new CustomEvent(e,{detail:{index:t,row:r},bubbles:!0,composed:!0}))}#Ct(e,t){const r=String(e.width??"1fr"),i=r.endsWith("fr"),s=this.#et(t)?M-m:0;if(!i){const l=(this.#i?m:0)-s;return l?`calc(${r} ${l>0?"-":"+"} ${Math.abs(l)}px)`:r}const a=this.#i?100-m:56,c=e.min==null?"":`, ${this.#i?`calc(${e.min} - ${m}px)`:e.min}`,n=`max(${a}px${c}, var(--head-min-${t}, 0px))`;return`minmax(${s?`calc(${n} + ${s}px)`:n}, ${r})`}#Ge(){const e=this.renderRoot?.querySelector(".scroller .table"),t=e?.querySelector(":scope > .thead");if(!t)return;const r=[...t.children].slice(this.#ce,this.#ce+this.columns.length),i=document.createRange(),s=z(e);r.forEach((a,c)=>{const n=`--head-min-${c}`;if(!String(this.columns[c]?.width??"1fr").endsWith("fr")){e.style.removeProperty(n);return}const l=a.classList.contains("frozen")?a.firstElementChild:a;i.selectNodeContents(l);const h=`${Math.ceil(i.getBoundingClientRect().width/s)}px`;e.style.getPropertyValue(n)!==h&&e.style.setProperty(n,h)})}get#Ke(){const e=`${this.#n?`${se}px `:""}${this.#o?"32px ":""}`,t=(this.editable?1:0)+(this.#s&&!this.#o?1:0)+(this.#le||this.rowMenu?1:0),r=this.#E()?` var(--tail-w, ${Math.max(0,t*42-10)}px)`:"",i=this.columns.map((s,a)=>this.#Ct(s,a)).join(" ");return`grid-template-columns:${e}${i}${r}`}#E(){return this.#le||this.rowMenu||this.editable||this.rowActions||this.#s&&!this.#o?1:0}get#le(){return this.openable&&this.rowMenu&&!this.#we&&(this.#we=!0,console.warn("effwerk-table: openable and rowMenu are mutually exclusive; the ⋯ button is not drawn.")),this.openable&&!this.rowMenu}get#ne(){return this.#e?p:"cell"}get#n(){return this.selectionMode==="check"||this.selectionMode==="remove"?1:0}get#o(){return this.#s&&this.reorderHandle==="start"?1:0}get#ce(){return this.#n+this.#o}get#Ue(){return this.#n+(this.#_?this.#o:0)+this.#_}#de={list:null,set:new Set};get#A(){const e=this.selected??[];return this.#de.list!==e&&(this.#de={list:e,set:new Set(e)}),this.#de.set}#t(e){return Y(e,this.rowKey)}#I(e,t,r){const i=e.map(s=>this.#t(s)).filter(s=>s!=null);i.length&&(this.selected=V(this.selected,i,t),this.dispatchEvent(new CustomEvent("effwerk-selection-change",{detail:{selected:this.selected,keys:i,rows:e,checked:t,anchor:r},bubbles:!0,composed:!0})))}get#he(){const e=this.#m;return!this.group||!this.groupCollapsible||!this.#b.size?e:e.filter(t=>!this.#b.has(this.group(t.row).key))}get#Xe(){const e=this.#he;if(!this.group)return e.length;const t=new Map;for(const r of e){const i=this.group(r.row).key;t.set(i,(t.get(i)??0)+1)}return Math.max(0,...t.values())}#Ye(){const e=this.#he.map(r=>r.row),t=A(e.map(r=>this.#t(r)),this.#A);this.#I(e,Z(t))}#O(e,t,r){if(this.#e)return o`<span
+    >`:e?this.#C(e):o`<span role=${t}></span>`}#ne(e,t,r){this.dispatchEvent(new CustomEvent(e,{detail:{index:t,row:r},bubbles:!0,composed:!0}))}#Rt(e,t){const r=String(e.width??"1fr"),i=r.endsWith("fr"),s=this.#rt(t)?T-x:0;if(!i){const l=(this.#i?x:0)-s;return l?`calc(${r} ${l>0?"-":"+"} ${Math.abs(l)}px)`:r}const a=this.#i?100-x:56,c=e.min==null?"":`, ${this.#i?`calc(${e.min} - ${x}px)`:e.min}`,n=`max(${a}px${c}, var(--head-min-${t}, 0px))`;return`minmax(${s?`calc(${n} + ${s}px)`:n}, ${r})`}#Ue(){const e=this.renderRoot?.querySelector(".scroller .table"),t=e?.querySelector(":scope > .thead");if(!t)return;const r=[...t.children].slice(this.#de,this.#de+this.columns.length),i=document.createRange(),s=C(e);r.forEach((a,c)=>{const n=`--head-min-${c}`;if(!String(this.columns[c]?.width??"1fr").endsWith("fr")){e.style.removeProperty(n);return}const l=a.classList.contains("frozen")?a.firstElementChild:a;i.selectNodeContents(l);const h=`${Math.ceil(i.getBoundingClientRect().width/s)}px`;e.style.getPropertyValue(n)!==h&&e.style.setProperty(n,h)})}get#Xe(){const e=`${this.#l?`${ne}px `:""}${this.#o?"32px ":""}`,t=(this.editable?1:0)+(this.#s&&!this.#o?1:0)+(this.#le||this.rowMenu?1:0),r=this.#E()?` var(--tail-w, ${Math.max(0,t*42-10)}px)`:"",i=this.columns.map((s,a)=>this.#Rt(s,a)).join(" ");return`grid-template-columns:${e}${i}${r}`}#E(){return this.#le||this.rowMenu||this.editable||this.rowActions||this.#s&&!this.#o?1:0}get#le(){return this.openable&&this.rowMenu&&!this.#xe&&(this.#xe=!0,console.warn("effwerk-table: openable and rowMenu are mutually exclusive; the ⋯ button is not drawn.")),this.openable&&!this.rowMenu}get#ce(){return this.#e?p:"cell"}get#l(){return this.selectionMode==="check"||this.selectionMode==="remove"?1:0}get#o(){return this.#s&&this.reorderHandle==="start"?1:0}get#de(){return this.#l+this.#o}get#Ye(){return this.#l+(this.#_?this.#o:0)+this.#_}#he={list:null,set:new Set};get#R(){const e=this.selected??[];return this.#he.list!==e&&(this.#he={list:e,set:new Set(e)}),this.#he.set}#t(e){return J(e,this.rowKey)}#I(e,t,r){const i=e.map(s=>this.#t(s)).filter(s=>s!=null);i.length&&(this.selected=Q(this.selected,i,t),this.dispatchEvent(new CustomEvent("effwerk-selection-change",{detail:{selected:this.selected,keys:i,rows:e,checked:t,anchor:r},bubbles:!0,composed:!0})))}get#fe(){const e=this.#m;return!this.group||!this.groupCollapsible||!this.#g.size?e:e.filter(t=>!this.#g.has(this.group(t.row).key))}get#Ve(){const e=this.#fe;if(!this.group)return e.length;const t=new Map;for(const r of e){const i=this.group(r.row).key;t.set(i,(t.get(i)??0)+1)}return Math.max(0,...t.values())}#Ze(){const e=this.#fe.map(r=>r.row),t=P(e.map(r=>this.#t(r)),this.#R);this.#I(e,ee(t))}#O(e,t,r){if(this.#e)return o`<span
         class="stack-lead"
         @click=${s=>{s.stopPropagation(),r?.()}}
         >${t}</span
-      >`;const i=this.#Ue===1?" frozen-end":"";return o`<span
+      >`;const i=this.#Ye===1?" frozen-end":"";return o`<span
       role=${e}
       class=${"frozen select-cell"+i}
       style="left:var(--frozen-0)"
       @click=${s=>{s.stopPropagation(),r?.()}}
       ><span>${t}</span></span
-    >`}#Ve(){if(this.selectionMode==="remove"){const r=this.rows??[],i=s=>this.dispatchEvent(new CustomEvent("effwerk-selection-clear",{detail:{rows:r,anchor:s},bubbles:!0,composed:!0}));return this.#O("columnheader",o`<effwerk-icon-button
+    >`}#Je(){if(this.selectionMode==="remove"){const r=this.rows??[],i=s=>this.dispatchEvent(new CustomEvent("effwerk-selection-clear",{detail:{rows:r,anchor:s},bubbles:!0,composed:!0}));return this.#O("columnheader",o`<effwerk-icon-button
             icon="close"
             tone="plain"
             size="24"
@@ -1568,38 +1595,38 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
             ?disabled=${!r.length}
             @click=${s=>{s.stopPropagation(),i(s.currentTarget)}}
           ></effwerk-icon-button
-          >${this.#e?o`<span class="stack-lead-text">${u("Remove all")}</span>`:p}`,this.#e?()=>r.length&&i(this.renderRoot.querySelector(".stack-bar effwerk-icon-button")):void 0)}const e=this.#he.map(r=>this.#t(r.row)),t=A(e,this.#A);return this.#O("columnheader",o`<effwerk-checkbox
+          >${this.#e?o`<span class="stack-lead-text">${u("Remove all")}</span>`:p}`,this.#e?()=>r.length&&i(this.renderRoot.querySelector(".stack-bar effwerk-icon-button")):void 0)}const e=this.#fe.map(r=>this.#t(r.row)),t=P(e,this.#R);return this.#O("columnheader",o`<effwerk-checkbox
         aria-label=${t==="all"?u("Deselect this page"):u("Select this whole page")}
         label=${this.#e?u("Select this whole page"):p}
-        .checked=${C(t==="all")}
-        .indeterminate=${C(t==="some")}
+        .checked=${R(t==="all")}
+        .indeterminate=${R(t==="some")}
         ?disabled=${!e.length}
-        @effwerk-change=${r=>{r.stopPropagation(),this.#Ye()}}
-      ></effwerk-checkbox>`,()=>e.length&&this.#Ye())}#fe(e){if(this.selectionMode==="remove")return this.#O("cell",o`<effwerk-icon-button
+        @effwerk-change=${r=>{r.stopPropagation(),this.#Ze()}}
+      ></effwerk-checkbox>`,()=>e.length&&this.#Ze())}#pe(e){if(this.selectionMode==="remove")return this.#O("cell",o`<effwerk-icon-button
           icon="close"
           tone="plain"
           size="24"
           icon-size="14"
           label=${u("Remove")}
           @click=${r=>{r.stopPropagation(),this.#I([e],!1,r.currentTarget)}}
-        ></effwerk-icon-button>`);const t=this.#A.has(this.#t(e));return this.#O("cell",o`<effwerk-checkbox
+        ></effwerk-icon-button>`);const t=this.#R.has(this.#t(e));return this.#O("cell",o`<effwerk-checkbox
         aria-label=${u("Select this row")}
-        .checked=${C(t)}
+        .checked=${R(t)}
         @effwerk-change=${r=>{r.stopPropagation(),this.#I([e],r.detail.checked)}}
-      ></effwerk-checkbox>`,()=>this.#I([e],!t))}get#_(){const e=Math.floor(Number(this.frozen));return!Number.isFinite(e)||e<=0?0:Math.min(e,this.columns.length)}#Ze(e){return o`
+      ></effwerk-checkbox>`,()=>this.#I([e],!t))}get#_(){const e=Math.floor(Number(this.frozen));return!Number.isFinite(e)||e<=0?0:Math.min(e,this.columns.length)}#Qe(e){return o`
       <div class="row thead" role="row" style=${e}>
-        ${this.#n?this.#Ve():""}
-        ${this.#o?this.#He(null,"columnheader"):""}
-        ${this.columns.map((t,r)=>this.#Je(r,t.label,"columnheader",this.#dt(t)))}
+        ${this.#l?this.#Je():""}
+        ${this.#o?this.#Ke(null,"columnheader"):""}
+        ${this.columns.map((t,r)=>this.#et(r,t.label,"columnheader",this.#ft(t)))}
         ${Array.from({length:this.#E()},()=>o`<span role="columnheader"></span>`)}
       </div>
-    `}#Je(e,t,r="cell",i=p){const s=this.#_,a=this.#Qe(e),c=e+this.#ce;if(e>=s)return o`<span role=${r} aria-sort=${i} class=${a||p}>${t}</span>`;const n=e===s-1;return o`<span
+    `}#et(e,t,r="cell",i=p){const s=this.#_,a=this.#tt(e),c=e+this.#de;if(e>=s)return o`<span role=${r} aria-sort=${i} class=${a||p}>${t}</span>`;const n=e===s-1;return o`<span
       role=${r}
       aria-sort=${i}
       class=${(n?"frozen frozen-end":"frozen")+(a?" "+a:"")}
       style="left:var(--frozen-${c})"
       ><span>${t}</span></span
-    >`}#Et(e,t){const r=this.rowMenu(e,t)??[];return o`
+    >`}#At(e,t){const r=this.rowMenu(e,t)??[];return o`
       <span class="cell-menu">
         ${r.length?o`
               <effwerk-menu
@@ -1612,31 +1639,31 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
               </effwerk-menu>
             `:""}
       </span>
-    `}#pe(e,t){if(!this.#E())return"";const r=o`
+    `}#ue(e,t){if(!this.#E())return"";const r=o`
       ${this.rowActions?this.rowActions(e,t):""}
       ${this.editable?o`<effwerk-icon-button
             icon="close"
             label=${u("Delete row")}
-            @click=${i=>{i.stopPropagation(),this.#ae("effwerk-remove",t,e)}}
+            @click=${i=>{i.stopPropagation(),this.#ne("effwerk-remove",t,e)}}
           ></effwerk-icon-button>`:""}
       ${this.#s&&!this.#o?this.#C(e,p,!0):""}
       ${this.#le?o`<effwerk-icon-button
             icon="more_horiz"
             label=${u("Open")}
-            @click=${i=>{i.stopPropagation(),this.#ae("effwerk-pick",t,e)}}
+            @click=${i=>{i.stopPropagation(),this.#ne("effwerk-pick",t,e)}}
           ></effwerk-icon-button>`:""}
-      ${this.rowMenu?this.#Et(e,t):""}
-    `;return this.#e?r:o`<span class="cell-action cell-tail" role=${this.#ne}>${r}</span>`}#Qe(e){const t=this.columns[e]?.align,r=t==="center"||t==="end"?`align-${t}`:"";return this.#et(e)?r?r+" after-end":"after-end":r}#et(e){if(e===0||this.columns[e-1]?.align!=="end")return!1;const t=this.columns[e]?.align;return t!=="end"&&t!=="center"}#ue=!1;#be=0;#ge(){clearTimeout(this.#be),this.#be=0,this.#ue=!1}get#tt(){return!!this.failed&&!this.busy&&this.rows.length>0}#me(){return o`<button type="button" class="retry" @click=${()=>{this.busy||this.#ue||(this.#ue=!0,this.#be=setTimeout(()=>this.#ge(),1e3),this.dispatchEvent(new CustomEvent("effwerk-retry",{bubbles:!0,composed:!0})))}}>${u("Retry")}</button>`}#At(e){const t=Math.min(this.pageSize||D,D);return o`${Array.from({length:t},(r,i)=>o`<div class="row skel" aria-hidden="true" style=${e}>
-        ${this.#n?o`<span></span>`:""}
+      ${this.rowMenu?this.#At(e,t):""}
+    `;return this.#e?r:o`<span class="cell-action cell-tail" role=${this.#ce}>${r}</span>`}#tt(e){const t=this.columns[e]?.align,r=t==="center"||t==="end"?`align-${t}`:"";return this.#rt(e)?r?r+" after-end":"after-end":r}#rt(e){if(e===0||this.columns[e-1]?.align!=="end")return!1;const t=this.columns[e]?.align;return t!=="end"&&t!=="center"}#ge=!1;#be=0;#me(){clearTimeout(this.#be),this.#be=0,this.#ge=!1}get#it(){return!!this.failed&&!this.busy&&this.rows.length>0}#ke(){return o`<button type="button" class="retry" @click=${()=>{this.busy||this.#ge||(this.#ge=!0,this.#be=setTimeout(()=>this.#me(),1e3),this.dispatchEvent(new CustomEvent("effwerk-retry",{bubbles:!0,composed:!0})))}}>${u("Retry")}</button>`}#Lt(e){const t=Math.min(this.pageSize||F,F);return o`${Array.from({length:t},(r,i)=>o`<div class="row skel" aria-hidden="true" style=${e}>
+        ${this.#l?o`<span></span>`:""}
         ${this.#o?o`<span></span>`:""}
-        ${this.columns.map((s,a)=>o`<span class=${this.#Qe(a)||p}><i class="bone" style=${"width: "+(s.label?N[(i+a)%N.length]:70)+"%"}></i></span>`)}
+        ${this.columns.map((s,a)=>o`<span class=${this.#tt(a)||p}><i class="bone" style=${"width: "+(s.label?B[(i+a)%B.length]:70)+"%"}></i></span>`)}
         ${this.#E()>0?o`<span></span>`:""}
-      </div>`)}`}#Rt(){return o`<div class="stack" aria-hidden="true" style="--stack-n: 1">
+      </div>`)}`}#Pt(){return o`<div class="stack" aria-hidden="true" style="--stack-n: 1">
       ${[0,1,2].map(()=>o`<div class="item skel">
           <i class="bone" style="width: 45%"></i><i class="bone" style="width: 70%"></i><i class="bone" style="width: 30%"></i>
         </div>`)}
-    </div>`}render(){const e=this.#Ke,t=this.busy&&this.rows.length===0,r=(!this.blank||t)&&(this.rows.length>0||t||this.#i&&!!this.pending),i=this.rows.length===0&&!this.pending&&!t,s=this.#m,a=this.#T;return o`
-      <div class="head" ?hidden=${!this.label&&!this.#v}>
+    </div>`}render(){const e=this.#Xe,t=this.busy&&this.rows.length===0,r=(!this.blank||t)&&(this.rows.length>0||t||this.#i&&!!this.pending),i=this.rows.length===0&&!this.pending&&!t,s=this.#m,a=this.#N;return o`
+      <div class="head" ?hidden=${!this.label&&!this.#x}>
         <span class="title">
           <slot name="title" @slotchange=${this.#Me}
             ><span>${this.label}</span></slot
@@ -1645,7 +1672,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       </div>
 
       <div class="box ${this.rows.length&&(this.busy||this.failed)?"dim":""}">
-      <div class="actions" ?hidden=${!this.#x}>
+      <div class="actions" ?hidden=${!this.#v}>
         <slot name="action" @slotchange=${this.#Me}></slot>
       </div>
       <!-- 横滚那一档钉在页面上的那份表头，见样式里「dock」那段。**必须排在滚动区前面**：
@@ -1654,7 +1681,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       ${this.#i&&r&&!this.#e?o`
             <div class="dock" aria-hidden="true">
               <div class="dock-clip">
-                <div class="table">${this.#Ze(e)}</div>
+                <div class="table">${this.#Qe(e)}</div>
               </div>
             </div>
           `:""}
@@ -1665,16 +1692,16 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       <effwerk-scroll
         class="scroller"
         axis="x"
-        @effwerk-scroll=${this.#bt}
+        @effwerk-scroll=${this.#mt}
       >
-        ${this.#e?t?this.#Rt():this.#Lt(s):o`<div class="table" role="table" aria-label=${this.label||this.ariaLabel||p}>
-          ${r?this.#Ze(e):""}
+        ${this.#e?t?this.#Pt():this.#Mt(s):o`<div class="table" role="table" aria-label=${this.label||this.ariaLabel||p}>
+          ${r?this.#Qe(e):""}
           <div class="tbody" role="rowgroup" ?inert=${this.busy}>
             <!-- 重新加载的进度条（0 高，不推动行）；加载失败的那一行（有旧行时才在这里，没有行时代替空态） -->
             ${r&&!t?o`<effwerk-progress ?active=${this.busy}></effwerk-progress>`:""}
-            ${t?this.#At(e):""}
-            ${this.#tt?o`<div class="row failed-row" role="row" style=${e}>
-                  <span class="failed" role="alert">${this.failed}${this.#me()}</span>
+            ${t?this.#Lt(e):""}
+            ${this.#it?o`<div class="row failed-row" role="row" style=${e}>
+                  <span class="failed" role="alert">${this.failed}${this.#ke()}</span>
                 </div>`:""}
             <!-- 状态行（后台有事在做）：一格跨满整行 -->
             ${this.pending?o`
@@ -1682,17 +1709,17 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
                     <span class="pending" role="cell">${this.pending}</span>
                   </div>
                 `:""}
-            ${this.#_e(this.#We(s),!1,c=>{if(c.placeholder)return this.#je();const{row:n,index:l}=c;return o`
+            ${this.#je(this.#He(s),!1,c=>{if(c.placeholder)return this.#Ge();const{row:n,index:l}=c;return o`
                 <div
-                  class="row ${this.pickable?"pick":""} ${this.selectionMode==="check"&&this.#A.has(this.#t(n))?"is-selected":""} ${this.#oe(n)?"is-dragging":""}"
+                  class="row ${this.pickable?"pick":""} ${this.selectionMode==="check"&&this.#R.has(this.#t(n))?"is-selected":""} ${this.#ae(n)?"is-dragging":""}"
                   role="row"
                   style=${e}
                   data-key=${this.#s?String(this.#t(n)):p}
                   data-index=${this.#s?l:p}
-                  @pointerdown=${this.pickable||this.#s?h=>this.#ot(h,n):null}
-                  @click=${this.pickable?h=>this.#Ce(h,l,n):null}
+                  @pointerdown=${this.pickable||this.#s?h=>this.#nt(h,n):null}
+                  @click=${this.pickable?h=>this.#Ee(h,l,n):null}
                 >
-                  ${this.#st(n,l)}
+                  ${this.#at(n,l)}
                 </div>
               `})}
           </div>
@@ -1700,7 +1727,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
       </effwerk-scroll>
       <!-- 空态放在滚动区**外面**：表比框宽时（明细行有 19 列）它会跟着表居中到可视区外，
            看着就是一行空白（「还没有明细行」跑到 700 多像素外） -->
-      ${i?this.failed&&!this.busy?o`<div class="empty failed" role="alert">${this.failed}${this.#me()}</div>`:o`<div class="empty">
+      ${i?this.failed&&!this.busy?o`<div class="empty failed" role="alert">${this.failed}${this.#ke()}</div>`:o`<div class="empty">
               ${this.emptyText||u("None")}
               ${this.clearFilters&&!this.blank?o`<div class="empty-action">
                     <effwerk-button
@@ -1710,47 +1737,47 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
                   </div>`:""}
             </div>`:""}
       ${t?o`<span class="announce" role="status">${this.emptyText||u("Loading…")}</span>`:""}
-      ${this.#Tt(a)?this.#Ft(a):""}
+      ${this.#Bt(a)?this.#qt(a):""}
       ${this.reorderable?o`<span class="announce" aria-live="polite"></span>`:""}
-      ${this.#r?this.#zt():""}
+      ${this.#r?this.#Ct():""}
       </div>
-    `}get#rt(){const e=this.columns??[],t=d=>e.findIndex(f=>f.stack===d),r=d=>e[d].stack==null;let i=t("media");i<0&&(i=e.findIndex((d,f)=>r(f)&&!d.label));let s=t("title");s<0&&(s=e.findIndex((d,f)=>r(f)&&f!==i));const a=t("sub"),c=t("tag"),n=t("key"),l=new Set([i,s,a,c,n]),h=e.map((d,f)=>f).filter(d=>!l.has(d)&&(r(d)||e[d].stack==="wide"));return{media:i,title:s,sub:a,tag:c,key:n,fields:h}}#Lt(e){return o`
+    `}get#st(){const e=this.columns??[],t=d=>e.findIndex(f=>f.stack===d),r=d=>e[d].stack==null;let i=t("media");i<0&&(i=e.findIndex((d,f)=>r(f)&&!d.label));let s=t("title");s<0&&(s=e.findIndex((d,f)=>r(f)&&f!==i));const a=t("sub"),c=t("tag"),n=t("key"),l=new Set([i,s,a,c,n]),h=e.map((d,f)=>f).filter(d=>!l.has(d)&&(r(d)||e[d].stack==="wide"));return{media:i,title:s,sub:a,tag:c,key:n,fields:h}}#Mt(e){return o`
       <div
         class="stack"
         role="list"
         aria-label=${this.label||this.ariaLabel||p}
-        style=${e.length>0?"--stack-n: "+(this.#Xe||1):p}
+        style=${e.length>0?"--stack-n: "+(this.#Ve||1):p}
       >
         <!-- 多选时最上面那条「选择本页全部」，同表头那个三态复选框（只看这一页） -->
-        ${this.#n&&this.rows.length>0?o`<div class="stack-bar">${this.#Ve()}</div>`:""}
+        ${this.#l&&this.rows.length>0?o`<div class="stack-bar">${this.#Je()}</div>`:""}
         <div class="tbody" ?inert=${this.busy}>
           ${this.rows.length?o`<effwerk-progress ?active=${this.busy}></effwerk-progress>`:""}
-          ${this.#tt?o`<div class="stack-failed" role="alert">${this.failed}${this.#me()}</div>`:""}
+          ${this.#it?o`<div class="stack-failed" role="alert">${this.failed}${this.#ke()}</div>`:""}
           ${this.pending?o`<div class="stack-pending">${this.pending}</div>`:""}
-          ${this.#_e(this.#We(e),!0,t=>{if(t.placeholder)return this.#je();const{row:r,index:i}=t;return o`
+          ${this.#je(this.#He(e),!0,t=>{if(t.placeholder)return this.#Ge();const{row:r,index:i}=t;return o`
               <div
-                class="item ${this.pickable?"pick":""} ${this.selectionMode==="check"&&this.#A.has(this.#t(r))?"is-selected":""} ${this.#oe(r)?"is-dragging":""}"
+                class="item ${this.pickable?"pick":""} ${this.selectionMode==="check"&&this.#R.has(this.#t(r))?"is-selected":""} ${this.#ae(r)?"is-dragging":""}"
                 role="listitem"
                 data-key=${this.#s?String(this.#t(r)):p}
                 data-index=${this.#s?i:p}
-                @pointerdown=${this.pickable||this.#s?s=>this.#ot(s,r):null}
-                @click=${this.pickable?s=>this.#Ce(s,i,r):null}
+                @pointerdown=${this.pickable||this.#s?s=>this.#nt(s,r):null}
+                @click=${this.pickable?s=>this.#Ee(s,i,r):null}
               >
-                ${this.#it(r,i)}
+                ${this.#ot(r,i)}
               </div>
             `})}
         </div>
       </div>
-    `}#it(e,t){const r=this.#rt,i=(d,f)=>f<0?null:R(this.columns[f].type,this.cell(this.columns[f],d,re)),s=d=>d!=null&&d!==""&&d!==p,a=this.#E()>0,c=i(e,r.key),n=this.#Dt,l=n?this.columns[r.title].subText(e):i(e,r.sub),h=r.sub>=0||r.tag>=0||n;return this.stackCompact&&!this.stackItem?this.#Pt(e,t,r,i,s,l,a):o`
+    `}#ot(e,t){const r=this.#st,i=(d,f)=>f<0?null:M(this.columns[f].type,this.cell(this.columns[f],d,oe)),s=d=>d!=null&&d!==""&&d!==p,a=this.#E()>0,c=i(e,r.key),n=this.#Nt,l=n?this.columns[r.title].subText(e):i(e,r.sub),h=r.sub>=0||r.tag>=0||n;return this.stackCompact&&!this.stackItem?this.#Tt(e,t,r,i,s,l,a):o`
       <div class="item-top ${!this.stackItem&&(r.key>=0||r.fields.length)?"has-body":""} ${!this.stackItem&&h?"has-sub":""}">
         ${this.#o?o`<span class="item-grip">${this.#C(e)}</span>`:""}
-        ${this.#n?this.#fe(e):""}
-        ${this.stackItem?o`<div class="item-own">${this.stackItem(e,t)}</div>`:this.#Nt(r,i(e,r.media),i(e,r.title),l,i(e,r.tag),r.tag>=0?this.columns[r.tag].stackNote?.(e):null,h,r.tag>=0&&this.columns[r.tag].stackBreak===!0)}
-        ${a?o`<span class="item-tail">${this.#pe(e,t)}</span>`:""}
+        ${this.#l?this.#pe(e):""}
+        ${this.stackItem?o`<div class="item-own">${this.stackItem(e,t)}</div>`:this.#Ft(r,i(e,r.media),i(e,r.title),l,i(e,r.tag),r.tag>=0?this.columns[r.tag].stackNote?.(e):null,h,r.tag>=0&&this.columns[r.tag].stackBreak===!0)}
+        ${a?o`<span class="item-tail">${this.#ue(e,t)}</span>`:""}
       </div>
       ${!this.stackItem&&r.key>=0?o`<div class="item-key">
             <span class="item-key-label">${this.columns[r.key].label}</span>
-            <span class="item-key-value">${s(c)?c:te}</span>
+            <span class="item-key-value">${s(c)?c:se}</span>
           </div>`:""}
       ${!this.stackItem&&r.fields.length?o`<div class="item-fields">
             ${r.fields.map(d=>{const f=i(e,d);return o`<effwerk-readout
@@ -1759,24 +1786,24 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
                 .value=${s(f)?f:""}
               ></effwerk-readout>`})}
           </div>`:""}
-    `}#st(e,t){return o`
-      ${this.#n?this.#fe(e):""}
-      ${this.#o?this.#He(e):""}
-      ${this.columns.map((r,i)=>this.#Je(i,this.#Mt(r,e,R(r.type,this.cell(r,e)))))}
-      ${this.#pe(e,t)}
-    `}#Mt(e,t,r){const i=e.subText?.(t);return i==null||i===""||i===p?r:o`<span class="cell-two"><span class="cell-main">${r}</span><span class="cell-sub">${i}</span></span>`}#Pt(e,t,r,i,s,a,c){const n=i(e,r.title),l=i(e,r.media),h=[r.tag,...r.fields,r.key].filter(d=>d>=0).map(d=>({column:this.columns[d],v:i(e,d)})).filter(d=>s(d.v));return o`
+    `}#at(e,t){return o`
+      ${this.#l?this.#pe(e):""}
+      ${this.#o?this.#Ke(e):""}
+      ${this.columns.map((r,i)=>this.#et(i,this.#Dt(r,e,M(r.type,this.cell(r,e)))))}
+      ${this.#ue(e,t)}
+    `}#Dt(e,t,r){const i=e.subText?.(t);return i==null||i===""||i===p?r:o`<span class="cell-two"><span class="cell-main">${r}</span><span class="cell-sub">${i}</span></span>`}#Tt(e,t,r,i,s,a,c){const n=i(e,r.title),l=i(e,r.media),h=[r.tag,...r.fields,r.key].filter(d=>d>=0).map(d=>({column:this.columns[d],v:i(e,d)})).filter(d=>s(d.v));return o`
       <div class="item-top compact">
         ${this.#o?o`<span class="item-grip">${this.#C(e)}</span>`:""}
-        ${this.#n?this.#fe(e):""}
+        ${this.#l?this.#pe(e):""}
         ${r.media>=0?o`<span class="item-media">${s(l)?l:""}</span>`:""}
         ${s(n)?o`<span class="item-title">${n}</span>`:""}
         ${s(a)?o`<span class="item-sub-text">${a}</span>`:""}
         ${h.length?o`<span class="item-meta"><span class="item-meta-in">${h.map(({column:d,v:f})=>o`<span class="item-part"
                 >${d.align==="end"&&d.label?o`<span class="item-part-label">${d.label}</span> `:""}${f}</span
               >`)}</span></span>`:""}
-        ${c?o`<span class="item-tail">${this.#pe(e,t)}</span>`:""}
+        ${c?o`<span class="item-tail">${this.#ue(e,t)}</span>`:""}
       </div>
-    `}get#Dt(){const e=this.#rt;return e.sub<0&&e.title>=0&&typeof this.columns[e.title].subText=="function"}#ot(e,t){this.pickable&&this.#nt(e),this.#vt(e,t)}#Nt(e,t,r,i,s,a,c,n){const l=d=>d!=null&&d!==""&&d!==p,h=n&&l(s);return o`
+    `}get#Nt(){const e=this.#st;return e.sub<0&&e.title>=0&&typeof this.columns[e.title].subText=="function"}#nt(e,t){this.pickable&&this.#dt(e),this.#yt(e,t)}#Ft(e,t,r,i,s,a,c,n){const l=d=>d!=null&&d!==""&&d!==p,h=n&&l(s);return o`
       ${e.media>=0?o`<span class="item-media">${l(t)?t:""}</span>`:""}
       <div class="item-head ${c?"has-sub":""} ${n?"tag-break":""}">
         ${l(r)?o`<span class="item-title">${r}</span>`:""}
@@ -1784,16 +1811,16 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
               >${l(i)||h?o`<span class="item-sub-text">${l(i)?i:""}</span>`:""}${l(s)?l(a)?o`<span class="item-tag-group"><span class="item-tag">${s}</span><span class="item-tag-note">${a}</span></span>`:o`<span class="item-tag">${s}</span>`:""}</span
             >`:""}
       </div>
-    `}#Tt(e){if(this.#c)return this.#l>0&&(e>1||Number(this.total)>Math.min(...this.#Se.map(r=>r.value)));if(e>1||this.#z)return!0;const t=Number(this.pageSize);return this.#$!=null&&Number.isFinite(t)&&t>0&&this.rows.length>t}#Ft(e){const t=this.#J;return o`
+    `}#Bt(e){if(this.#c)return this.#n>0&&(e>1||Number(this.total)>Math.min(...this.#Ce.map(r=>r.value)));if(e>1||this.#S)return!0;const t=Number(this.pageSize);return this.#$!=null&&Number.isFinite(t)&&t>0&&this.rows.length>t}#qt(e){const t=this.#J;return o`
       <div class="pager">
         <effwerk-menu
           placement="cover-start-up"
-          .items=${this.#Se}
-          .selected=${this.#l}
-          @effwerk-select=${r=>this.#Bt(r.detail.value)}
+          .items=${this.#Ce}
+          .selected=${this.#n}
+          @effwerk-select=${r=>this.#It(r.detail.value)}
         >
           <button slot="anchor" class="pill" aria-label=${u("Rows per page")}>
-            <span class="label">${u("Per page")}</span> <b>${this.#l}</b>
+            <span class="label">${u("Per page")}</span> <b>${this.#n}</b>
           </button>
         </effwerk-menu>
         <effwerk-icon-button
@@ -1801,7 +1828,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
           label=${u("Previous page")}
           size="38"
           ?disabled=${t<=1}
-          @click=${()=>this.#ke(Math.max(1,t-1))}
+          @click=${()=>this.#we(Math.max(1,t-1))}
         ></effwerk-icon-button>
         <!-- **只有一页时页码不可点**：菜单里就一个「1」，点开也无处可去 —— 换成一格读数
              （不可点的就不摆成按钮，同「可点的控件才有描边」那条的精神） -->
@@ -1812,7 +1839,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
                 placement="cover-start-up"
                 .items=${Array.from({length:e},(r,i)=>({value:i+1,label:String(i+1)}))}
                 .selected=${t}
-                @effwerk-select=${r=>this.#ke(r.detail.value)}
+                @effwerk-select=${r=>this.#we(r.detail.value)}
               >
                 <button slot="anchor" class="pill" aria-label=${u("Page @{page} of @{pages}, open to jump to a page",{page:t,pages:e})}>
                   <b>${t}</b> <span>/</span> <b>${e}</b>
@@ -1824,7 +1851,7 @@ import{LitElement as I,html as o,css as O,nothing as p,live as C}from"../lit.js"
           label=${u("Next page")}
           size="38"
           ?disabled=${t>=e}
-          @click=${()=>this.#ke(Math.min(e,t+1))}
+          @click=${()=>this.#we(Math.min(e,t+1))}
         ></effwerk-icon-button>
       </div>
-    `}#Bt(e){const t=this.#lt,r=e===this.#l;this.#z=!0,this.#$=e,ne(e);const i=Math.floor(t/e)+1;if(this.#c){r||this.#at(i,e);return}this.#g=i}#ke(e){if(!this.#c){this.#g=e;return}e!==this.#J&&this.#at(e,this.#l)}#at(e,t){this.#L=e,this.dispatchEvent(new CustomEvent("effwerk-page-change",{detail:{page:e,pageSize:t},bubbles:!0,composed:!0}))}}customElements.get("effwerk-table")||customElements.define("effwerk-table",de);export{de as EffwerkTable};
+    `}#It(e){const t=this.#ct,r=e===this.#n;this.#S=!0,this.#$=e,he(e);const i=Math.floor(t/e)+1;if(this.#c){r||this.#lt(i,e);return}this.#b=i}#we(e){if(!this.#c){this.#b=e;return}e!==this.#J&&this.#lt(e,this.#n)}#lt(e,t){this.#L=e,this.dispatchEvent(new CustomEvent("effwerk-page-change",{detail:{page:e,pageSize:t},bubbles:!0,composed:!0}))}}customElements.get("effwerk-table")||customElements.define("effwerk-table",fe);export{fe as EffwerkTable};

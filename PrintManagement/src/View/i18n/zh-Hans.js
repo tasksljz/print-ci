@@ -342,6 +342,7 @@ export default {
   "No modules": "没有可选的模块",
   "Extra": "附加",
   "Excluded": "已排除",
+  "The permissions of the new role have been loaded, review them and save again": "已载入新角色的权限，请核对后再保存",
   "Has it": "已拥有",
   "Does not have it": "未拥有",
   "“@{name}”": "「@{name}」",

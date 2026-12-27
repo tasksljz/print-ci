@@ -342,6 +342,7 @@ export default {
   "No modules": "Geen modules",
   "Extra": "Extra",
   "Excluded": "Uitgesloten",
+  "The permissions of the new role have been loaded, review them and save again": "De rechten van de nieuwe rol zijn geladen, controleer ze en sla opnieuw op",
   "Has it": "Heeft het",
   "Does not have it": "Heeft het niet",
   "“@{name}”": "“@{name}”",

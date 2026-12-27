@@ -1,5 +1,5 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
-import{LitElement as P,html as h,css as z,nothing as g,live as T}from"../lit.js";import{tokens as E,resetButton as D,trimTextBox as y,trimLine as L}from"./theme.js";import{countText as v,formatIsoDay as b}from"./utils/format.js";import{partsOf as $}from"./utils/calendar.js";import{stateChanged as q}from"./utils/state.js";import{toggleSegmentStyles as O,renderToggleSegment as B}from"./utils/toggleSegment.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import"./effwerk-menu.js";import"./effwerk-date-range.js";import{T as d,subscribe as R,unsubscribe as j}from"./utils/i18n.js";const A=(p,e)=>p?.from===e?.from&&p?.to===e?.to,S=p=>p.from===p.to?b(p.from):[b(p.from),b(p.to)];let m=!1,C=!1;const x=new Set;function I(){if(C||!globalThis.document)return;C=!0,document.addEventListener("pointerdown",()=>m=!0,!0);const p=()=>{if(!m)return;m=!1;const e=[...x];x.clear(),setTimeout(()=>{for(const t of e)t()},0)};document.addEventListener("pointerup",p,!0),document.addEventListener("pointercancel",p,!0)}class u extends P{static properties={count:{},active:{type:Boolean,reflect:!0},label:{type:String},disabled:{type:Boolean,reflect:!0},noPanel:{type:Boolean,reflect:!0,attribute:"no-panel"},groups:{attribute:!1},toggles:{attribute:!1},searchable:{type:Boolean,reflect:!0},search:{type:String},searchPlaceholder:{type:String,attribute:"search-placeholder"},searchDelay:{type:Number,attribute:"search-delay"}};static styles=[E,D,O,z`
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
+import{LitElement as P,html as u,css as z,nothing as g,live as T}from"../lit.js";import{tokens as E,resetButton as D,trimTextBox as y,trimLine as L}from"./theme.js";import{countText as v,formatIsoDay as b}from"./utils/format.js";import{partsOf as $}from"./utils/calendar.js";import{stateChanged as q}from"./utils/state.js";import{toggleSegmentStyles as O,renderToggleSegment as B}from"./utils/toggleSegment.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import"./effwerk-menu.js";import"./effwerk-date-range.js";import{T as h,subscribe as R,unsubscribe as j}from"./utils/i18n.js";const A=(p,e)=>p?.from===e?.from&&p?.to===e?.to,S=p=>p.from===p.to?b(p.from):[b(p.from),b(p.to)];let m=!1,C=!1;const x=new Set;function I(){if(C||!globalThis.document)return;C=!0,document.addEventListener("pointerdown",()=>m=!0,!0);const p=()=>{if(!m)return;m=!1;const e=[...x];x.clear(),setTimeout(()=>{for(const t of e)t()},0)};document.addEventListener("pointerup",p,!0),document.addEventListener("pointercancel",p,!0)}class d extends P{static properties={count:{},active:{type:Boolean,reflect:!0},label:{type:String},disabled:{type:Boolean,reflect:!0},noPanel:{type:Boolean,reflect:!0,attribute:"no-panel"},groups:{attribute:!1},toggles:{attribute:!1},searchable:{type:Boolean,reflect:!0},search:{type:String},searchPlaceholder:{type:String,attribute:"search-placeholder"},searchDelay:{type:Number,attribute:"search-delay"}};static styles=[E,D,O,z`
       :host {
         /* 底色在宿主上先算好再往下传（同 effwerk-sort）：能点的几块摆在 effwerk-menu / 浮层的 anchor 槽里，
            按组合树从它们继承变量，而它们的 :host 又声明了一遍 --effwerk-fill —— 写在本元素上的覆盖（effwerk-table-card 的 flat 换白底）传不进去 */
@@ -286,7 +286,7 @@ import{LitElement as P,html as h,css as z,nothing as g,live as T}from"../lit.js"
         --effwerk-menu-item-hover: var(--effwerk-fill-hover);
         --effwerk-menu-item-selected: var(--effwerk-fill-selected);
       }
-    `];#n=!1;get#e(){return this.#n}set#e(e){const t=this.#n;this.#n=e,q(this,"#open",t,e)}#i=null;constructor(){super();for(const e of["effwerk-open","effwerk-close","effwerk-select"])this.addEventListener(e,t=>t.stopPropagation());this.count=void 0,this.active=!1,this.label="",this.disabled=!1,this.noPanel=!1,this.groups=[],this.toggles=[],this.searchable=!1,this.search="",this.searchPlaceholder="",this.searchDelay=300}disconnectedCallback(){super.disconnectedCallback(),j(this),this.#r()}#r(){this.#i!=null&&(clearTimeout(this.#i),this.#i=null)}#o="";#s="";#a(e){this.#r(),e!==this.#o&&(this.#o=e,this.dispatchEvent(new CustomEvent("effwerk-search",{detail:{value:e},bubbles:!0,composed:!0})))}#u(e){this.search=e.target.value,this.#s=this.search,this.#r();const t=this.search;if(!this.searchDelay){this.#a(t);return}this.#i=setTimeout(()=>this.#a(t),this.searchDelay)}#l(){if(this.search){this.search="",this.#s="",this.#a(""),this.#e=!0,this.updateComplete.then(()=>this.#f());return}this.#r(),this.#e=!1}#f(){this.renderRoot.querySelector(".find input")?.focus()}focus(e){this.renderRoot?.querySelector("button.main, .pick, .find, .find input")?.focus(e)}#p(){const e=()=>{this.search||!this.#e||this.renderRoot.activeElement?.closest(".find")||(this.#e=!1)};m?x.add(e):setTimeout(e,0)}#b(e){if(e.key==="Enter"){e.preventDefault(),this.#a(this.search);return}e.key==="Escape"&&(e.preventDefault(),e.stopPropagation(),this.#l())}#k(){this.#e=!0,this.updateComplete.then(()=>this.#f())}static#c(e){const t=e?.options??[];return t.find(r=>String(r?.value)===String(e.value))??t[0]}static#d(e){const t=(e?.options??[]).slice(1),r=[].concat(e?.value??[]).map(String),i=t.filter(n=>r.includes(String(n?.value)));return i.length===t.length?[]:i}#m(e,t){const r=e.options??[],i=r.slice(1),n=u.#d(e),l=n.length?n:i,o=r.find(a=>String(a?.value)===String(t));if(!o)return;let f;if(o===r[0])f=[];else if(l.includes(o)){if(l.length===1)return;f=l.filter(a=>a!==o)}else f=i.filter(a=>a===o||l.includes(a));if(f.length===i.length&&(f=[]),f.length===n.length&&f.every(a=>n.includes(a)))return;const k=f.map(a=>a.value);this.groups=(this.groups??[]).map(a=>a===e?{...a,value:k}:a),this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{key:e.key,value:k},bubbles:!0,composed:!0}))}#w(e,t){if(e.multiple){this.#m(e,t);return}const r=(e.options??[]).find(i=>String(i?.value)===String(t));!r||r===u.#c(e)||(this.groups=(this.groups??[]).map(i=>i===e?{...i,value:r.value}:i),this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{key:e.key,value:r.value},bubbles:!0,composed:!0})))}#v(e){this.dispatchEvent(new CustomEvent("effwerk-group-open",{detail:{key:e.key},bubbles:!0,composed:!0}))}static#t(e){const t=e?.from,r=e?.to;return!$(t)||!$(r)?null:t<=r?{from:t,to:r}:{from:r,to:t}}#h(e,t){const r=u.#t(e.value),i=u.#t(t);!i&&e.required||(r?.from??"")===(i?.from??"")&&(r?.to??"")===(i?.to??"")||(this.groups=(this.groups??[]).map(n=>n===e?{...n,value:i}:n),this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{key:e.key,value:i},bubbles:!0,composed:!0})))}async#x(e,t,r){if(t==="custom"){const n=r.currentTarget;await n.updateComplete,n.parentElement?.querySelector("effwerk-date-range")?.showPicker();return}const i=(e.presets??[])[Number(String(t).slice(1))];this.#h(e,t===""?null:i??null)}#g(e){const t=u.#t(e.value),r=(e.presets??[]).filter(a=>u.#t(a)),i=t?r.findIndex(a=>A(u.#t(a),t)):-1,n=t?i>=0?"p"+i:"custom":"",l=e.label??d("Quick filter"),o=e.allLabel||d("All @{label}",{label:l}),f=[...e.required?[]:[{value:"",label:d("All")}],...r.map((a,w)=>({value:"p"+w,label:a.label,count:S(u.#t(a))})),{value:"custom",label:d("Custom…"),count:n==="custom"?S(t):void 0}],k=t?t.from===t.to?b(t.from):b(t.from)+" – "+b(t.to):e.required?l:o;return h`
+    `];#n=!1;get#e(){return this.#n}set#e(e){const t=this.#n;this.#n=e,q(this,"#open",t,e)}#i=null;constructor(){super();for(const e of["effwerk-open","effwerk-close","effwerk-select"])this.addEventListener(e,t=>t.stopPropagation());this.count=void 0,this.active=!1,this.label="",this.disabled=!1,this.noPanel=!1,this.groups=[],this.toggles=[],this.searchable=!1,this.search="",this.searchPlaceholder="",this.searchDelay=300}disconnectedCallback(){super.disconnectedCallback(),j(this),this.#r()}#r(){this.#i!=null&&(clearTimeout(this.#i),this.#i=null)}#o="";#s="";#a(e){this.#r(),e!==this.#o&&(this.#o=e,this.dispatchEvent(new CustomEvent("effwerk-search",{detail:{value:e},bubbles:!0,composed:!0})))}#p(e){this.search=e.target.value,this.#s=this.search,this.#r();const t=this.search;if(!this.searchDelay){this.#a(t);return}this.#i=setTimeout(()=>this.#a(t),this.searchDelay)}#l(){if(this.search){this.search="",this.#s="",this.#a(""),this.#e=!0,this.updateComplete.then(()=>this.#f());return}this.#r(),this.#e=!1}#f(){this.renderRoot.querySelector(".find input")?.focus()}focus(e){this.renderRoot?.querySelector("button.main, .pick, .find, .find input")?.focus(e)}#b(){const e=()=>{this.search||!this.#e||this.renderRoot.activeElement?.closest(".find")||(this.#e=!1)};m?x.add(e):setTimeout(e,0)}#k(e){if(e.key==="Enter"){e.preventDefault(),this.#a(this.search);return}e.key==="Escape"&&(e.preventDefault(),e.stopPropagation(),this.#l())}#m(){this.#e=!0,this.updateComplete.then(()=>this.#f())}static#c(e){const t=e?.options??[];return t.find(r=>String(r?.value)===String(e.value))??t[0]}static#d(e){const t=(e?.options??[]).slice(1),r=[].concat(e?.value??[]).map(String),i=t.filter(n=>r.includes(String(n?.value)));return i.length===t.length?[]:i}#w(e,t){const r=e.options??[],i=r.slice(1),n=d.#d(e),l=n.length?n:i,o=r.find(a=>String(a?.value)===String(t));if(!o)return;let f;if(o===r[0])f=[];else if(l.includes(o)){if(l.length===1)return;f=l.filter(a=>a!==o)}else f=i.filter(a=>a===o||l.includes(a));if(f.length===i.length&&(f=[]),f.length===n.length&&f.every(a=>n.includes(a)))return;const k=f.map(a=>a.value);this.groups=(this.groups??[]).map(a=>a===e?{...a,value:k}:a),this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{key:e.key,value:k},bubbles:!0,composed:!0}))}#v(e,t){if(e.multiple){this.#w(e,t);return}const r=(e.options??[]).find(i=>String(i?.value)===String(t));!r||r===d.#c(e)||(this.groups=(this.groups??[]).map(i=>i===e?{...i,value:r.value}:i),this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{key:e.key,value:r.value},bubbles:!0,composed:!0})))}#x(e){this.dispatchEvent(new CustomEvent("effwerk-group-open",{detail:{key:e.key},bubbles:!0,composed:!0}))}static#t(e){const t=e?.from,r=e?.to;return!$(t)||!$(r)?null:t<=r?{from:t,to:r}:{from:r,to:t}}#h(e,t){const r=d.#t(e.value),i=d.#t(t);!i&&e.required||(r?.from??"")===(i?.from??"")&&(r?.to??"")===(i?.to??"")||(this.groups=(this.groups??[]).map(n=>n===e?{...n,value:i}:n),this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{key:e.key,value:i},bubbles:!0,composed:!0})))}async#g(e,t,r){if(t==="custom"){const n=r.currentTarget;await n.updateComplete,n.parentElement?.querySelector("effwerk-date-range")?.showPicker();return}const i=d.#u(e)[Number(String(t).slice(1))];this.#h(e,t===""?null:i??null)}static#u(e){return(e.presets??[]).filter(t=>d.#t(t))}#y(e){const t=d.#t(e.value),r=d.#u(e),i=t?r.findIndex(a=>A(d.#t(a),t)):-1,n=t?i>=0?"p"+i:"custom":"",l=e.label??h("Quick filter"),o=e.allLabel||h("All @{label}",{label:l}),f=[...e.required?[]:[{value:"",label:h("All")}],...r.map((a,w)=>({value:"p"+w,label:a.label,count:S(d.#t(a))})),{value:"custom",label:h("Custom…"),count:n==="custom"?S(t):void 0}],k=t?t.from===t.to?b(t.from):b(t.from)+" – "+b(t.to):e.required?l:o;return u`
       <span class="date">
         <!-- 点这一段（连同菜单里的项）的 click 不许冒到宿主上：外面在宿主上接的 @click 是「开筛选面板」 -->
         <effwerk-menu
@@ -294,22 +294,22 @@ import{LitElement as P,html as h,css as z,nothing as g,live as T}from"../lit.js"
           .items=${f}
           .selected=${n}
           @click=${a=>a.stopPropagation()}
-          @effwerk-select=${a=>this.#x(e,a.detail.value,a)}
+          @effwerk-select=${a=>this.#g(e,a.detail.value,a)}
         >
           <button
             slot="anchor"
             type="button"
             class="pick"
             aria-haspopup="menu"
-            aria-label=${d("@{label}: @{value}",{label:l,value:k})}
+            aria-label=${h("@{label}: @{value}",{label:l,value:k})}
             ?disabled=${this.disabled}
           >
-            ${t?h`<span class="field">${l}</span>
+            ${t?u`<span class="field">${l}</span>
                   <span class="days">
                     <span class="text">${b(t.from)}</span>
-                    ${t.from===t.to?g:h`<effwerk-icon name="commit" aria-hidden="true"></effwerk-icon>
+                    ${t.from===t.to?g:u`<effwerk-icon name="commit" aria-hidden="true"></effwerk-icon>
                           <span class="text">${b(t.to)}</span>`}
-                  </span>`:h`<span class="text">${e.required?l:o}</span>`}
+                  </span>`:u`<span class="text">${e.required?l:o}</span>`}
             <effwerk-icon name="unfold_more"></effwerk-icon>
           </button>
         </effwerk-menu>
@@ -326,7 +326,7 @@ import{LitElement as P,html as h,css as z,nothing as g,live as T}from"../lit.js"
           <span slot="anchor" class="spot"></span>
         </effwerk-date-range>
       </span>
-    `}static#y(e,t){const r=(e.options??[])[0],i=e.label;return!!i&&!!t&&t!==r&&i!==r?.label}#$(e){const t=e.options??[],r=!!e.multiple,i=r?u.#d(e):[],n=r?i.length?i[0]:t[0]:u.#c(e),l=s=>r?i.length?i.includes(s):s!==t[0]:s===n,o=s=>s.count!=null&&s.count!==""&&Number(s.count)===0;let f=t.map((s,c)=>({option:s,index:c}));const k=({option:s,index:c})=>c>0&&!l(s)&&o(s);if(e.zero==="last"||r&&e.zero==="hide"){const s=c=>r?c.index>0&&o(c.option):k(c);f=[...f.filter(c=>!s(c)),...f.filter(s)]}else e.zero==="hide"&&(f=f.filter(s=>!k(s)));const a=r&&i.length>1?d("@{n} items",{n:i.length}):n?.label??"",w=r?i.length>0&&!!e.label&&e.label!==t[0]?.label:u.#y(e,n);return h`
+    `}static#$(e,t){const r=(e.options??[])[0],i=e.label;return!!i&&!!t&&t!==r&&i!==r?.label}#S(e){const t=e.options??[],r=!!e.multiple,i=r?d.#d(e):[],n=r?i.length?i[0]:t[0]:d.#c(e),l=s=>r?i.length?i.includes(s):s!==t[0]:s===n,o=s=>s.count!=null&&s.count!==""&&Number(s.count)===0;let f=t.map((s,c)=>({option:s,index:c}));const k=({option:s,index:c})=>c>0&&!l(s)&&o(s);if(e.zero==="last"||r&&e.zero==="hide"){const s=c=>r?c.index>0&&o(c.option):k(c);f=[...f.filter(c=>!s(c)),...f.filter(s)]}else e.zero==="hide"&&(f=f.filter(s=>!k(s)));const a=r&&i.length>1?h("@{n} items",{n:i.length}):n?.label??"",w=r?i.length>0&&!!e.label&&e.label!==t[0]?.label:d.#$(e,n);return u`
       <!-- 点这一段（连同菜单里的项）的 click 不许冒到宿主上：外面在宿主上接的 @click 是「开筛选面板」 -->
       <effwerk-menu
         placement="cover-start"
@@ -337,70 +337,70 @@ import{LitElement as P,html as h,css as z,nothing as g,live as T}from"../lit.js"
         .items=${f.map(({option:s,index:c})=>({value:s.value,label:s.label,sublabel:s.sublabel,color:s.color,keywords:s.keywords,pinned:c===0,count:s.count!=null&&s.count!==""?v(s.count):void 0,mixed:r&&c===0&&i.length>0,disabled:s.disabled||c>0&&!l(s)&&o(s)||r&&c===0&&i.length===0||r&&c>0&&l(s)&&(i.length||t.length-1)===1}))}
         .selected=${r?(i.length?i:t).map(s=>s.value):n?.value}
         @click=${s=>s.stopPropagation()}
-        @effwerk-open=${()=>this.#v(e)}
-        @effwerk-select=${s=>this.#w(e,s.detail.value)}
+        @effwerk-open=${()=>this.#x(e)}
+        @effwerk-select=${s=>this.#v(e,s.detail.value)}
       >
         <button
           slot="anchor"
           type="button"
           class="pick"
           aria-haspopup="menu"
-          aria-label=${d("@{label}: @{value}",{label:e.label??d("Quick filter"),value:a})}
+          aria-label=${h("@{label}: @{value}",{label:e.label??h("Quick filter"),value:a})}
           ?disabled=${this.disabled}
         >
-          ${w?h`<span class="field">${e.label}</span>`:g}
+          ${w?u`<span class="field">${e.label}</span>`:g}
           <span class="text">${a}</span>
           <effwerk-icon name="unfold_more"></effwerk-icon>
         </button>
       </effwerk-menu>
-    `}#S(e){return B(e,{disabled:this.disabled,onFlip:t=>{this.toggles=this.toggles.map(r=>r===e?{...r,checked:t}:r),this.dispatchEvent(new CustomEvent("effwerk-toggle",{detail:{key:e.key,checked:t},bubbles:!0,composed:!0}))}})}#C(e){return e?h`
+    `}#C(e){return B(e,{disabled:this.disabled,onFlip:t=>{this.toggles=this.toggles.map(r=>r===e?{...r,checked:t}:r),this.dispatchEvent(new CustomEvent("effwerk-toggle",{detail:{key:e.key,checked:t},bubbles:!0,composed:!0}))}})}#P(e){return e?u`
       <div class="find is-open" @click=${t=>t.stopPropagation()}>
         <input
           type="text"
           .value=${T(this.search??"")}
-          placeholder=${this.searchPlaceholder||d("Type a keyword")}
-          aria-label=${d("Search keyword")}
+          placeholder=${this.searchPlaceholder||h("Type a keyword")}
+          aria-label=${h("Search keyword")}
           autocomplete="off"
           ?disabled=${this.disabled}
-          @input=${this.#u}
-          @keydown=${this.#b}
+          @input=${this.#p}
+          @keydown=${this.#k}
         />
         <effwerk-icon-button
           icon="close"
           tone="plain"
           size="24"
           icon-size="14"
-          label=${this.search?d("Clear keyword"):d("Close the search box")}
+          label=${this.search?h("Clear keyword"):h("Close the search box")}
           ?disabled=${this.disabled}
           @click=${()=>this.#l()}
         ></effwerk-icon-button>
       </div>
-    `:h`
+    `:u`
         <button
           type="button"
           class="find"
-          aria-label=${d("Search by keyword")}
+          aria-label=${h("Search by keyword")}
           aria-expanded="false"
           ?disabled=${this.disabled}
-          @click=${t=>{t.stopPropagation(),this.#k()}}
+          @click=${t=>{t.stopPropagation(),this.#m()}}
         >
           <effwerk-icon name="search"></effwerk-icon>
         </button>
-      `}createRenderRoot(){const e=super.createRenderRoot();return e.addEventListener("focusout",()=>this.#p()),e}connectedCallback(){super.connectedCallback(),R(this),I()}willUpdate(e){if(e.has("search")){const t=this.search??"";t!==this.#s&&(this.#r(),this.#o=t,this.#s=t)}}render(){const e=this.count!=null&&this.count!=="",t=(this.groups??[]).filter(o=>o?.options?.length||o?.type==="date"),r=(this.toggles??[]).filter(o=>o?.key!=null),i=this.searchable&&(this.#e||!!this.search),n=this.active,l=this.noPanel?e?h`<span class="main static"><span class="count">${v(this.count)}</span></span>`:"":h`<button
+      `}createRenderRoot(){const e=super.createRenderRoot();return e.addEventListener("focusout",()=>this.#b()),e}connectedCallback(){super.connectedCallback(),R(this),I()}willUpdate(e){if(e.has("search")){const t=this.search??"";t!==this.#s&&(this.#r(),this.#o=t,this.#s=t)}}render(){const e=this.count!=null&&this.count!=="",t=(this.groups??[]).filter(o=>o?.options?.length||o?.type==="date"),r=(this.toggles??[]).filter(o=>o?.key!=null),i=this.searchable&&(this.#e||!!this.search),n=this.active,l=this.noPanel?e?u`<span class="main static"><span class="count">${v(this.count)}</span></span>`:"":u`<button
           type="button"
           class="main"
-          aria-label=${this.label||d("Filter the list")}
+          aria-label=${this.label||h("Filter the list")}
           aria-pressed=${n?"true":"false"}
           ?disabled=${this.disabled}
         >
-          ${n?h`<span class="dot"></span>`:""}
+          ${n?u`<span class="dot"></span>`:""}
           <effwerk-icon name="tune"></effwerk-icon>
-          ${e?h`<span class="count">${v(this.count)}</span>`:""}
-        </button>`;return h`
+          ${e?u`<span class="count">${v(this.count)}</span>`:""}
+        </button>`;return u`
       <div class="box ${l&&(t.length||r.length||this.searchable)?"has-tail":""}">
         ${l}
-        ${t.map(o=>o.type==="date"?this.#g(o):this.#$(o))}
-        ${r.map(o=>this.#S(o))}
-        ${this.searchable?this.#C(i):""}
+        ${t.map(o=>o.type==="date"?this.#y(o):this.#S(o))}
+        ${r.map(o=>this.#C(o))}
+        ${this.searchable?this.#P(i):""}
       </div>
-    `}}customElements.get("effwerk-filter")||customElements.define("effwerk-filter",u);export{u as EffwerkFilter};
+    `}}customElements.get("effwerk-filter")||customElements.define("effwerk-filter",d);export{d as EffwerkFilter};

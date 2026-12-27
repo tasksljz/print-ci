@@ -1,5 +1,5 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
-import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{tokens as z,resetButton as q,trimTextBox as x,trimLine as g,fieldLabel as A,fieldHint as R,fieldHelp as B,registerArialCjk as L,fieldRequired as O,fieldError as D,searchInput as j,checkMark as N,pickOption as P}from"./theme.js";import"./effwerk-scroll.js";import{showScrim as T,hideScrim as k,scrimOwner as M,isScrim as H}from"./utils/scrim.js";import{resolveFlip as I,anchorVisible as V,clampToViewport as y,viewportRect as K,watchLayout as U,placeFixed as Y,scrollMovesAnchor as G,scrollSnapshot as X,scrolledSince as F,OPEN_GRACE as _,MARGIN as u}from"./utils/placement.js";import{stateChanged as b}from"./utils/state.js";import{DASH as W}from"./utils/format.js";import{FormControl as Z}from"./utils/formControl.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import{T as c,subscribe as J,unsubscribe as Q}from"./utils/i18n.js";function ee(f,e){return String(f.label).toLowerCase().includes(e)||f.sublabel!=null&&String(f.sublabel).toLowerCase().includes(e)?!0:(f.keywords==null?[]:[].concat(f.keywords)).some(i=>String(i).toLowerCase().includes(e))}class te extends Z(E){static properties={options:{attribute:!1},value:{type:String},multiple:{type:Boolean,reflect:!0},values:{attribute:!1},selectAll:{type:Boolean,attribute:"select-all"},placeholder:{type:String},variant:{type:String,reflect:!0},icon:{type:String,reflect:!0},modal:{type:Boolean,reflect:!0},searchable:{type:Boolean,reflect:!0},showSublabel:{type:Boolean,attribute:"show-sublabel",reflect:!0},searchPlaceholder:{type:String,attribute:"search-placeholder"},width:{type:Number},label:{type:String},field:{type:String},hint:{type:String},help:{type:String},required:{type:Boolean},error:{type:String},ariaLabel:{type:String,attribute:"aria-label"},disabled:{type:Boolean,reflect:!0},open:{type:Boolean,reflect:!0}};static styles=[z,q,N,C`
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
+import{LitElement as R,html as a,css as E,nothing as d}from"../lit.js";import{tokens as q,resetButton as z,trimTextBox as k,trimLine as y,fieldLabel as A,fieldHint as B,fieldHelp as L,registerArialCjk as O,fieldRequired as N,fieldError as D,searchInput as M,checkMark as P,pickOption as T}from"./theme.js";import"./effwerk-scroll.js";import{showScrim as W,hideScrim as $,scrimOwner as j,isScrim as F}from"./utils/scrim.js";import{resolveFlip as H,anchorVisible as V,clampToViewport as S,viewportRect as I,watchLayout as U,placeFixed as K,scrollMovesAnchor as Y,scrollSnapshot as G,scrolledSince as X,OPEN_GRACE as _,MARGIN as m}from"./utils/placement.js";import{stateChanged as g}from"./utils/state.js";import{layoutScale as C}from"./utils/motion.js";import{DASH as Z}from"./utils/format.js";import{FormControl as J}from"./utils/formControl.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import{T as b,subscribe as Q,unsubscribe as ee}from"./utils/i18n.js";function te(w,e){return String(w.label).toLowerCase().includes(e)||w.sublabel!=null&&String(w.sublabel).toLowerCase().includes(e)?!0:(w.keywords==null?[]:[].concat(w.keywords)).some(i=>String(i).toLowerCase().includes(e))}class ie extends J(R){static properties={options:{attribute:!1},value:{type:String},multiple:{type:Boolean,reflect:!0},values:{attribute:!1},selectAll:{type:Boolean,attribute:"select-all"},placeholder:{type:String},variant:{type:String,reflect:!0},icon:{type:String,reflect:!0},modal:{type:Boolean,reflect:!0},searchable:{type:Boolean,reflect:!0},showSublabel:{type:Boolean,attribute:"show-sublabel",reflect:!0},searchPlaceholder:{type:String,attribute:"search-placeholder"},width:{type:Number},label:{type:String},field:{type:String},hint:{type:String},help:{type:String},required:{type:Boolean},error:{type:String},ariaLabel:{type:String,attribute:"aria-label"},disabled:{type:Boolean,reflect:!0},open:{type:Boolean,reflect:!0}};static styles=[q,z,P,E`
       :host {
         display: inline-block;
         position: relative;
@@ -19,10 +19,10 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
          ⚠ 必须写在这儿 —— 下面那条裸的 effwerk-icon 选择器（收起态那个 ⌃⌄ 是 8 × 14）
          会一并命中它，靠 .required 的优先级压回来。 */
       .required {
-        ${O}
+        ${N}
       }
       .hint {
-        ${R}
+        ${B}
       }
 
       /* 收起态 + 浮层包一层，**浮层的定位基准是它、不是 :host** ——
@@ -82,10 +82,32 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
            text-box-edge: cap 按它裁出的行盒偏高（15px 时 12.9），居中之后字整体往下掉约 1px，
            和前面的图标（icon）、后面的 ⌃⌄ 对不齐；框是 line-height: 1，行盒本身就是正的，交给 flex 居中反而准。
            本机没有 Arial（Android、Linux）时才裁（theme.js 的 trimLine） */
-        ${g}
+        ${y}
       }
       .label.empty {
         color: var(--effwerk-text-placeholder);
+      }
+      /* 多选收起态**宽度固定按最长的一项**（组件库修订 479，用户定：选一项、选三项框一样宽，
+         不按连起来的字变宽变窄、也不比最长的那一项宽）：每一项（连同占位文字）各画一份看不见、高 0 的「量尺」叠在同一格里，
+         格宽 = 最长的那一项；真正显示的字（.label，样式照上面）width: 0 + min-width: 100%，不参与定宽、铺满这一格，放不下省略号。
+         量尺放在 .label 外面：.label 的文字只有显示的那些 */
+      .fit {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: grid;
+      }
+      .fit > * {
+        grid-area: 1 / 1;
+      }
+      .fit > .label {
+        width: 0;
+        min-width: 100%;
+      }
+      .fit > .sizer {
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        white-space: nowrap;
       }
       /* 值前面的字段名（field）：13 号、淡色，同 effwerk-filter 快捷段的字段名；框里各件之间是 15，字段名到值要 8（同快捷段），收回 7 */
       .field {
@@ -94,7 +116,7 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
         font-size: 13px;
         color: var(--effwerk-text-muted);
         white-space: nowrap;
-        ${g}
+        ${y}
       }
       effwerk-icon {
         /* 设计稿实测 8 × 14（20 的字形裁出中间那块），不是 20 见方；小档的框用 --effwerk-select-chevron 把高度改小：
@@ -211,7 +233,7 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
         color: var(--effwerk-icon);
       }
       .search input {
-        ${j}
+        ${M}
       }
       .search input::placeholder {
         color: var(--effwerk-text-placeholder);
@@ -318,7 +340,7 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
         overflow-x: clip;
         overflow-y: visible;
         text-overflow: ellipsis;
-        ${x}
+        ${k}
       }
       /* 悬停 / 键盘游标 */
       .option.active {
@@ -358,7 +380,7 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
       }
       /* 项上的字不能被选中、禁用项点了一点反应都没有（组件库修订 467，见 theme.js 的 pickOption） */
       .option {
-        ${P}
+        ${T}
       }
       .option:disabled {
         pointer-events: none;
@@ -397,7 +419,7 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
         overflow-y: visible;
         text-overflow: ellipsis;
         white-space: nowrap;
-        ${x}
+        ${k}
       }
       .two > .sub {
         color: var(--effwerk-text-muted);
@@ -477,7 +499,7 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
         ${D}
       }
       .help-text {
-        ${B}
+        ${L}
       }
 
       /* effwerk-fieldset 的 columns 排版里三块各占一行，同 effwerk-input。 */
@@ -491,57 +513,57 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
       .below {
         grid-row: 3;
       }
-    `];#w;#b=0;#h=new Map;#l=null;#f;#c;get#e(){return this.#c}set#e(e){const t=this.#c;this.#c=e,b(this,"#active",t,e)}#p;get#t(){return this.#p}set#t(e){const t=this.#p;this.#p=e,b(this,"#query",t,e)}#d;get#o(){return this.#d}set#o(e){const t=this.#d;this.#d=e,b(this,"#flipX",t,e)}#u;get#i(){return this.#u}set#i(e){const t=this.#u;this.#u=e,b(this,"#flipY",t,e)}constructor(){super(),this.options=[],this.value="",this.placeholder="",this.variant="",this.icon="",this.modal=!1,this.showSublabel=!1,this.searchPlaceholder="",this.width=0,this.label="",this.hint="",this.help="",this.required=!1,this.multiple=!1,this.values=[],this.selectAll=!1,this.error="",this.ariaLabel="",this.disabled=!1,this.open=!1,this.#e=-1,this.#t="",this.#o=!1,this.#i=!1,this.#w=e=>{if(e?.type==="scroll"&&G(this,e)&&F(this.#h,e)&&performance.now()-this.#b>=_){this.hide();return}this.#x()},this.#f=e=>{const t=e.composedPath();this.modal&&M()===this&&H(t[0])||t.includes(this)||this.hide()}}connectedCallback(){super.connectedCallback(),L(),J(this),this.hasUpdated&&this.open&&this.#v()}disconnectedCallback(){super.disconnectedCallback(),Q(this),this.#m(),k(this)}#v(){document.addEventListener("pointerdown",this.#f,!0),this.modal&&T(this,()=>this.hide());const e=this.renderRoot.querySelector(".panel");e?.isConnected&&!e.matches(":popover-open")&&e.showPopover(),this.#b=performance.now(),this.#h=X(this),this.#x(),this.#l?.(),this.#l=U(this,this.#w,{resize:[this.renderRoot.querySelector(".anchor"),e]})}#m(){this.#h=new Map,document.removeEventListener("pointerdown",this.#f,!0),this.#l?.(),this.#l=null;const e=this.renderRoot?.querySelector?.(".panel");e?.matches(":popover-open")&&e.hidePopover()}updated(e){e.has("open")&&(this.open?(this.isConnected&&this.#v(),this.updateComplete.then(()=>this.#R())):(this.#m(),this.#o=!1,this.#i=!1,k(this)))}#x(){if(!this.open)return;const e=this.renderRoot.querySelector(".panel");if(!e?.matches(":popover-open"))return;const t=this.renderRoot.querySelector(".anchor")??this,i=t.getBoundingClientRect();e.style.minWidth=`${i.width}px`,e.style.maxHeight="";const{width:o,height:r}=e.getBoundingClientRect(),a=K(),p=this.getBoundingClientRect().top,s=p<i.top&&p-4-r>=a.top+u?p-4:i.bottom,h=I("cover-start",{top:i.top,bottom:s,left:i.left,right:i.right,width:i.width,height:i.height},{width:o,height:r},4,a);let w=h.y,d=r;const v=a.bottom-u-Math.max(i.top,a.top+u),m=Math.min(i.bottom,a.bottom-u)-(a.top+u);r>v&&r>m&&(w=m>v,d=Math.max(w?m:v,0),e.style.maxHeight=`${d}px`),this.#o=h.x,this.#i=w;const $=w?(d===r?s:i.bottom)-d:i.top,S=h.x?i.right-o:i.left;Y(e,y($,d,a.top,a.bottom),y(S,o,a.left,a.right)),e.style.visibility=V(t,a)?"":"hidden"}async#R(){const e=this.renderRoot.querySelector(".list"),t=this.renderRoot.querySelector(".scroll");t&&!t.viewport&&await t.updateComplete;const i=t?.viewport;if(!e||!i||!this.open||i.scrollHeight<=i.clientHeight)return;const o=e.querySelector(".option"),r=e.querySelector('.option[aria-selected="true"]');if(!o||!r)return;const a=r.offsetTop-o.offsetTop;if(!this.#i){i.scrollTop=a;return}i.scrollTop=a-(i.clientHeight-r.offsetHeight)}get formValue(){return this.multiple?this.values??[]:this.value}set formValue(e){this.multiple?this.values=e:this.value=e}get#a(){return this.searchable??this.options.length>10}#r(e){return(this.values??[]).includes(e.value)}#s(e){return this.required&&this.#r(e)&&(this.values??[]).length===1}#g(e){const t=new Set(e),i=this.options.map(r=>r.value).filter(r=>t.has(r)),o=new Set(i);return[...i,...[...t].filter(r=>!o.has(r))]}get#k(){if(!this.required)return!1;const e=new Set(this.#n.map(t=>t.value));return(this.values??[]).every(t=>e.has(t))}#y(e){this.values=e,this.error="",this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{values:e},bubbles:!0,composed:!0}))}get#n(){return this.visibleOptions.filter(e=>!e.disabled)}get#$(){const e=this.#n,t=e.filter(i=>this.#r(i)).length;return t===0?"none":t===e.length?"all":"some"}#B(){const e=this.#n,t=this.#$,i=this.values??[];let o;if(t==="all"){if(this.#k)return;const r=new Set(e.map(a=>a.value));o=i.filter(a=>!r.has(a))}else o=this.#g([...i,...e.map(r=>r.value)]);this.#y(o),this.updateComplete.then(()=>{const r=this.renderRoot.activeElement;this.open&&this.renderRoot.querySelector(".option.all")?.disabled&&(!r||r.disabled)&&this.focus({preventScroll:!0})})}#S(e,t,i){return l`<span class="cbox ${e||t?"on":""} ${i?"off":""}" aria-hidden="true">${t?l`<effwerk-icon name="remove" .size=${16}></effwerk-icon>`:e?l`<effwerk-icon name="check" .size=${16}></effwerk-icon>`:""}</span>`}get selected(){return this.options.find(e=>e.value===this.value)}get visibleOptions(){const e=this.#a?this.#t.trim().toLowerCase():"";return e?this.options.filter(t=>ee(t,e)):this.options}show(){this.isDisabled||(this.#t="",this.#e=this.options.findIndex(e=>e.value===this.value),this.open=!0,this.#a&&this.updateComplete.then(()=>this.focus({preventScroll:!0})))}#E(){this.renderRoot.querySelector(".search input")?.focus()}#L(e){this.#t=e.target.value;const t=this.visibleOptions;this.#e=t.findIndex(i=>!i.disabled&&!(this.multiple&&this.#s(i))),this.updateComplete.then(()=>{const i=this.renderRoot.querySelector(".scroll")?.viewport;i&&(i.scrollTop=0)})}#O(){this.#t="",this.#e=this.options.findIndex(e=>e.value===this.value),this.#E()}#D(e){const t=this.visibleOptions,i=t.length;if(!i)return;let o=this.#e;for(let r=0;r<i;r+=1)if(o=(o+e+i)%i,!t[o].disabled&&!(this.multiple&&this.#s(t[o]))){this.#e=o;return}}hide(){const e=this.renderRoot?.querySelector?.(".panel"),t=!!e&&e.contains(this.renderRoot.activeElement);this.open=!1,t&&this.focus()}focus(e){this.renderRoot?.querySelector(".box")?.focus(e)}#C(e){if(!e.disabled){if(this.multiple){if(this.#s(e))return;const t=this.values??[],i=this.#g(this.#r(e)?t.filter(o=>o!==e.value):[...t,e.value]);this.#y(i);return}this.hide(),e.value!==this.value&&(this.value=e.value,this.error="",this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{value:e.value,option:e},bubbles:!0,composed:!0})))}}#z(e){const{key:t}=e;if(t==="Escape"&&this.open){this.hide(),e.stopPropagation(),e.preventDefault();return}if(!this.open&&(t==="ArrowDown"||t==="ArrowUp"||t==="Enter"||t===" ")){this.show(),e.preventDefault();return}if(this.open){if(this.#a&&!this.#A(e)&&t.length===1&&t!==" "&&!e.altKey&&!e.ctrlKey&&!e.metaKey){this.#E();return}if(t==="ArrowDown"||t==="ArrowUp")this.#D(t==="ArrowDown"?1:-1),e.preventDefault();else if(t==="Enter"||t===" "&&!this.#A(e)){const i=this.visibleOptions[this.#e];i&&this.#C(i),e.preventDefault()}}}#j(e){e.key!=="Escape"||!this.open||(this.hide(),e.stopPropagation(),e.preventDefault())}get#q(){return this.open&&this.#e>=0&&this.#e<this.visibleOptions.length?"option-"+this.#e:n}#A(e){return e.target?.closest?.(".search")!=null}render(){const e=this.selected,t=this.visibleOptions,i=this.multiple?this.options.filter(s=>this.#r(s)):[],o=this.multiple&&this.selectAll?this.#$:"",r=o&&(this.#n.length===0||o==="all"&&this.#k),a=this.width?`--effwerk-select-width:${this.width}px`:"",p=this.label?l`<label for="control">
-          ${this.required?l`<effwerk-icon class="required" name="asterisk" .size=${14}></effwerk-icon>`:""}${this.label}${this.hint?l`<span class="hint">${this.hint}</span>`:""}
-        </label>`:"";return l`
-      ${p}
-      <div class="anchor" style=${a}>
+    `];#g;#x=0;#p=new Map;#h=null;#t=null;#l=0;#i=new Map;#d;#u;get#e(){return this.#u}set#e(e){const t=this.#u;this.#u=e,g(this,"#active",t,e)}#w;get#r(){return this.#w}set#r(e){const t=this.#w;this.#w=e,g(this,"#query",t,e)}#b;get#a(){return this.#b}set#a(e){const t=this.#b;this.#b=e,g(this,"#flipX",t,e)}#v;get#o(){return this.#v}set#o(e){const t=this.#v;this.#v=e,g(this,"#flipY",t,e)}constructor(){super(),this.options=[],this.value="",this.placeholder="",this.variant="",this.icon="",this.modal=!1,this.showSublabel=!1,this.searchPlaceholder="",this.width=0,this.label="",this.hint="",this.help="",this.required=!1,this.multiple=!1,this.values=[],this.selectAll=!1,this.error="",this.ariaLabel="",this.disabled=!1,this.open=!1,this.#e=-1,this.#r="",this.#a=!1,this.#o=!1,this.#g=e=>{if(e?.type==="scroll"&&Y(this,e)&&X(this.#p,e)&&performance.now()-this.#x>=_){this.hide();return}this.#S()},this.#d=e=>{const t=e.composedPath();this.modal&&j()===this&&F(t[0])||t.includes(this)||this.hide()}}connectedCallback(){super.connectedCallback(),O(),Q(this),this.hasUpdated&&this.#$(),this.hasUpdated&&this.open&&this.#k()}disconnectedCallback(){super.disconnectedCallback(),ee(this),this.#t?.disconnect(),this.#t=null,this.#i.clear(),cancelAnimationFrame(this.#l),this.#l=0,this.#y(),$(this)}#k(){document.addEventListener("pointerdown",this.#d,!0),this.modal&&W(this,()=>this.hide());const e=this.renderRoot.querySelector(".panel");e?.isConnected&&!e.matches(":popover-open")&&e.showPopover(),this.#x=performance.now(),this.#p=G(this),this.#S(),this.#h?.(),this.#h=U(this,this.#g,{resize:[this.renderRoot.querySelector(".anchor"),e]})}#y(){this.#p=new Map,document.removeEventListener("pointerdown",this.#d,!0),this.#h?.(),this.#h=null;const e=this.renderRoot?.querySelector?.(".panel");e?.matches(":popover-open")&&e.hidePopover()}updated(e){["label","hint","required","width","variant"].some(t=>e.has(t))&&this.#$(),e.has("open")&&(this.open?(this.isConnected&&this.#k(),this.updateComplete.then(()=>this.#P())):(this.#y(),this.#a=!1,this.#o=!1,$(this)))}#$(){this.#t?.disconnect(),this.#t=null,this.#i.clear();const e=this.renderRoot.querySelector("label");e&&this.isConnected&&!this.width&&this.variant!=="compact"&&(this.#t=new ResizeObserver(t=>{if(!t.every(i=>this.#i.get(i.target)===i.contentRect.width)){for(const i of t)this.#i.has(i.target)&&this.#i.set(i.target,i.contentRect.width);cancelAnimationFrame(this.#l),this.#l=requestAnimationFrame(()=>{this.#l=0,this.#m()})}}),this.#t.observe(e)),this.#m(),this.#t&&document.fonts?.ready.then(()=>this.isConnected&&this.#m())}#m(){const e=this.renderRoot.querySelector(".box");if(!e)return;const t=this.renderRoot.querySelector("label");let i=0,r=!1;if(t&&!this.width&&this.variant!=="compact"){const l=getComputedStyle(e).getPropertyValue("--effwerk-select-width").trim();if((l===""||l==="auto")&&getComputedStyle(t).whiteSpace==="nowrap"){const f=document.createRange();f.selectNodeContents(t);const s=f.getBoundingClientRect().width;if(!(s>0&&e.getBoundingClientRect().width>0))return;const c=C(e),h=Math.ceil(s/c)+20;r=!0;const n=e.style.minWidth;n&&(e.style.minWidth="");const p=e.getBoundingClientRect().width/c;n&&(e.style.minWidth=n),i=p>=h?h:Math.min(h,Math.floor(this.#D(e)/c+.01))}}this.#M(r);const o=i?`${i}px`:"";e.style.minWidth!==o&&(e.style.minWidth=o)}#D(e){const t=document.createElement("span");t.setAttribute("aria-hidden","true"),t.style.cssText="display: block; height: 0; overflow: hidden; min-width: 0; white-space: normal; word-spacing: 100000px; visibility: hidden",t.textContent="x x";const i=e.style.minWidth;e.style.minWidth="",e.append(t);const r=getComputedStyle(this),o=C(e),l=()=>{const n=this.getBoundingClientRect(),p=(parseFloat(r.paddingLeft)+parseFloat(r.paddingRight)+parseFloat(r.borderLeftWidth)+parseFloat(r.borderRightWidth))*o;return{width:n.width-p,right:n.right}};let{width:f,right:s}=l();const c=n=>n.assignedSlot??n.parentElement??(n.parentNode instanceof ShadowRoot?n.parentNode.host:null);let h=c(this);for(;h&&getComputedStyle(h).display==="contents";)h=c(h);if(h){const n=getComputedStyle(h),v=h.getBoundingClientRect().left+(h.clientLeft+h.clientWidth-parseFloat(n.paddingRight))*o;if(s>v+.5){const u=this.renderRoot.querySelector("label"),x=u?.style.display??"";u&&(u.style.display="none"),{width:f}=l(),u&&(u.style.display=x)}}return t.remove(),e.style.minWidth=i,f}#M(e){const t=new Set;if(e&&this.#t){const i=r=>r.assignedSlot??r.parentElement??(r.parentNode instanceof ShadowRoot?r.parentNode.host:null);for(let r=i(this);r;r=i(r))getComputedStyle(r).display!=="contents"&&t.add(r)}for(const i of this.#i.keys())t.has(i)||(this.#t?.unobserve(i),this.#i.delete(i));for(const i of t)this.#i.has(i)||(this.#i.set(i,-1),this.#t.observe(i))}#S(){if(!this.open)return;const e=this.renderRoot.querySelector(".panel");if(!e?.matches(":popover-open"))return;const t=this.renderRoot.querySelector(".anchor")??this,i=t.getBoundingClientRect();e.style.minWidth=`${i.width}px`,e.style.maxHeight="";const{width:r,height:o}=e.getBoundingClientRect(),l=I(),f=this.getBoundingClientRect().top,s=f<i.top&&f-4-o>=l.top+m?f-4:i.bottom,c=H("cover-start",{top:i.top,bottom:s,left:i.left,right:i.right,width:i.width,height:i.height},{width:r,height:o},4,l);let h=c.y,n=o;const p=l.bottom-m-Math.max(i.top,l.top+m),v=Math.min(i.bottom,l.bottom-m)-(l.top+m);o>p&&o>v&&(h=v>p,n=Math.max(h?v:p,0),e.style.maxHeight=`${n}px`),this.#a=c.x,this.#o=h;const u=h?(n===o?s:i.bottom)-n:i.top,x=c.x?i.right-r:i.left;K(e,S(u,n,l.top,l.bottom),S(x,r,l.left,l.right)),e.style.visibility=V(t,l)?"":"hidden"}async#P(){const e=this.renderRoot.querySelector(".list"),t=this.renderRoot.querySelector(".scroll");t&&!t.viewport&&await t.updateComplete;const i=t?.viewport;if(!e||!i||!this.open||i.scrollHeight<=i.clientHeight)return;const r=e.querySelector(".option"),o=e.querySelector('.option[aria-selected="true"]');if(!r||!o)return;const l=o.offsetTop-r.offsetTop;if(!this.#o){i.scrollTop=l;return}i.scrollTop=l-(i.clientHeight-o.offsetHeight)}get formValue(){return this.multiple?this.values??[]:this.value}set formValue(e){this.multiple?this.values=e:this.value=e}get#c(){return this.searchable??this.options.length>10}#s(e){return(this.values??[]).includes(e.value)}#n(e){return this.required&&this.#s(e)&&(this.values??[]).length===1}#C(e){const t=new Set(e),i=this.options.map(o=>o.value).filter(o=>t.has(o)),r=new Set(i);return[...i,...[...t].filter(o=>!r.has(o))]}get#R(){if(!this.required)return!1;const e=new Set(this.#f.map(t=>t.value));return(this.values??[]).every(t=>e.has(t))}#E(e){this.values=e,this.error="",this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{values:e},bubbles:!0,composed:!0}))}get#f(){return this.visibleOptions.filter(e=>!e.disabled)}get#q(){const e=this.#f,t=e.filter(i=>this.#s(i)).length;return t===0?"none":t===e.length?"all":"some"}#T(){const e=this.#f,t=this.#q,i=this.values??[];let r;if(t==="all"){if(this.#R)return;const o=new Set(e.map(l=>l.value));r=i.filter(l=>!o.has(l))}else r=this.#C([...i,...e.map(o=>o.value)]);this.#E(r),this.updateComplete.then(()=>{const o=this.renderRoot.activeElement;this.open&&this.renderRoot.querySelector(".option.all")?.disabled&&(!o||o.disabled)&&this.focus({preventScroll:!0})})}#z(e,t,i){return a`<span class="cbox ${e||t?"on":""} ${i?"off":""}" aria-hidden="true">${t?a`<effwerk-icon name="remove" .size=${16}></effwerk-icon>`:e?a`<effwerk-icon name="check" .size=${16}></effwerk-icon>`:""}</span>`}get selected(){return this.options.find(e=>e.value===this.value)}get visibleOptions(){const e=this.#c?this.#r.trim().toLowerCase():"";return e?this.options.filter(t=>te(t,e)):this.options}show(){this.isDisabled||(this.#r="",this.#e=this.options.findIndex(e=>e.value===this.value),this.open=!0,this.#c&&this.updateComplete.then(()=>this.focus({preventScroll:!0})))}#A(){this.renderRoot.querySelector(".search input")?.focus()}#W(e){this.#r=e.target.value;const t=this.visibleOptions;this.#e=t.findIndex(i=>!i.disabled&&!(this.multiple&&this.#n(i))),this.updateComplete.then(()=>{const i=this.renderRoot.querySelector(".scroll")?.viewport;i&&(i.scrollTop=0)})}#j(){this.#r="",this.#e=this.options.findIndex(e=>e.value===this.value),this.#A()}#F(e){const t=this.visibleOptions,i=t.length;if(!i)return;let r=this.#e<0?e>0?-1:i:this.#e;for(let o=0;o<i;o+=1)if(r=(r+e+i)%i,!t[r].disabled&&!(this.multiple&&this.#n(t[r]))){this.#e=r;return}}hide(){const e=this.renderRoot?.querySelector?.(".panel"),t=!!e&&e.contains(this.renderRoot.activeElement);this.open=!1,t&&this.focus()}focus(e){this.renderRoot?.querySelector(".box")?.focus(e)}#B(e){if(!e.disabled){if(this.multiple){if(this.#n(e))return;const t=this.values??[],i=this.#C(this.#s(e)?t.filter(r=>r!==e.value):[...t,e.value]);this.#E(i);return}this.hide(),e.value!==this.value&&(this.value=e.value,this.error="",this.dispatchEvent(new CustomEvent("effwerk-change",{detail:{value:e.value,option:e},bubbles:!0,composed:!0})))}}#L(e){const{key:t}=e;if(t==="Escape"&&this.open){this.hide(),e.stopPropagation(),e.preventDefault();return}if(!this.open&&(t==="ArrowDown"||t==="ArrowUp"||t==="Enter"||t===" ")){this.show(),e.preventDefault();return}if(this.open){if(this.#c&&!this.#N(e)&&t.length===1&&t!==" "&&!e.altKey&&!e.ctrlKey&&!e.metaKey){this.#A();return}if(t==="ArrowDown"||t==="ArrowUp")this.#F(t==="ArrowDown"?1:-1),e.preventDefault();else if(t==="Enter"||t===" "&&!this.#N(e)){const i=this.visibleOptions[this.#e];i&&this.#B(i),e.preventDefault()}}}#H(e){e.key!=="Escape"||!this.open||(this.hide(),e.stopPropagation(),e.preventDefault())}get#O(){return this.open&&this.#e>=0&&this.#e<this.visibleOptions.length?"option-"+this.#e:d}#N(e){return e.target?.closest?.(".search")!=null}render(){const e=this.selected,t=this.visibleOptions,i=this.multiple?this.options.filter(s=>this.#s(s)):[],r=this.multiple&&this.selectAll?this.#q:"",o=r&&(this.#f.length===0||r==="all"&&this.#R),l=this.width?`--effwerk-select-width:${this.width}px`:"",f=this.label?a`<label for="control">
+          ${this.required?a`<effwerk-icon class="required" name="asterisk" .size=${14}></effwerk-icon>`:""}${this.label}${this.hint?a`<span class="hint">${this.hint}</span>`:""}
+        </label>`:"";return a`
+      ${f}
+      <div class="anchor" style=${l}>
         <button
           id="control"
           class="box ${this.shownError?"is-error":""}"
           aria-invalid=${this.shownError?"true":"false"}
-          aria-describedby=${[this.help?"help-text":"",this.shownError?"error":""].filter(Boolean).join(" ")||n}
+          aria-describedby=${[this.help?"help-text":"",this.shownError?"error":""].filter(Boolean).join(" ")||d}
           ?disabled=${this.isDisabled}
-          aria-label=${this.label||!this.ariaLabel?n:this.ariaLabel}
+          aria-label=${this.label||!this.ariaLabel?d:this.ariaLabel}
           role="combobox"
           aria-haspopup="listbox"
           aria-expanded=${this.open?"true":"false"}
           aria-controls="listbox"
-          aria-activedescendant=${this.#q}
+          aria-activedescendant=${this.#O}
           @click=${()=>this.open?this.hide():this.show()}
-          @keydown=${this.#z}
+          @keydown=${this.#L}
         >
-          ${this.icon?l`<effwerk-icon class="lead" name=${this.icon} aria-hidden="true"></effwerk-icon>`:n}
-          ${this.field?l`<span class="field">${this.field}</span>`:n}<span class="label ${(this.multiple?i.length:e)?"":"empty"}">${this.multiple?i.length?i.map(s=>s.label).join(c(", ")):this.placeholder:e?.label??this.placeholder}${!this.multiple&&this.showSublabel&&e?.sublabel?l`<span class="sub">${e.sublabel}</span>`:n}</span>
+          ${this.icon?a`<effwerk-icon class="lead" name=${this.icon} aria-hidden="true"></effwerk-icon>`:d}
+          ${this.field?a`<span class="field">${this.field}</span>`:d}${this.multiple?a`<span class="fit"><span class="label ${i.length?"":"empty"}">${i.length?i.map(s=>s.label).join(b(", ")):this.placeholder}</span>${[...this.options.map(s=>s.label),this.placeholder].map(s=>a`<span class="sizer" aria-hidden="true">${s}</span>`)}</span>`:a`<span class="label ${e?"":"empty"}">${e?.label??this.placeholder}${this.showSublabel&&e?.sublabel?a`<span class="sub">${e.sublabel}</span>`:d}</span>`}
           <svg class="chevron" viewBox="288 -816 384 672" aria-hidden="true"><path d="M480-144 318-306l51-51 111 111 111-111 51 51-162 162ZM369-603l-51-51 162-162 162 162-51 51-111-111-111 111Z"/></svg>
         </button>
         <div
-          class="panel ${this.options.some(s=>s.sublabel)?"two-line":""} ${this.#i?"y-bottom":"y-top"} ${this.#o?"x-right":"x-left"}"
+          class="panel ${this.options.some(s=>s.sublabel)?"two-line":""} ${this.#o?"y-bottom":"y-top"} ${this.#a?"x-right":"x-left"}"
           popover="manual"
-          @keydown=${this.#j}
+          @keydown=${this.#H}
         >
-          ${this.icon?l`<div class="lead-row" aria-hidden="true" @click=${()=>this.hide()}><effwerk-icon class="lead" name=${this.icon}></effwerk-icon></div>`:n}
-          ${this.#a?this.#N():""}
-          ${o?l`<div class="all-row"><button class="option all" role="option" aria-selected=${o==="all"?"true":"false"}
-                ?disabled=${r} @click=${()=>this.#B()}>
-                ${this.#S(o==="all",o==="some",r)}<span>${c("Select all")}</span>
+          ${this.icon?a`<div class="lead-row" aria-hidden="true" @click=${()=>this.hide()}><effwerk-icon class="lead" name=${this.icon}></effwerk-icon></div>`:d}
+          ${this.#c?this.#V():""}
+          ${r?a`<div class="all-row"><button class="option all" role="option" aria-selected=${r==="all"?"true":"false"}
+                ?disabled=${o} @click=${()=>this.#T()}>
+                ${this.#z(r==="all",r==="some",o)}<span>${b("Select all")}</span>
               </button></div>`:""}
           <effwerk-scroll class="scroll" axis="y">
-            <ul class="list" id="listbox" role="listbox" aria-label=${this.label||this.ariaLabel||n}>
-              ${t.length===0?l`<li role="none"><div class="empty-hint">${c("No matches")}</div></li>`:""}
-              ${t.map((s,h)=>l`
+            <ul class="list" id="listbox" role="listbox" aria-label=${this.label||this.ariaLabel||d}>
+              ${t.length===0?a`<li role="none"><div class="empty-hint">${b("No matches")}</div></li>`:""}
+              ${t.map((s,c)=>a`
                   <li role="none" class=${s.sublabel?"two":"one"}>
                     <button
-                      id=${"option-"+h}
-                      class="option ${h===this.#e?"active":""}"
+                      id=${"option-"+c}
+                      class="option ${c===this.#e?"active":""}"
                       role="option"
-                      ?disabled=${s.disabled||this.multiple&&this.#s(s)}
-                      aria-selected=${(this.multiple?this.#r(s):s.value===this.value)?"true":"false"}
+                      ?disabled=${s.disabled||this.multiple&&this.#n(s)}
+                      aria-selected=${(this.multiple?this.#s(s):s.value===this.value)?"true":"false"}
                       aria-disabled=${s.disabled?"true":"false"}
-                      @click=${()=>this.#C(s)}
-                      @mouseenter=${()=>s.disabled||(this.#e=h)}
+                      @click=${()=>this.#B(s)}
+                      @mouseenter=${()=>s.disabled||(this.#e=c)}
                     >
-                      ${this.multiple?this.#S(this.#r(s),!1,s.disabled||this.#s(s)):""}${s.sublabel?l`<span class="two"><span>${s.label}</span> <span class="sub">${s.sublabel}</span></span>`:l`<span>${s.label}</span>`}
+                      ${this.multiple?this.#z(this.#s(s),!1,s.disabled||this.#n(s)):""}${s.sublabel?a`<span class="two"><span>${s.label}</span> <span class="sub">${s.sublabel}</span></span>`:a`<span>${s.label}</span>`}
                     </button>
                   </li>
                 `)}
@@ -549,32 +571,32 @@ import{LitElement as E,html as l,css as C,nothing as n}from"../lit.js";import{to
           </effwerk-scroll>
         </div>
       </div>
-      ${this.help||this.shownError?l`<div class="below">
-            ${this.help?l`<p class="help-text" id="help-text">${this.help}</p>`:""}${this.shownError?l`<p class="error" id="error" role="alert">${W} ${this.shownError}</p>`:""}
+      ${this.help||this.shownError?a`<div class="below">
+            ${this.help?a`<p class="help-text" id="help-text">${this.help}</p>`:""}${this.shownError?a`<p class="error" id="error" role="alert">${Z} ${this.shownError}</p>`:""}
           </div>`:""}
-    `}#N(){return l`
+    `}#V(){return a`
       <div class="search">
         <effwerk-icon name="manage_search"></effwerk-icon>
         <input
           type="text"
-          .value=${this.#t}
-          placeholder=${this.searchPlaceholder||c("Type a keyword")}
-          aria-label=${c("Search options")}
+          .value=${this.#r}
+          placeholder=${this.searchPlaceholder||b("Type a keyword")}
+          aria-label=${b("Search options")}
           aria-controls="listbox"
-          aria-activedescendant=${this.#q}
+          aria-activedescendant=${this.#O}
           autocomplete="off"
-          @input=${this.#L}
-          @keydown=${this.#z}
+          @input=${this.#W}
+          @keydown=${this.#L}
         />
-        ${this.#t?l`
+        ${this.#r?a`
               <effwerk-icon-button
                 icon="close"
                 tone="plain"
                 size="24"
                 icon-size="14"
-                label=${c("Clear keyword")}
-                @click=${this.#O}
+                label=${b("Clear keyword")}
+                @click=${this.#j}
               ></effwerk-icon-button>
             `:""}
       </div>
-    `}}customElements.get("effwerk-select")||customElements.define("effwerk-select",te);export{te as EffwerkSelect};
+    `}}customElements.get("effwerk-select")||customElements.define("effwerk-select",ie);export{ie as EffwerkSelect};

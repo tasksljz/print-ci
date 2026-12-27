@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as b,html as d,css as g,nothing as k}from"../lit.js";import{tokens as y}from"../components/theme.js";import{stateChanged as p}from"../utils/state.js";import{blockImageMenu as $}from"../utils/imagemenu.js";import{watchTopEdge as E}from"../utils/topedge.js";import{locale as w,subscribe as S,T as i,unsubscribe as C}from"../utils/i18n.js";import*as o from"../utils/theme.js";import*as n from"../utils/lang.js";import*as T from"../utils/iconpack.js";import*as v from"../utils/pageswitch.js";import*as l from"./authapi.js";import"../components/effwerk-input.js";import"../components/effwerk-form.js";import{logo as q}from"./logo.js";import{DASH as x}from"../utils/format.js";const c=8,A=()=>i("At least @{n} characters",{n:c});class P extends b{static styles=[y,l.pageMenuStyles,l.authPageStyles,g`
       /* 说明：12px 灰字，同字段的补充说明那一档 */
       .note {

@@ -81,7 +81,6 @@ export default {
   "@{label} is invalid": "@{label} is ongeldig",
   "@{label} must be in the format YYYY-MM-DD": "@{label} moet de vorm JJJJ-MM-DD hebben",
   "@{label} has an invalid format": "@{label} heeft een ongeldige vorm",
-  "Open this site on the server itself using an IP address or localhost to complete the setup.": "Open deze site op de server zelf via een IP-adres of localhost om de installatie te voltooien.",
   "The setup page was removed with this version, please redeploy the version directory.": "De installatiepagina is met deze versie verwijderd, zet de versiemap opnieuw neer.",
   "Loading…": "Bezig met laden…",
   "Cannot connect to the server": "Kan geen verbinding maken met de server",

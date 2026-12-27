@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as d,html as l,css as f,nothing as c,repeat as u}from"../lit.js";import{tokens as b,resetButton as h,registerArialCjk as k,trimLine as g}from"./theme.js";import"./effwerk-scroll.js";import{deepActiveElement as p}from"./utils/focus.js";class y extends d{static properties={tabs:{attribute:!1},selected:{type:String,reflect:!0},label:{type:String}};static styles=[b,h,f`
       /* 条本身：白底卡片。**滚的是里面那个 effwerk-scroll**（项目里所有滚动都走它，
          见 docs/COMPONENTS.md）—— 条高照旧 68 = 内边距 14 × 2 + 页签 38 + 描边 2，

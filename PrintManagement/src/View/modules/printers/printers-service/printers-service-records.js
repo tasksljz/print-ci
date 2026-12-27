@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as k,css as b,html as f,keyed as $,nothing as w}from"../../../lit.js";import{tokens as S}from"../../../components/theme.js";import{stateChanged as n}from"../../../utils/state.js";import{latest as p}from"../../../utils/latest.js";import{Lifetime as v}from"../../../utils/lifetime.js";import{source as z,subscribe as P,unsubscribe as E}from"../../../utils/i18n.js";import*as K from"../../../service/api.js";import*as u from"../../../service/events.js";import*as g from"../../../service/router.js";import{StaleWatch as q}from"../../../service/stalewatch.js";import{TableView as O}from"../../../service/tableview.js";import{loadFailedText as x}from"../service/printersformat.js";import{kindOf as C,visibleKinds as l}from"./recordkinds.js";import"../../../components/effwerk-tabs.js";import"../../../components/effwerk-filter.js";import"../../../components/effwerk-table-card.js";import{EffwerkTable as L}from"../../../components/effwerk-table.js";const h=z("printers"),c=[20,50,100],N=20,T=1e4,d=Object.freeze({key:null,list:[],total:0,page:1,filtered:!1}),m=Object.freeze({sig:null,byKey:{}});class I extends k{static properties={route:{attribute:!1},stamp:{attribute:!1}};static styles=[S,b`
       :host {
         display: flex;
@@ -40,7 +40,7 @@ import{LitElement as k,css as b,html as f,keyed as $,nothing as w}from"../../../
           @effwerk-clear-filters=${i=>{i.stopPropagation(),this.#a({q:"",...Object.fromEntries(this.#t.filters.map(y=>[y.key,""]))})}}
           .columns=${t.columns}
           .rows=${s.list}
-          .cell=${t.cell}
+          .cell=${t.cellOf}
           .rowActions=${t.actions??null}
           @effwerk-page-change=${i=>{i.stopPropagation(),this.#a({page:i.detail.page,pageSize:i.detail.pageSize},{keepPage:!0})}}
         ></effwerk-table>

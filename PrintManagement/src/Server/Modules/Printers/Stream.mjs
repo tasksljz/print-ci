@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 var N=Object.defineProperty;var d=(e,t)=>N(e,"name",{value:t,configurable:!0});import*as p from"../../Core/Queue/Queue.mjs";import*as T from"../../Service/PrintService/Channel.mjs";import*as y from"./Commands.mjs";import{STREAM_STATE as h}from"./Enums.mjs";import*as A from"./Domain.mjs";import*as b from"./Queries.mjs";import*as L from"./Service/Ingest.mjs";import*as R from"./Service/MonitorClient.mjs";const C=[1,5,15,30,60],k=5*6e4;function D(e,{stop:t,run:r}){let a=0,o=null;const l=d(()=>{o=null,!t.aborted&&(a=Date.now(),r(n=>p.enqueue(()=>y.publishLive(n,e))).catch(()=>{}))},"fire");return t.addEventListener("abort",()=>clearTimeout(o),{once:!0}),()=>{o||t.aborted||(o=setTimeout(l,Math.max(0,a+A.LIVE_PUBLISH_MS-Date.now())))}}d(D,"liveThrottle");const O=d(e=>`${e.mode}
 ${e.base_url}
 ${e.api_key??""}

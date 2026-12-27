@@ -81,7 +81,6 @@ export default {
   "@{label} is invalid": "@{label}不合法",
   "@{label} must be in the format YYYY-MM-DD": "@{label}格式应为 YYYY-MM-DD",
   "@{label} has an invalid format": "@{label}格式不正确",
-  "Open this site on the server itself using an IP address or localhost to complete the setup.": "请在服务器本机通过 IP 地址或 localhost 访问本系统，以完成初始化。",
   "The setup page was removed with this version, please redeploy the version directory.": "初始化页面已随本版本删除，请重新部署版本目录。",
   "Loading…": "正在加载…",
   "Cannot connect to the server": "无法连接到服务器",

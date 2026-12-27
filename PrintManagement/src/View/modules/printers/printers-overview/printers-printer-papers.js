@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as a,css as o,html as i,nothing as p}from"../../../lit.js";import{tokens as l}from"../../../components/theme.js";import{source as c,subscribe as m,unsubscribe as f}from"../../../utils/i18n.js";import{groupPapers as u,paperSize as h}from"../service/papersizes.js";import"../../../components/effwerk-page.js";import"../../../components/effwerk-table.js";import"../../../components/effwerk-table-card.js";const t=c("printers"),b=[{key:"name",get label(){return t("Name")},width:"1fr"},{key:"size",get label(){return t("Size (mm)")},width:"180px"}];class d extends a{static properties={printerName:{attribute:!1},papers:{attribute:!1}};static styles=[l,o`
       :host {
         display: contents;

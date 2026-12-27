@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as a,html as i,css as o}from"../lit.js";import{tokens as h}from"./theme.js";const c=new URL("./icons/",import.meta.url).href,n=new Map;class r extends a{static properties={name:{type:String},size:{type:Number},height:{type:Number}};static styles=[h,o`
       :host {
         display: inline-block;

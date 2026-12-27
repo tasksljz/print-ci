@@ -1,6 +1,6 @@
 {
   "name": "printmanagement",
-  "version": "0.0.75",
+  "version": "0.0.76",
   "private": true,
   "description": "effPrint：打印中间层（对接 PrintGateway 和 PrinterMonitor），基于 effKader",
   "type": "module",

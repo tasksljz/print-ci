@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as m,html as s,css as p,nothing as r}from"../../../../lit.js";import{tokens as k}from"../../../../components/theme.js";import{stateChanged as o}from"../../../../utils/state.js";import{Lifetime as w}from"../../../../utils/lifetime.js";import{DASH as f}from"../../../../utils/format.js";import*as u from"../../../../service/api.js";import*as l from"../../../../service/router.js";import*as d from"../../../../service/events.js";import*as c from"./statusapi.js";import{stateText as g,typeText as v,typeRow as h,limitText as $,time as n}from"./tasktext.js";import{jobTitle as b,moduleText as y}from"./jobtext.js";import"../../../../components/effwerk-page.js";import"../../../../components/effwerk-fieldset.js";import"../../../../components/effwerk-readout.js";import"../../../../components/effwerk-json-view.js";import{T as i,subscribe as T,unsubscribe as S}from"../../../../utils/i18n.js";class C extends m{static properties={id:{attribute:!1},overview:{attribute:!1},level:{type:Number}};static styles=[k,p`
       :host {
         display: contents;

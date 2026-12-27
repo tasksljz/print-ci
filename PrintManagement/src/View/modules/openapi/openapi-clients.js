@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import{LitElement as c,css as f,html as o,nothing as l}from"../../lit.js";import{tokens as p}from"../../components/theme.js";import{stateChanged as n}from"../../utils/state.js";import{source as u,subscribe as m,unsubscribe as b}from"../../utils/i18n.js";import*as h from"../../service/events.js";import*as a from"../../service/router.js";import{TableView as g}from"../../service/tableview.js";import*as w from"../../service/session.js";import{StaleWatch as k}from"../../service/stalewatch.js";import"../../components/effwerk-table-card.js";import"../../components/effwerk-table.js";import"../../components/effwerk-filter.js";import"../../components/effwerk-icon-button.js";import*as y from"./service/openapiapi.js";import"./openapi-clients/openapi-client-detail.js";const s=u("openapi"),d=async r=>({rows:await y.clients({signal:r})});class $ extends c{static properties={route:{attribute:!1},tab:{attribute:!1},module:{attribute:!1},signal:{attribute:!1}};static styles=[p,f`
       :host {
         display: flex;

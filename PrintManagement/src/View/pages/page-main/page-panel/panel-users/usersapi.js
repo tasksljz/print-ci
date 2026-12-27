@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 import*as s from"../../../../service/api.js";const t=e=>s.get("/users",void 0,e),n=(e,o)=>s.get(`/users/${encodeURIComponent(e)}`,void 0,o),r=e=>s.post("/users",e),p=(e,o)=>s.patch(`/users/${encodeURIComponent(e)}`,o),d=(e,o)=>s.post(`/users/${encodeURIComponent(e)}/disable`,o),c=(e,o)=>s.post(`/users/${encodeURIComponent(e)}/enable`,o),a=(e,o)=>s.post(`/users/${encodeURIComponent(e)}/reset-password`,o),u=(e,o)=>s.del(`/users/${encodeURIComponent(e)}`,o),i=e=>s.get("/roles",void 0,e);export{r as create,n as detail,d as disable,c as enable,t as list,u as remove,a as resetPassword,i as roles,p as update};

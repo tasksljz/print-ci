@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 5a04b769975cb75c */
+/*! © 2026 effwerk · build 37e920888d3e89d2 */
 var u=Object.defineProperty;var a=(e,t)=>u(e,"name",{value:t,configurable:!0});import*as l from"../../Core/Queue/Queue.mjs";import*as d from"./Commands.mjs";const s=500;async function m({signal:e,initialized:t,ctx:n,config:r}){if(!t||!r.deliveryRetentionDays)return;const f=new Date(Date.now()-r.deliveryRetentionDays*864e5).toISOString();let o=0;for(;;){e.throwIfAborted();const i=await l.enqueue(()=>d.purgeDeliveries(n,f,s));if(o+=i,i<s)break}o&&n.log.info("retention",{deliveries:o})}a(m,"run");export{m as default};

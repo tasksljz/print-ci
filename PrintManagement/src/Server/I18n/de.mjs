@@ -81,7 +81,6 @@ export default {
   "@{label} is invalid": "@{label} ist ungültig",
   "@{label} must be in the format YYYY-MM-DD": "@{label} muss im Format JJJJ-MM-TT sein",
   "@{label} has an invalid format": "@{label} hat ein ungültiges Format",
-  "Open this site on the server itself using an IP address or localhost to complete the setup.": "Öffnen Sie diese Seite auf dem Server selbst über eine IP-Adresse oder localhost, um die Einrichtung abzuschließen.",
   "The setup page was removed with this version, please redeploy the version directory.": "Die Einrichtungsseite wurde mit dieser Version entfernt, bitte stellen Sie das Versionsverzeichnis erneut bereit.",
   "Loading…": "Wird geladen…",
   "Cannot connect to the server": "Keine Verbindung zum Server",
