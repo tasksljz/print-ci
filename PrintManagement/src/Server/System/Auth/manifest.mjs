@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 var e={key:"auth",label:"Authentication",order:10,routes:[{method:"GET",path:"/api/v1/auth/session",perm:"public",handler:"session"},{method:"POST",path:"/api/v1/auth/session",perm:"public",handler:"login",auth:!0},{method:"DELETE",path:"/api/v1/auth/session",handler:"logout",auth:!0},{method:"POST",path:"/api/v1/auth/setup",perm:"public",handler:"setup",auth:!0},{method:"GET",path:"/api/v1/auth/events",handler:"events",stream:!0},{method:"GET",path:"/api/v1/auth/personal",handler:"personal"}],pages:{login:"pages/page-login.js",setup:"pages/page-setup.js",main:"pages/page-main.js"}};export{e as default};

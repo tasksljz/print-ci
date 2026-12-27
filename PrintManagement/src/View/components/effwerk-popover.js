@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import{LitElement as m,html as v,css as g,nothing as b}from"../lit.js";import{tokens as w}from"./theme.js";import{showScrim as y,hideScrim as k,scrimOwner as x,isScrim as C}from"./utils/scrim.js";import{resolveFlip as R,anchorVisible as S,clampToViewport as c,viewportRect as d,watchLayout as E,placeFixed as B,scrollMovesAnchor as P,scrollSnapshot as q,scrolledSince as A,closeLayersIn as F,OPEN_GRACE as L,MARGIN as $}from"./utils/placement.js";import{stateChanged as f}from"./utils/state.js";import{composedContains as p,deepActiveElement as u,tabbables as M}from"./utils/focus.js";class O extends m{static properties={open:{type:Boolean,reflect:!0},placement:{type:String,reflect:!0},modal:{type:Boolean,reflect:!0},persistent:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},contentRole:{type:Boolean,attribute:"content-role"},noFocusReturn:{type:Boolean,attribute:"no-focus-return"},subgrid:{type:Boolean,reflect:!0},field:{attribute:!1}};static styles=[w,g`
       :host {
         display: inline-block;

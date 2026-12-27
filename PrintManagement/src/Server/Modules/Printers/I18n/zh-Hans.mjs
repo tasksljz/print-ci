@@ -35,4 +35,7 @@ export default {
   "Mark alerts in the dashboard alert list as being handled.": "在工作台的告警页把告警标为正在处理。",
   "Printer": "打印机",
   "Must be true or false": "只能是 true 或 false",
+  "Unknown table": "未知的表格",
+  "Unknown display mode": "未知的显示方式",
+  "Invalid column settings": "列设置无效",
 };

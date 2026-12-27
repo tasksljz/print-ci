@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 const m=Object.freeze([[210,297],[297,420],[148,210],[105,148],[257,364],[182,257],[215.9,279.4],[215.9,355.6],[279.4,431.8]]),s=/envelope|envelop|umschlag|信封|^iso ?c\d/i,f=5,r=(e,t)=>Math.abs(e-t)<=.6;function a(e){const t=[...e??[]],i=[];for(const[n,h]of m){const c=t.findIndex(o=>r(o.widthMm,n)&&r(o.heightMm,h)&&!s.test(o.name));c>=0&&i.push(...t.splice(c,1))}return{common:i,envelopes:t.filter(n=>s.test(n.name)),others:t.filter(n=>!s.test(n.name))}}function l(e){const{common:t}=a(e);return t.length?t:(e??[]).slice(0,f)}function u(e){return e?.widthMm>0&&e?.heightMm>0?`${e.widthMm} × ${e.heightMm}`:""}export{a as groupPapers,l as mainPapers,u as paperSize};

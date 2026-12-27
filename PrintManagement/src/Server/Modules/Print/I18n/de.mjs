@@ -166,4 +166,7 @@ export default {
   "Delete printer": "Drucker löschen",
   "This printer is still in Windows; only printers removed from Windows can be deleted": "Dieser Drucker ist noch in Windows; nur aus Windows entfernte Drucker können gelöscht werden",
   "This printer still has unfinished print jobs; cancel them first": "Dieser Drucker hat noch offene Druckaufträge; bitte zuerst abbrechen",
+  "Unknown table": "Unbekannte Tabelle",
+  "Unknown display mode": "Unbekannte Darstellungsart",
+  "Invalid column settings": "Ungültige Spalteneinstellungen",
 };

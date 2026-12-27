@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build ae3201990a9ff4ab */
+var i=Object.defineProperty;var t=(e,o)=>i(e,"name",{value:o,configurable:!0});import*as n from"../../Core/Files.mjs";async function r({ctx:e}){const o=await n.checkIntegrity();o.length?e.log.error("integrity-problems",{count:o.length,sample:o.slice(0,20).join(" | ")}):e.log.info("integrity-ok",{})}t(r,"run");var s=t(e=>r(e),"default");export{s as default,r as run};

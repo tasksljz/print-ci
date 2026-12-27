@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 var E=Object.defineProperty;var a=(t,e)=>E(t,"name",{value:e,configurable:!0});import{createHash as A,createHmac as k,randomUUID as g,timingSafeEqual as T}from"node:crypto";const $=300,O=10*6e4,L=/^[A-Za-z0-9_-]{22,64}$/,b=2e5,w=1e4;class m extends Error{static{a(this,"ChannelError")}constructor(e,s){super(s),this.name="ChannelError",this.code=e}}const o={pending:[],inflight:new Map,waiters:new Set,contents:new Map,seen:new Map,boxes:new Map,lastSeenAt:0};function M(t={}){const e=a(r=>encodeURIComponent(r).replace(/[!'()*]/g,i=>`%${i.charCodeAt(0).toString(16).toUpperCase()}`),"enc"),s=[];for(const[r,i]of Object.entries(t??{}))for(const l of Array.isArray(i)?i:[i])s.push([e(r),e(String(l??""))]);return s.sort((r,i)=>r[0]<i[0]?-1:r[0]>i[0]?1:r[1]<i[1]?-1:r[1]>i[1]?1:0),s.map(([r,i])=>`${r}=${i}`).join("&")}a(M,"canonicalQuery");function S(t,{ts:e,nonce:s,method:r,resource:i,query:l="",body:c=null}){const n=k("sha256",t);return n.update(`v2
 ${e}
 ${s}

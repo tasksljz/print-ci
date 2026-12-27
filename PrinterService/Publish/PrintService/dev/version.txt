@@ -1,1 +1,1 @@
-FakeDevice、FakeSnmpAgent（随 PrintService 0.1.18）commit cdb5f0c
+FakeDevice、FakeSnmpAgent（随 PrintService 0.1.19）commit 48eba50

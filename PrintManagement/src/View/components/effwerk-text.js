@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import{LitElement as n,html as a,css as o}from"../lit.js";import{tokens as f,trimTextBox as l}from"./theme.js";class h extends n{static properties={tone:{type:String,reflect:!0}};static styles=[f,o`
       :host {
         display: inline-flex;

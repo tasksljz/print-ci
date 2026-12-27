@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import{LitElement as h,css as p,html as o,nothing as f}from"../../../lit.js";import{tokens as u}from"../../../components/theme.js";import{stateChanged as n}from"../../../utils/state.js";import{source as c,subscribe as d,unsubscribe as b}from"../../../utils/i18n.js";import*as s from"../../../service/api.js";import*as a from"../../../service/toast.js";import*as l from"./registryapi.js";import"../../../components/effwerk-page.js";import"../../../components/effwerk-form.js";import"../../../components/effwerk-fieldset.js";import"../../../components/effwerk-input.js";import"../../../components/effwerk-button.js";const e=c("printers");class m extends h{static properties={printerName:{attribute:!1}};static styles=[u,p`
       :host {
         display: contents;

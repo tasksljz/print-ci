@@ -43,17 +43,17 @@
   },
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "PrintService.E2E.Tests/0.1.18": {
+      "PrintService.E2E.Tests/0.1.19": {
         "dependencies": {
-          "FakeDevice": "0.1.18",
-          "FakeSnmpAgent": "0.1.18",
+          "FakeDevice": "0.1.19",
+          "FakeSnmpAgent": "0.1.19",
           "MSTest": "4.0.2",
           "Microsoft.AspNetCore.Mvc.Testing": "10.0.13",
-          "PrintService": "0.1.18",
-          "PrintService.PdfWorker": "0.1.18",
+          "PrintService": "0.1.19",
+          "PrintService.PdfWorker": "0.1.19",
           "MSTest.TestAdapter.Reference": "4.0.2.0",
           "MSTest.TestFramework.Extensions": "4.0.2.0",
-          "PrintService.Reference": "0.1.18.0",
+          "PrintService.Reference": "0.1.19.0",
           "Microsoft.AspNetCore.Antiforgery": "10.0.0.0",
           "Microsoft.AspNetCore.Authentication.Abstractions": "10.0.0.0",
           "Microsoft.AspNetCore.Authentication.BearerToken": "10.0.0.0",
@@ -2330,63 +2330,63 @@
           "lib/net10.0/System.ServiceProcess.ServiceController.dll": {}
         }
       },
-      "FakeDevice/0.1.18": {
+      "FakeDevice/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18"
+          "PrinterProbing": "0.1.19"
         },
         "compile": {
           "FakeDevice.dll": {}
         }
       },
-      "FakeSnmpAgent/0.1.18": {
+      "FakeSnmpAgent/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18"
+          "PrinterProbing": "0.1.19"
         },
         "compile": {
           "FakeSnmpAgent.dll": {}
         }
       },
-      "PrinterProbing/0.1.18": {
+      "PrinterProbing/0.1.19": {
         "compile": {
           "PrinterProbing.dll": {}
         }
       },
-      "PrintService/0.1.18": {
+      "PrintService/0.1.19": {
         "dependencies": {
           "Microsoft.Extensions.Hosting.WindowsServices": "10.0.13",
-          "PrintService.Jobs": "0.1.18",
-          "PrintService.Monitoring": "0.1.18",
-          "PrintService.PdfWorker": "0.1.18",
-          "PrinterProbing": "0.1.18"
+          "PrintService.Jobs": "0.1.19",
+          "PrintService.Monitoring": "0.1.19",
+          "PrintService.PdfWorker": "0.1.19",
+          "PrinterProbing": "0.1.19"
         },
         "compile": {
           "PrintService.dll": {}
         }
       },
-      "PrintService.Jobs/0.1.18": {
+      "PrintService.Jobs/0.1.19": {
         "dependencies": {
           "Microsoft.Data.Sqlite": "10.0.13",
-          "PrinterProbing": "0.1.18",
+          "PrinterProbing": "0.1.19",
           "System.ServiceProcess.ServiceController": "10.0.13"
         },
         "compile": {
           "PrintService.Jobs.dll": {}
         }
       },
-      "PrintService.Monitoring/0.1.18": {
+      "PrintService.Monitoring/0.1.19": {
         "dependencies": {
           "Microsoft.Extensions.Hosting.Abstractions": "10.0.13",
           "Microsoft.Extensions.Options.ConfigurationExtensions": "10.0.13",
-          "PrinterProbing": "0.1.18",
+          "PrinterProbing": "0.1.19",
           "System.ServiceProcess.ServiceController": "10.0.13"
         },
         "compile": {
           "PrintService.Monitoring.dll": {}
         }
       },
-      "PrintService.PdfWorker/0.1.18": {
+      "PrintService.PdfWorker/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18"
+          "PrinterProbing": "0.1.19"
         },
         "compile": {
           "PrintService.PdfWorker.dll": {}
@@ -2402,24 +2402,24 @@
           "MSTest.TestFramework.Extensions.dll": {}
         }
       },
-      "PrintService.Reference/0.1.18.0": {
+      "PrintService.Reference/0.1.19.0": {
         "compile": {
           "PrintService.dll": {}
         }
       }
     },
     ".NETCoreApp,Version=v10.0/win-x64": {
-      "PrintService.E2E.Tests/0.1.18": {
+      "PrintService.E2E.Tests/0.1.19": {
         "dependencies": {
-          "FakeDevice": "0.1.18",
-          "FakeSnmpAgent": "0.1.18",
+          "FakeDevice": "0.1.19",
+          "FakeSnmpAgent": "0.1.19",
           "MSTest": "4.0.2",
           "Microsoft.AspNetCore.Mvc.Testing": "10.0.13",
-          "PrintService": "0.1.18",
-          "PrintService.PdfWorker": "0.1.18",
+          "PrintService": "0.1.19",
+          "PrintService.PdfWorker": "0.1.19",
           "MSTest.TestAdapter.Reference": "4.0.2.0",
           "MSTest.TestFramework.Extensions": "4.0.2.0",
-          "PrintService.Reference": "0.1.18.0",
+          "PrintService.Reference": "0.1.19.0",
           "Microsoft.AspNetCore.Antiforgery": "10.0.0.0",
           "Microsoft.AspNetCore.Authentication.Abstractions": "10.0.0.0",
           "Microsoft.AspNetCore.Authentication.BearerToken": "10.0.0.0",
@@ -3665,43 +3665,43 @@
           }
         }
       },
-      "FakeDevice/0.1.18": {
+      "FakeDevice/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18"
+          "PrinterProbing": "0.1.19"
         },
         "runtime": {
           "FakeDevice.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
-      "FakeSnmpAgent/0.1.18": {
+      "FakeSnmpAgent/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18"
+          "PrinterProbing": "0.1.19"
         },
         "runtime": {
           "FakeSnmpAgent.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
-      "PrinterProbing/0.1.18": {
+      "PrinterProbing/0.1.19": {
         "runtime": {
           "PrinterProbing.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
-      "PrintService/0.1.18": {
+      "PrintService/0.1.19": {
         "dependencies": {
           "Microsoft.Extensions.Hosting.WindowsServices": "10.0.13",
-          "PrintService.Jobs": "0.1.18",
-          "PrintService.Monitoring": "0.1.18",
-          "PrintService.PdfWorker": "0.1.18",
-          "PrinterProbing": "0.1.18"
+          "PrintService.Jobs": "0.1.19",
+          "PrintService.Monitoring": "0.1.19",
+          "PrintService.PdfWorker": "0.1.19",
+          "PrinterProbing": "0.1.19"
         },
         "runtime": {
           "PrintService.dll": {
@@ -3709,41 +3709,41 @@
           }
         }
       },
-      "PrintService.Jobs/0.1.18": {
+      "PrintService.Jobs/0.1.19": {
         "dependencies": {
           "Microsoft.Data.Sqlite": "10.0.13",
-          "PrinterProbing": "0.1.18",
+          "PrinterProbing": "0.1.19",
           "System.ServiceProcess.ServiceController": "10.0.13"
         },
         "runtime": {
           "PrintService.Jobs.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
-      "PrintService.Monitoring/0.1.18": {
+      "PrintService.Monitoring/0.1.19": {
         "dependencies": {
           "Microsoft.Extensions.Hosting.Abstractions": "10.0.13",
           "Microsoft.Extensions.Options.ConfigurationExtensions": "10.0.13",
-          "PrinterProbing": "0.1.18",
+          "PrinterProbing": "0.1.19",
           "System.ServiceProcess.ServiceController": "10.0.13"
         },
         "runtime": {
           "PrintService.Monitoring.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
-      "PrintService.PdfWorker/0.1.18": {
+      "PrintService.PdfWorker/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18"
+          "PrinterProbing": "0.1.19"
         },
         "runtime": {
           "PrintService.PdfWorker.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
@@ -3763,11 +3763,11 @@
           }
         }
       },
-      "PrintService.Reference/0.1.18.0": {
+      "PrintService.Reference/0.1.19.0": {
         "runtime": {
           "PrintService.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
@@ -3782,7 +3782,7 @@
     }
   },
   "libraries": {
-    "PrintService.E2E.Tests/0.1.18": {
+    "PrintService.E2E.Tests/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -3995,37 +3995,37 @@
       "path": "system.serviceprocess.servicecontroller/10.0.13",
       "hashPath": "system.serviceprocess.servicecontroller.10.0.13.nupkg.sha512"
     },
-    "FakeDevice/0.1.18": {
+    "FakeDevice/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "FakeSnmpAgent/0.1.18": {
+    "FakeSnmpAgent/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrinterProbing/0.1.18": {
+    "PrinterProbing/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrintService/0.1.18": {
+    "PrintService/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrintService.Jobs/0.1.18": {
+    "PrintService.Jobs/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrintService.Monitoring/0.1.18": {
+    "PrintService.Monitoring/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrintService.PdfWorker/0.1.18": {
+    "PrintService.PdfWorker/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -4040,7 +4040,7 @@
       "serviceable": false,
       "sha512": ""
     },
-    "PrintService.Reference/0.1.18.0": {
+    "PrintService.Reference/0.1.19.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""

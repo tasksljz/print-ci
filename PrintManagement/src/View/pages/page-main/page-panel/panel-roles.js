@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import{LitElement as h,html as n,css as f,nothing as r}from"../../../lit.js";import{tokens as m}from"../../../components/theme.js";import{stateChanged as d}from"../../../utils/state.js";import{Lifetime as u}from"../../../utils/lifetime.js";import*as a from"../../../service/router.js";import*as w from"./panel-roles/rolesapi.js";import"./panel-roles/panel-role-editor.js";import"../../../components/effwerk-page.js";import"../../../components/effwerk-table-card.js";import"../../../components/effwerk-table.js";import"../../../components/effwerk-filter.js";import{TableView as g}from"../../../service/tableview.js";import"../../../components/effwerk-icon-button.js";import{T as s,subscribe as b,unsubscribe as k}from"../../../utils/i18n.js";const y=()=>[{key:"label",label:s("Role"),width:"1fr",min:"160px",stack:"title"},{key:"users",label:s("Accounts"),width:"100px",align:"center"},{key:"count",label:s("Permissions"),width:"110px",align:"center"}];class $ extends h{static properties={query:{attribute:!1}};static styles=[m,f`
       :host {
         display: contents;

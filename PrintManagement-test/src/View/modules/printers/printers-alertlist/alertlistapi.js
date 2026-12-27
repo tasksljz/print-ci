@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build ae3201990a9ff4ab */
+import*as n from"../../../service/api.js";const s=({state:e,level:t,q:o})=>({state:e,level:t,q:o}),r=encodeURIComponent,i=(e,t)=>n.get("/printers/alertlist",{...s(e),page:e.page,pageSize:e.pageSize},t),p=(e,t,o)=>n.get("/printers/alertlist/counts",{...s(t),group:e},o),l=(e,t)=>n.get(`/printers/alertlist/${r(e)}`,void 0,t),c=(e,t)=>n.post(`/printers/alertlist/${r(e)}/acknowledge`,{},{idempotencyKey:t});export{c as acknowledge,p as counts,l as detail,i as list};

@@ -1,3 +1,4 @@
-PrinterService  0.1.18  Dev cdb5f0c
-PrintManagement 0.0.76  claude/project-thread-37cqyh 44bc8c5（effKader 0.2.276）
-编译于 2026-12-27T15:52:05Z：PrintService 和测试是编译后的程序；中间层是 npm run build 的压缩版本，测试也压缩过，都不带源码。
+PrinterService           0.1.19  分支 claude/project-thread-1g6hxg 1691a16（T3 测试修复，PR 8）
+PrintManagement/         0.0.80  Dev 82f81fd（effKader 0.2.276）：正式编译版，测试环境用它
+PrintManagement-test/    0.0.83  Dev 854bd26：只供跑测试的编译版（package.json 去掉了 build 字段，框架按源码方式运行、认测试设置）
+编译于 2026-12-27T17:07:15Z：都是编译后的程序，测试也压缩过，都不带源码。

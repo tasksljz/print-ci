@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import*as t from"../../../service/api.js";const p=e=>t.get("/printers/printers",void 0,e),i=e=>t.get("/print/service/detect",void 0,e);function s(e,n){const[o,r]=String(e).split(".");return t.get(`/printers/printers/${encodeURIComponent(o)}/${encodeURIComponent(r??"")}`,void 0,n)}const d=(e,n,o)=>t.put(`/printers/purposes/${encodeURIComponent(e)}`,n,{idempotencyKey:o});export{s as detail,i as detect,p as list,d as savePurpose};

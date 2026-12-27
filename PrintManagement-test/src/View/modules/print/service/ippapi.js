@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build ae3201990a9ff4ab */
+import*as o from"../../../service/api.js";const t=e=>o.get("/print/me/ipp",{here:location.host},e),p=(e=!1)=>o.post("/print/me/ipp",{here:location.host,revokeOld:e}),r=(e,n)=>o.get(`/print/users/${encodeURIComponent(e)}/ipp`,void 0,n),i=e=>o.del(`/print/users/${encodeURIComponent(e)}/ipp`,void 0,{idempotencyKey:o.newKey()});export{t as mine,r as ofUser,p as renewMine,i as revokeUser};

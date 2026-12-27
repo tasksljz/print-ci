@@ -45,4 +45,7 @@ export default {
   "Connected systems, the push log and the API documentation.": "API-Anbindungen, Push-Protokoll und API-Dokumentation.",
   "Manage connected systems": "API-Anbindungen verwalten",
   "Business systems that print through the API: create them, renew and disable their API keys, set up webhooks.": "Geschäftssysteme, die über die API drucken: anlegen, API-Schlüssel erneuern und deaktivieren, Webhooks einrichten.",
+  "Unknown table": "Unbekannte Tabelle",
+  "Unknown display mode": "Unbekannte Darstellungsart",
+  "Invalid column settings": "Ungültige Spalteneinstellungen",
 };

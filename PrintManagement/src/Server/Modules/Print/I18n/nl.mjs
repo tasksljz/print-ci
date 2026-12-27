@@ -166,4 +166,7 @@ export default {
   "Delete printer": "Printer verwijderen",
   "This printer is still in Windows; only printers removed from Windows can be deleted": "Deze printer staat nog in Windows; alleen printers die uit Windows zijn verwijderd kunnen worden verwijderd",
   "This printer still has unfinished print jobs; cancel them first": "Deze printer heeft nog onvoltooide afdruktaken; annuleer die eerst",
+  "Unknown table": "Onbekende tabel",
+  "Unknown display mode": "Onbekende weergave",
+  "Invalid column settings": "Ongeldige kolominstellingen",
 };

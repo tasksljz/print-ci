@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import{LitElement as o,css as n,html as l,nothing as a}from"../../../lit.js";import{source as u}from"../../../utils/i18n.js";import*as s from"../../../service/router.js";import*as r from"../../../service/toast.js";import"./print-job-submit.js";const i=u("print");class p extends o{static properties={base:{attribute:!1},route:{attribute:!1},level:{attribute:!1},layer:{attribute:!1}};static styles=n`
     :host {
       display: contents;

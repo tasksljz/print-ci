@@ -7,13 +7,13 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
     ".NETCoreApp,Version=v10.0/win-x64": {
-      "PrintService/0.1.18": {
+      "PrintService/0.1.19": {
         "dependencies": {
           "Microsoft.Extensions.Hosting.WindowsServices": "10.0.13",
-          "PrintService.Jobs": "0.1.18",
-          "PrintService.Monitoring": "0.1.18",
-          "PrintService.PdfWorker": "0.1.18",
-          "PrinterProbing": "0.1.18",
+          "PrintService.Jobs": "0.1.19",
+          "PrintService.Monitoring": "0.1.19",
+          "PrintService.PdfWorker": "0.1.19",
+          "PrinterProbing": "0.1.19",
           "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.19041.57"
         },
         "runtime": {
@@ -107,54 +107,54 @@
           }
         }
       },
-      "PrinterProbing/0.1.18": {
+      "PrinterProbing/0.1.19": {
         "runtime": {
           "PrinterProbing.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
-      "PrintService.Jobs/0.1.18": {
+      "PrintService.Jobs/0.1.19": {
         "dependencies": {
           "Microsoft.Data.Sqlite": "10.0.13",
-          "PrinterProbing": "0.1.18",
+          "PrinterProbing": "0.1.19",
           "System.ServiceProcess.ServiceController": "10.0.13"
         },
         "runtime": {
           "PrintService.Jobs.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
-      "PrintService.Monitoring/0.1.18": {
+      "PrintService.Monitoring/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18",
+          "PrinterProbing": "0.1.19",
           "System.ServiceProcess.ServiceController": "10.0.13"
         },
         "runtime": {
           "PrintService.Monitoring.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       },
-      "PrintService.PdfWorker/0.1.18": {
+      "PrintService.PdfWorker/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18"
+          "PrinterProbing": "0.1.19"
         },
         "runtime": {
           "PrintService.PdfWorker.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       }
     }
   },
   "libraries": {
-    "PrintService/0.1.18": {
+    "PrintService/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -220,22 +220,22 @@
       "path": "system.serviceprocess.servicecontroller/10.0.13",
       "hashPath": "system.serviceprocess.servicecontroller.10.0.13.nupkg.sha512"
     },
-    "PrinterProbing/0.1.18": {
+    "PrinterProbing/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrintService.Jobs/0.1.18": {
+    "PrintService.Jobs/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrintService.Monitoring/0.1.18": {
+    "PrintService.Monitoring/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrintService.PdfWorker/0.1.18": {
+    "PrintService.PdfWorker/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

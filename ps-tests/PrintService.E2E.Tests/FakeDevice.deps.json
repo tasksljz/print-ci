@@ -7,31 +7,31 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
     ".NETCoreApp,Version=v10.0/win-x64": {
-      "FakeDevice/0.1.18": {
+      "FakeDevice/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18"
+          "PrinterProbing": "0.1.19"
         },
         "runtime": {
           "FakeDevice.dll": {}
         }
       },
-      "PrinterProbing/0.1.18": {
+      "PrinterProbing/0.1.19": {
         "runtime": {
           "PrinterProbing.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       }
     }
   },
   "libraries": {
-    "FakeDevice/0.1.18": {
+    "FakeDevice/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "PrinterProbing/0.1.18": {
+    "PrinterProbing/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

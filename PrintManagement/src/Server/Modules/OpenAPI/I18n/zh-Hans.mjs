@@ -45,4 +45,7 @@ export default {
   "Connected systems, the push log and the API documentation.": "接入系统、推送记录、接口文档。",
   "Manage connected systems": "管理接入系统",
   "Business systems that print through the API: create them, renew and disable their API keys, set up webhooks.": "通过 API 打印的业务系统：新建、换 Key、停用，设置 Webhook。",
+  "Unknown table": "未知的表格",
+  "Unknown display mode": "未知的显示方式",
+  "Invalid column settings": "列设置无效",
 };

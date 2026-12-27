@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import{T as r,locale as i}from"../../../../utils/i18n.js";function u(n){return{error:r("error"),warn:r("warn"),info:r("info"),debug:r("debug"),off:r("Off")}[n]??n}function l(n){if(n==null)return r("Unknown");const o=["B","KB","MB","GB","TB"];let t=n,e=0;for(;t>=1024&&e<o.length-1;)t/=1024,e++;return`${new Intl.NumberFormat(i(),{maximumFractionDigits:e===0?0:1}).format(t)} ${o[e]}`}export{l as bytesText,u as levelLabel};

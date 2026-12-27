@@ -6,9 +6,9 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "PrintService.PdfWorker/0.1.18": {
+      "PrintService.PdfWorker/0.1.19": {
         "dependencies": {
-          "PrinterProbing": "0.1.18",
+          "PrinterProbing": "0.1.19",
           "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.19041.57"
         },
         "runtime": {
@@ -27,18 +27,18 @@
           }
         }
       },
-      "PrinterProbing/0.1.18": {
+      "PrinterProbing/0.1.19": {
         "runtime": {
           "PrinterProbing.dll": {
-            "assemblyVersion": "0.1.18.0",
-            "fileVersion": "0.1.18.0"
+            "assemblyVersion": "0.1.19.0",
+            "fileVersion": "0.1.19.0"
           }
         }
       }
     }
   },
   "libraries": {
-    "PrintService.PdfWorker/0.1.18": {
+    "PrintService.PdfWorker/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -48,7 +48,7 @@
       "serviceable": false,
       "sha512": ""
     },
-    "PrinterProbing/0.1.18": {
+    "PrinterProbing/0.1.19": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

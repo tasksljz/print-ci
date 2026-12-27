@@ -35,4 +35,7 @@ export default {
   "Mark alerts in the dashboard alert list as being handled.": "Alarme in der Alarmliste der Übersicht als in Bearbeitung markieren.",
   "Printer": "Drucker",
   "Must be true or false": "Muss true oder false sein",
+  "Unknown table": "Unbekannte Tabelle",
+  "Unknown display mode": "Unbekannte Darstellungsart",
+  "Invalid column settings": "Ungültige Spalteneinstellungen",
 };

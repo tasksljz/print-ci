@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build ae3201990a9ff4ab */
+let n=!1;function a(t){const e=t.composedPath?.()[0]??t.target;return e instanceof HTMLImageElement&&!e.hasAttribute("data-image-menu")}function r(t){a(t)&&t.preventDefault()}function u(t){a(t)&&t.composedPath()[0].getAttribute("draggable")!=="true"&&t.preventDefault()}function o(){n||(n=!0,document.addEventListener("contextmenu",r,!0),document.addEventListener("dragstart",u,!0))}export{o as blockImageMenu};

@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 function m({onFire:c,delay:i=1e3,jitter:o=2e3,random:a=Math.random,setTimer:d=(e,n)=>setTimeout(e,n),clearTimer:f=e=>clearTimeout(e),hidden:r=()=>typeof document<"u"&&document.hidden}={}){const e=new Set;let n=null,t=!1;const u=()=>{n!==null||t||!e.size||r()||(n=d(s,i+Math.floor(a()*o)))},s=()=>{if(n=null,t||r())return;const l=[...e];e.clear(),c(l)};return{notify(l){t||(e.add(l),u())},visible(){u()},get pending(){return[...e]},cancel(){t=!0,e.clear(),n!==null&&f(n),n=null}}}export{m as createSchedule};

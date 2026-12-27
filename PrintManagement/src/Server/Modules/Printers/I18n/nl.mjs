@@ -35,4 +35,7 @@ export default {
   "Mark alerts in the dashboard alert list as being handled.": "Meldingen in de meldingenlijst van het dashboard als in behandeling markeren.",
   "Printer": "Printer",
   "Must be true or false": "Moet true of false zijn",
+  "Unknown table": "Onbekende tabel",
+  "Unknown display mode": "Onbekende weergave",
+  "Invalid column settings": "Ongeldige kolominstellingen",
 };

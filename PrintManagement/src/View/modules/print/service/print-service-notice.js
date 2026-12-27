@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import{LitElement as p,css as m,nothing as v}from"../../../lit.js";import{tokens as g}from"../../../components/theme.js";import{stateChanged as d}from"../../../utils/state.js";import{source as y,subscribe as b,unsubscribe as T}from"../../../utils/i18n.js";import{Lifetime as E}from"../../../utils/lifetime.js";import*as a from"../../../service/api.js";import*as h from"../../../service/events.js";import*as u from"../../../service/session.js";import*as s from"../../../service/toast.js";import{connectionErrorText as S}from"./connectionerror.js";import{CONN_STATE as o}from"./printenums.js";const n=y("print"),f=8e3;let l=!1,r=null;u.onReset(()=>{l=!1,r=null});class P extends p{static styles=[g,m`
       :host {
         display: none;

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 var O=Object.defineProperty;var i=(e,t)=>O(e,"name",{value:t,configurable:!0});import{JOB_STATUS as R,SOURCE as m}from"../Enums.mjs";import*as j from"../Domain.mjs";const c=`j.id, j.idem_key, j.gateway_job_id, j.origin_job_id, j.source, j.submitted_by, j.client, j.document_name,
   j.printer_name, j.chosen_by, j.format, j.copies, j.file_id, j.file_sha256, j.status, j.outcome, j.confirmed_copies, j.labels_per_copy,
   j.page_count, j.confirmation_level, j.blocked_by, j.error_code, j.error_message, j.last_sequence, j.version, j.created_at, j.updated_at, j.completed_at, j.client_ref,

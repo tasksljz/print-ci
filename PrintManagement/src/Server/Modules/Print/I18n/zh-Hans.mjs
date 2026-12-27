@@ -166,4 +166,7 @@ export default {
   "Delete printer": "删除打印机",
   "This printer is still in Windows; only printers removed from Windows can be deleted": "这台打印机还在 Windows 里，只有 Windows 里已删除的打印机才能删除",
   "This printer still has unfinished print jobs; cancel them first": "这台打印机还有未结束的打印任务，请先取消",
+  "Unknown table": "未知的表格",
+  "Unknown display mode": "未知的显示方式",
+  "Invalid column settings": "列设置无效",
 };

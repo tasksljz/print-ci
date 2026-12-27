@@ -1,0 +1,19 @@
+{
+  "type": "module",
+  "version": "0.0.83",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node Server/Main.mjs"
+  },
+  "framework": {
+    "effkader": "0.2.276",
+    "extensions": [],
+    "solution": null
+  },
+  "testBuild": {
+    "commit": "b93e0834c9e38b21ee648b272fd4a870d8eca511",
+    "note": "只供测试用：去掉了 build 字段"
+  }
+}

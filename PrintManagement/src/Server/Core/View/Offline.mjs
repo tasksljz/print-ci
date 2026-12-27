@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 var g=Object.defineProperty;var a=(o,e)=>g(o,"name",{value:e,configurable:!0});import{Out as f}from"../HTTP/HTTP.mjs";import*as l from"../I18n.mjs";import{colorSchemeTags as h}from"./IndexPage.mjs";import*as u from"./Themes.mjs";const k="/offline.html",m={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};function r(o){return String(o).replace(/[&<>"']/g,e=>m[e])}a(r,"escapeHtml");function d(o){const e=a(t=>l.translate(o,null,t),"T");return{title:e("Cannot connect to the server"),network:e("The network is disconnected. The page will open again automatically once the connection is back."),server:e("The server is temporarily unavailable. The page will open again automatically once it is reachable."),retry:e("Retry")}}a(d,"texts");class v{static{a(this,"Offline")}#e;constructor({systemName:e,theme:t="light"}){const n=l.defaultLocale(),i=Object.fromEntries(l.locales().map(c=>[c,d(c)])),s=i[n]??d(n),p=JSON.stringify({lang:n,texts:i}).replace(/</g,"\\u003c");this.#e=`<!doctype html>
 <html lang="${r(n)}">
 <head>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="{{lang}}">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>{{title}}</title>
+  <!-- favicon（View/favicon.svg，前面先写 192 的 PNG 备选，DESIGN §9.5）、PWA（manifest、主题色、iOS 图标与标题）和注册 service worker 的脚本，由 IndexPage 填（DESIGN §9.4） -->
+  {{head}}
+  <style>
+    /* 服务端模板（Core/View/IndexPage.mjs）：标题填系统名，lang 填这个请求的语言，body 里按会话状态填入唯一的入口组件（或初始化说明页）。
+       这里只放整页基础样式（DESIGN §7.6）；内联 <style> 在 CSP 的 style-src 'unsafe-inline' 下允许，内联脚本不允许。 */
+    :root {
+      /* 西文 Helvetica / Arial 系，中文回落苹方 / 微软雅黑；组件内部各有一份同名变量，这里定义是为了页面本身也用同一套字体；
+         Android 上 Arial 那一位由 theme.js 的 registerArialCjk 换成系统自带字体（组件库修订 437） */
+      --effwerk-font: "PingFang SC", "Helvetica Neue", var(--effwerk-font-native, Arial), "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+    }
+
+    html,
+    body {
+      height: 100%;
+      height: 100svh;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* 工具界面整体不许选中文字；user-select 会继承并穿过 shadow DOM，需要复制的地方由组件在可编辑元素上改回 text，
+       所以只读字段用 <input readonly> */
+    html {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* iOS 的顶部模糊（DESIGN §7.2.2）：iOS 26 起系统在网页顶部叠一层模糊渐变（Liquid Glass 的滚动边缘效果），没有 CSS 能关掉；
+       WebKit 遇到「贴着顶边、固定定位、铺满整宽、高于 10px、单一颜色」的**真实元素**时改用它的颜色填满状态栏、不画模糊
+       （伪元素它不认：body::before 不起作用；面板遮罩是挂在 body 下的真实 div，打开面板时模糊就不见了）。
+       所以 body 里固定有一个 #effkader-edge：11px 高（WebKit 要高于 10px，取最矮的）、同页面背景色，落在顶栏 15px 的上内边距里，不挡任何东西、不改任何位置；
+       只在 iOS 上、并且是加到主屏幕的 PWA 里显示（-webkit-touch-callout 只有 iOS 的 WebKit 认，display-mode: standalone 只在主屏幕打开时成立；
+       在 Safari、Chrome 这些浏览器里不画它，免得盖住贴近顶边的内容，用户决定浏览器里留着系统的模糊）；z-index 不设，面板的遮罩照样盖在它上面。
+       有了它，iOS 的状态栏就一直取它的颜色，打开面板、下拉时状态栏不跟着遮罩变深——用户决定这样就好（docs/research/IOS-STATUSBAR.md）。换页时 utils/pageswitch.js 保留它 */
+    #effkader-edge {
+      display: none;
+    }
+
+    @supports (-webkit-touch-callout: none) {
+      @media (display-mode: standalone) {
+        #effkader-edge {
+          display: block;
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 11px;
+          background: var(--effwerk-theme-page, light-dark(#f4f4f4, #121212));
+        }
+      }
+    }
+
+    /* 长按图片不出系统的「存储图片 / 拷贝」菜单（iOS 认这一条；安卓、桌面由 utils/imagemenu.js 拦 contextmenu，DESIGN §7.11「长按图片」）。
+       只管整页里的 <img>（影子里的图片由各自的组件写）；要留着菜单的图片写 data-image-menu */
+    img:not([data-image-menu]) {
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      margin: 0;
+      /* 颜色写成 light-dark(浅, 深)，跟着 IndexPage 写在 :root 上的 color-scheme（配置 system.theme，DESIGN §11.1「深色模式」）；
+         主题（DESIGN §11.1「主题」）：先读主题给的 --effwerk-theme-page / text（同组件库的配色入口），没有主题时照旧；
+         深色值同组件库 theme.js 的 page / text，深色下打开页面不先闪一下白 */
+      background: var(--effwerk-theme-page, light-dark(#f4f4f4, #121212));
+      font-family: var(--effwerk-font);
+      color: var(--effwerk-theme-text, light-dark(#333333, #d8d8d8));
+    }
+
+    /* 加载画面（DESIGN §9.4「加载画面」）：入口组件的脚本还没加载好（元素还没定义）时，入口元素画成 logo + 「正在加载…」
+       （文字由 IndexPage 按这个请求的语言写在 data-loading 里）。300ms 之后才显出来：网快的时候不闪一下；定义好就不再匹配，自然消失。 */
+    body > :not(:defined)[data-loading] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      height: 100%;
+      color: var(--effwerk-theme-text-muted, light-dark(#999999, #9c9c9c));
+      font-size: 14px;
+      animation: loading-in 0s 300ms both;
+    }
+
+    body > :not(:defined)[data-loading]::before {
+      content: "";
+      width: 64px;
+      height: 64px;
+      /* 深色时 IndexPage 在 :root 上给 --effkader-logo（/logo-dark.svg，DESIGN §11.1「深色模式」），浅色退回 /logo.svg */
+      background: var(--effkader-logo, url("/logo.svg")) center / contain no-repeat;
+    }
+
+    body > :not(:defined)[data-loading]::after {
+      content: attr(data-loading);
+    }
+
+    @keyframes loading-in {
+      from {
+        visibility: hidden;
+      }
+
+      to {
+        visibility: visible;
+      }
+    }
+
+    .notice {
+      max-width: 480px;
+      margin: 15vh auto 0;
+      padding: 0 20px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .notice h1 {
+      font-size: 20px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="effkader-edge" aria-hidden="true"></div>
+  {{body}}
+</body>
+
+</html>

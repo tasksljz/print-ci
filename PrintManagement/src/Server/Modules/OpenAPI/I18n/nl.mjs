@@ -45,4 +45,7 @@ export default {
   "Connected systems, the push log and the API documentation.": "API-koppelingen, het pushlogboek en de API-documentatie.",
   "Manage connected systems": "API-koppelingen beheren",
   "Business systems that print through the API: create them, renew and disable their API keys, set up webhooks.": "Bedrijfssystemen die via de API afdrukken: aanmaken, API-sleutels vernieuwen en uitschakelen, webhooks instellen.",
+  "Unknown table": "Onbekende tabel",
+  "Unknown display mode": "Onbekende weergave",
+  "Invalid column settings": "Ongeldige kolominstellingen",
 };

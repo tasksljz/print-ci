@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 37e920888d3e89d2 */
+/*! © 2026 effwerk · build 988d4444e20b1cc5 */
 import*as t from"../../../service/api.js";const r=encodeURIComponent,o=(e,n)=>t.get(`/print/users/${r(e)}/printers`,void 0,n),s=(e,n)=>t.get(`/print/roles/${r(e)}/printers`,void 0,n),p=(e,n)=>t.put(`/print/users/${r(e)}/printers`,{printers:n},{idempotencyKey:t.newKey()}),i=(e,n)=>t.put(`/print/roles/${r(e)}/printers`,{printers:n},{idempotencyKey:t.newKey()}),c=e=>t.get("/print/printers",void 0,e);export{c as allPrinters,s as ofRole,o as ofUser,i as saveRole,p as saveUser};

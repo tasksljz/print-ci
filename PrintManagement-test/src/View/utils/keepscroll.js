@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build ae3201990a9ff4ab */
+function l(t){const o=n(t);if(!o)return;const e=o.scrollTop;requestAnimationFrame(()=>{o.isConnected&&o.scrollTop!==e&&(o.scrollTop=e)})}function n(t){for(let o=t;o;o=o.assignedSlot??o.parentNode??o.host){if(o.nodeType!==Node.ELEMENT_NODE)continue;const e=getComputedStyle(o).overflowY;if((e==="auto"||e==="scroll")&&o.scrollHeight>o.clientHeight)return o}return null}export{l as keepScroll};
