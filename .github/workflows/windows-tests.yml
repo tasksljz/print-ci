@@ -1,0 +1,98 @@
+# 在 GitHub 的 Windows 环境上跑 PrinterService 和 PrintManagement 的测试。
+# 本仓库是公开的，只放这个流程：两个私有仓库的代码在运行时用 Secret PRIVATE_REPO_TOKEN
+# （只读的 fine-grained 令牌，只勾这两个仓库的 Contents: Read）取下来，跑完随机器一起销毁，
+# 不上传任何产物（公开仓库的产物和日志任何人都看得到）。
+# 只能由仓库主人手动运行（Actions → Windows tests → Run workflow），别人提的 PR 拿不到 Secret。
+name: Windows tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      printservice_ref:
+        description: PrinterService 的分支或提交
+        default: Dev
+      printmanagement_ref:
+        description: PrintManagement 的分支或提交
+        default: Dev
+      run_e2e:
+        description: 跑 PrintManagement 的浏览器测试（e2e）
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  printservice:
+    name: PrinterService（dotnet test）
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tasksljz/PrinterService
+          ref: ${{ inputs.printservice_ref }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: PrinterService
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: PrinterService/global.json
+      - name: 启动打印服务（Spooler）
+        shell: cmd
+        run: sc config Spooler start= auto & net start Spooler & sc query Spooler
+      - name: 构建并测试
+        shell: cmd
+        working-directory: PrinterService
+        run: dotnet test PrintService.slnx -c Debug --logger "console;verbosity=normal"
+
+  printmanagement:
+    name: PrintManagement（npm test + e2e）
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: tasksljz/PrinterService
+          ref: ${{ inputs.printservice_ref }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: PrinterService
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: tasksljz/PrintManagement
+          ref: ${{ inputs.printmanagement_ref }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: PrintManagement
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: PrinterService/global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: 启动打印服务（Spooler）
+        shell: cmd
+        run: sc config Spooler start= auto & net start Spooler & sc query Spooler
+      - name: 打包 PrintService（测试按 Publish\PrintService\latest.txt 运行它）
+        shell: cmd
+        working-directory: PrinterService
+        run: call publish.bat
+      - name: 添加两台假打印机 PM-FakeZebra、PM-FakePDF
+        shell: cmd
+        working-directory: PrintManagement
+        run: call scripts\test-printers-install.bat /q
+      - name: 安装依赖
+        shell: cmd
+        working-directory: PrintManagement
+        run: npm ci
+      - name: npm test
+        id: unit
+        shell: cmd
+        working-directory: PrintManagement
+        run: npm test
+      - name: e2e（本机 Chrome）
+        if: ${{ inputs.run_e2e && (success() || steps.unit.conclusion == 'failure') }}
+        shell: cmd
+        working-directory: PrintManagement
+        run: npx playwright test --trace off
