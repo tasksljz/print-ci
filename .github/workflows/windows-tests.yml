@@ -19,6 +19,10 @@ on:
         description: 测试环境预建管理员（不勾就保留初始化页面）
         type: boolean
         default: true
+      keep_data:
+        description: 测试环境保留数据（从上一份加密存档恢复，之后定时存档；不勾就从空数据开始、也不存）
+        type: boolean
+        default: true
       tunnel_minutes:
         description: 测试跑完后开 trycloudflare 测试环境保持多少分钟（0 = 不开，最多 330）
         default: '60'
@@ -97,7 +101,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 345
     permissions:
-      contents: write   # 只用来把加密后的测试环境地址推到 tunnel 分支
+      contents: write   # 只用来推加密后的测试环境地址（tunnel）、加密的数据存档（data）和交接用的 handover 分支
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,4 +130,4 @@ jobs:
         shell: cmd
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node _main\ci\tunnel.mjs ${{ inputs.tunnel_minutes }} ${{ !inputs.preset_admin && '--no-setup' || '' }}
+        run: node _main\ci\tunnel.mjs ${{ inputs.tunnel_minutes }} ${{ !inputs.preset_admin && '--no-setup' || '' }} ${{ inputs.keep_data && '--keep-data' || '' }}
