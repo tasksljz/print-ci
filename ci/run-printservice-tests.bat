@@ -9,7 +9,7 @@ for /d %%D in (ps-tests\*) do (
     echo ===== %%~nxD
     dotnet "%%D\%%~nxD.dll" --filter "TestCategory!=Soak" --report-trx --report-trx-filename %%~nxD.trx --results-directory results
     if errorlevel 1 (
-        echo ----- %%~nxD 有失败（退出码 %%errorlevel%%）
+        echo ----- %%~nxD 有失败
         set "RC=1"
     )
 )

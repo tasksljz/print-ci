@@ -11,6 +11,9 @@ on:
         description: 跑中间层的浏览器测试（e2e）
         type: boolean
         default: true
+      tunnel_minutes:
+        description: 测试跑完后开 trycloudflare 测试环境保持多少分钟（0 = 不开，最多 330）
+        default: '60'
 
 permissions:
   contents: read
@@ -43,11 +46,19 @@ jobs:
   printmanagement:
     name: 中间层测试（npm test + e2e）
     runs-on: windows-latest
-    timeout-minutes: 120
+    timeout-minutes: 360
+    permissions:
+      contents: write   # 只用来把测试环境的地址推到 tunnel 分支
     steps:
       - uses: actions/checkout@v4
         with:
           ref: bin
+      - uses: actions/checkout@v4
+        with:
+          path: _main
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
       - uses: actions/setup-node@v4
         with:
           node-version: 26
@@ -72,3 +83,9 @@ jobs:
         shell: cmd
         working-directory: PrintManagement
         run: npx playwright test --trace off
+      - name: 开测试环境（trycloudflare，地址推到 tunnel 分支）
+        if: ${{ always() && inputs.tunnel_minutes != '0' }}
+        shell: cmd
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node _main\ci\tunnel.mjs ${{ inputs.tunnel_minutes }}
