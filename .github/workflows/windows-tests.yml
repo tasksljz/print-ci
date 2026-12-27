@@ -72,22 +72,22 @@ jobs:
         run: sc config Spooler start= auto & net start Spooler & sc query Spooler
       - name: 添加两台假打印机 PM-FakeZebra、PM-FakePDF
         shell: cmd
-        working-directory: PrintManagement
+        working-directory: PrintManagement-test
         run: call scripts\test-printers-install.bat /q
       - name: 安装依赖
         shell: cmd
-        working-directory: PrintManagement
+        working-directory: PrintManagement-test
         run: npm ci
       - name: npm test
         id: unit
         shell: cmd
-        working-directory: PrintManagement
+        working-directory: PrintManagement-test
         timeout-minutes: 30
         run: npm test
       - name: e2e（本机 Chrome）
         if: ${{ inputs.run_e2e && (success() || steps.unit.conclusion == 'failure') }}
         shell: cmd
-        working-directory: PrintManagement
+        working-directory: PrintManagement-test
         timeout-minutes: 40
         run: npx playwright test --trace off
 
