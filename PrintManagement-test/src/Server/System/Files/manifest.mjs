@@ -1,0 +1,2 @@
+/*! © 2026 effwerk · build 45e170b528d4bb83 */
+var e={key:"files",label:"Files",order:50,routes:[{method:"POST",path:"/api/v1/files",handler:"upload",upload:!0,timeout:60},{method:"GET",path:"/api/v1/files/:id",handler:"read",raw:!0}],tasks:[{name:"files.thumbnail",file:"ThumbRetry.mjs",label:"Regenerate thumbnails",help:"Regenerates thumbnails that failed because of a time limit, memory or a crash. Each timeout doubles the next time limit, up to one hour.",timeout:{start:20,max:3600},retry:{delays:[60,300,900,1800,3600]}}]};export{e as default};

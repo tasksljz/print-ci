@@ -26,6 +26,13 @@ on:
       tunnel_minutes:
         description: 测试跑完后开 trycloudflare 测试环境保持多少分钟（0 = 不开，最多 330）
         default: '60'
+      run_stress:
+        description: 跑多台打印服务器的压力测试（假服务 10 台 30 分钟 + 真实 PrintService 4 台 10 分钟）
+        type: boolean
+        default: false
+      bin_ref:
+        description: 编译产物从哪个分支取（缺省 bin）
+        default: bin
 
 permissions:
   contents: read
@@ -64,7 +71,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: bin
+          ref: ${{ inputs.bin_ref }}
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
@@ -94,6 +101,48 @@ jobs:
         working-directory: PrintManagement-test
         timeout-minutes: 40
         run: npx playwright test --trace off
+
+  stress:
+    name: 压力测试（多台打印服务器）
+    if: ${{ inputs.run_stress }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.bin_ref }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: 启动打印服务（Spooler）
+        shell: cmd
+        run: sc config Spooler start= auto & net start Spooler & sc query Spooler
+      - name: 添加两台假打印机 PM-FakeZebra、PM-FakePDF
+        shell: cmd
+        working-directory: PrintManagement-test
+        run: call scripts\test-printers-install.bat /q
+      - name: 假 PrintService 10 台 × 20 台打印机，每台每秒 5 个，30 分钟（反复断开、同时重启）
+        id: fake
+        shell: cmd
+        working-directory: PrintManagement-test
+        timeout-minutes: 40
+        run: node scripts\stress-multi.mjs --servers 10 --seconds 1800 --out stress-fake.json
+      - name: 真实 PrintService 4 台，每台每秒 1 个，10 分钟
+        if: ${{ success() || steps.fake.conclusion == 'failure' }}
+        shell: cmd
+        working-directory: PrintManagement-test
+        timeout-minutes: 20
+        run: node scripts\stress-multi.mjs --real --servers 4 --rate 1 --seconds 600 --out stress-real.json
+      - name: 上传结果（只有统计数字）
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: stress-results
+          path: PrintManagement-test/stress-*.json
+          if-no-files-found: ignore
 
   testenv:
     name: 测试环境（trycloudflare）
