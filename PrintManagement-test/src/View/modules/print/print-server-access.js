@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as f,css as m,html as h,nothing as d}from"../../lit.js";import{tokens as v}from"../../components/theme.js";import{stateChanged as u}from"../../utils/state.js";import{Lifetime as b}from"../../utils/lifetime.js";import{locale as g,source as k,subscribe as w,unsubscribe as y}from"../../utils/i18n.js";import*as I from"../../service/api.js";import*as i from"./service/accessapi.js";import"../../components/effwerk-multi-select.js";const a=k("print"),$=(o,e)=>o.length===e.length&&o.every(t=>e.includes(t));class E extends f{static properties={userId:{attribute:!1},account:{attribute:!1},role:{attribute:!1},has:{attribute:!1},state:{attribute:!1},disabled:{attribute:!1}};static styles=[v,m`
       :host {
         display: block;

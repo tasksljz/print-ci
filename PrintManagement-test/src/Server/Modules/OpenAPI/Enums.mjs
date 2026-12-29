@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 const E=Object.freeze({JOB:"JOB",PRINTER:"PRINTER",SYSTEM:"SYSTEM",ALERT:"ALERT"}),e=Object.freeze({PENDING:"PENDING",DELIVERED:"DELIVERED",GIVEN_UP:"GIVEN_UP"});export{e as DELIVERY_STATE,E as WEBHOOK_EVENT};

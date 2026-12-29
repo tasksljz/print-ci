@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 const c=()=>import("../components/effwerk-svg.js"),f=3e3,n=new Map;let r={};function i(e){if(!e)return Promise.resolve();let t=n.get(e);return t||(t=Promise.all([import(e),c()]).then(([o,{EffwerkSvg:s}])=>s.addIcons(o.default??{}),()=>{n.delete(e)}),n.set(e,t)),Promise.race([t,new Promise(o=>setTimeout(o,3e3))])}function m(e){return i(e.getAttribute("icons")||"")}function p(e){r=e??{}}function a(e){return i(r[e])}export{a as forEntry,m as fromElement,i as load,p as setEntries};

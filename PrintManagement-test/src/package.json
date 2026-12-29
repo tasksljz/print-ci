@@ -13,7 +13,7 @@
     "solution": null
   },
   "testBuild": {
-    "commit": "e3aa8edae3c28995923c2ac15ee3ff418b82939a",
+    "commit": "480ffcdc94e27ebf437ba0296b16b96b055681a3",
     "note": "只供测试用：去掉了 build 字段"
   }
 }

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as o,html as r,css as i}from"../../../../lit.js";import{tokens as n}from"../../../../components/theme.js";import{levelLabel as a}from"./logsettingsformat.js";import"../../../../components/effwerk-page.js";import"../../../../components/effwerk-form.js";import"../../../../components/effwerk-fieldset.js";import"../../../../components/effwerk-select.js";import{T as e,subscribe as u,unsubscribe as f}from"../../../../utils/i18n.js";class c extends o{static properties={options:{attribute:!1},hours:{attribute:!1}};static styles=[n,i`
       :host {
         display: contents;

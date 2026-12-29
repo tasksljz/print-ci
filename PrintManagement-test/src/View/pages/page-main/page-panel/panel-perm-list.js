@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as u,html as p,css as b,nothing as h,live as f}from"../../../lit.js";import{tokens as k}from"../../../components/theme.js";import{stateChanged as m}from"../../../utils/state.js";import*as c from"./permrequires.js";import"../../../components/effwerk-filter.js";import"../../../components/effwerk-checkbox.js";import"../../../components/effwerk-icon-button.js";import"../../../components/effwerk-fieldset.js";import"../../../components/effwerk-button.js";import{T as o,locale as w,subscribe as x,unsubscribe as g}from"../../../utils/i18n.js";import{DASH as v}from"../../../utils/format.js";class $ extends u{static properties={groups:{attribute:!1},checked:{attribute:!1},base:{attribute:!1},extras:{attribute:!1},unsaved:{attribute:!1},open:{attribute:!1},level:{type:Number},all:{type:Boolean},readonly:{type:Boolean},disabled:{type:Boolean,reflect:!0}};static styles=[k,b`
       /* 宽度不跟内容走：effwerk-page 按内容撑宽（fit-content），说明、「…依赖此权限」这类长句（勾得越多越长）会把面板撑宽；
          这里不报自己的内容宽（inline-size 包含），宽度由面板（width 给的最小宽和别的字段）定，长句在里面换行 */

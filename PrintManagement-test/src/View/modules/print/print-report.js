@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as d,css as p,html as l}from"../../lit.js";import{tokens as c}from"../../components/theme.js";import{stateChanged as a}from"../../utils/state.js";import{Lifetime as h}from"../../utils/lifetime.js";import{source as b,subscribe as m,unsubscribe as k}from"../../utils/i18n.js";import*as u from"../../service/api.js";import*as o from"../../service/router.js";import{SOURCE_LABEL as y,label as w}from"./service/printenums.js";import"../../components/effwerk-page.js";import"../../components/effwerk-chart.js";import"../../components/effwerk-fieldset.js";import"../../components/effwerk-input.js";import"../../components/effwerk-select.js";import"../../components/effwerk-table.js";import"../../components/effwerk-table-card.js";const r=b("print"),g=()=>[{key:"jobs",label:r("Jobs"),width:"100px",align:"center"},{key:"labels",label:r("Labels printed"),width:"130px",align:"center"},{key:"failed",label:r("Failed"),width:"100px",align:"center"}];class $ extends d{static styles=[c,p`
       :host {
         display: contents;

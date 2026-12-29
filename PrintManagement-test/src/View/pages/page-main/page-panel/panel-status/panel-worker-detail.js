@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as o,html as a,css as n,nothing as s}from"../../../../lit.js";import{tokens as u}from"../../../../components/theme.js";import{stateChanged as f}from"../../../../utils/state.js";import{DASH as i,formatTimestamp as m}from"../../../../utils/format.js";import*as d from"../../../../service/api.js";import*as l from"../../../../service/router.js";import*as p from"../../../../service/session.js";import*as c from"./statusapi.js";import{jobText as k,jobTitle as w,moduleText as b}from"./jobtext.js";import"../../../../components/effwerk-page.js";import"../../../../components/effwerk-fieldset.js";import"../../../../components/effwerk-readout.js";import{T as t,locale as h,subscribe as g,unsubscribe as $}from"../../../../utils/i18n.js";class y extends o{static properties={name:{attribute:!1},worker:{attribute:!1}};static styles=[u,n`
       :host {
         display: contents;

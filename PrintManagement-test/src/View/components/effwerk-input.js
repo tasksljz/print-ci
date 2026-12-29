@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as a,html as r,css as f,nothing as o}from"../lit.js";import{tokens as d,fieldLabel as h,fieldHint as p,fieldHelp as u,registerArialCjk as c,fieldRequired as w,fieldError as g}from"./theme.js";import{DASH as l}from"./utils/format.js";import{FormControl as b}from"./utils/formControl.js";import"./effwerk-icon.js";const n=new Set(["email","url"]);let m=0;const y=()=>`effwerk-na-${Date.now().toString(36)}-${m+=1}-${Math.random().toString(36).slice(2,8)}`;class k extends b(a){static properties={label:{type:String},required:{type:Boolean,reflect:!0},hint:{type:String},help:{type:String},value:{type:String},placeholder:{type:String},ariaLabel:{type:String,attribute:"aria-label"},readonly:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},error:{type:String},warning:{type:String},type:{type:String},autocomplete:{type:String},noAutofill:{type:Boolean,attribute:"no-autofill",reflect:!0},fit:{type:Boolean,reflect:!0}};static styles=[d,f`
       :host {
         display: block;

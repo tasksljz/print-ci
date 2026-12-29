@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as f,html as r,css as p,nothing as m}from"../../../lit.js";import{tokens as k}from"../../../components/theme.js";import{stateChanged as n}from"../../../utils/state.js";import{T as l,locale as b,subscribe as u,unsubscribe as g}from"../../../utils/i18n.js";import"../../../components/effwerk-page.js";import"../../../components/effwerk-form.js";import"../../../components/effwerk-table-card.js";import{EffwerkTable as w}from"../../../components/effwerk-table.js";import"../../../components/effwerk-filter.js";const a=[20,50,100];class $ extends f{static properties={heading:{attribute:!1},modules:{attribute:!1},selected:{attribute:!1},locked:{attribute:!1},level:{type:Number}};static styles=[k,p`
       :host {
         display: contents;

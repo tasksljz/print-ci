@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as p,css as c,html as i,nothing as h}from"../../lit.js";import{tokens as u}from"../../components/theme.js";import{stateChanged as a}from"../../utils/state.js";import{Lifetime as m}from"../../utils/lifetime.js";import{formatTyped as l}from"../../utils/format.js";import{source as w,subscribe as b,unsubscribe as k}from"../../utils/i18n.js";import*as o from"../../service/api.js";import*as n from"../../service/toast.js";import*as d from"./service/ippapi.js";import"../../components/effwerk-fieldset.js";import"../../components/effwerk-input.js";import"../../components/effwerk-button.js";import"../../components/effwerk-checkbox.js";const t=w("print");class g extends p{static properties={label:{type:String},state:{attribute:!1},disabled:{type:Boolean}};static styles=[u,c`
       :host {
         display: block;

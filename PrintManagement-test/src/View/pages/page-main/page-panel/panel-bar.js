@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as d,html as p,css as h}from"../../../lit.js";import{tokens as b,trimLine as g}from"../../../components/theme.js";import*as n from"../../../service/session.js";import"../../../components/effwerk-select.js";import"../../../components/effwerk-icon.js";import"../../../components/effwerk-confirm.js";import"../../../components/effwerk-scroll.js";import"../../../components/effwerk-tabs.js";import{T as a,subscribe as m,unsubscribe as w}from"../../../utils/i18n.js";import{stateChanged as k}from"../../../utils/state.js";const O=h`
   effwerk-page:has(> panel-bar) {
     --effwerk-page-scroll-top: 49px;

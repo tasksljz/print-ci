@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 var t=Object.defineProperty;var e=(r,s)=>t(r,"name",{value:s,configurable:!0});const n=e(r=>r==null?null:JSON.parse(r),"parse");function u(r){const s=r.db.get("SELECT p.shortcuts, p.tiles, p.charts, p.version FROM dashboard_pref p WHERE p.user_id = ?",[r.user.id]);return s?{version:s.version,shortcuts:n(s.shortcuts),tiles:n(s.tiles),charts:n(s.charts)}:{version:0,shortcuts:null,tiles:null,charts:null}}e(u,"pref");function i(r){return!!r.db.get("SELECT 1 AS x FROM dashboard_pref p WHERE p.user_id = ?",[r.user.id])}e(i,"hasPref");export{i as hasPref,u as pref};

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{source as j}from"../../../utils/i18n.js";import*as s from"./apispec.js";const n=j("openapi"),o=e=>String(e??"").replace(/[\\`*_[\]<>#|]/g,t=>`\\${t}`),O=e=>String(e).replaceAll("\r","").replaceAll(`
 `,"<br>"),m=e=>{const t=String(e??""),a="`".repeat(Math.max(0,...[...t.matchAll(/`+/g)].map(i=>i[0].length))+1);return a.length>1||t.startsWith(" ")||t.endsWith(" ")?`${a} ${t} ${a}`:`\`${t}\``},c=e=>m(String(e??"")).replaceAll("|","\\|"),f=(e,t="")=>{const a=typeof e=="string"?e:JSON.stringify(e,null,2),i="`".repeat(Math.max(2,...[...a.matchAll(/`+/g)].map(p=>p[0].length))+1);return`${i}${t}
 ${a}

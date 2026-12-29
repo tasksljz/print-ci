@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 function s(n,t="id"){return typeof t=="function"?t(n):n?.[t||"id"]}function u(n,t){const i=t instanceof Set?t:new Set(t??[]);let e=0;for(const o of n)i.has(o)&&(e+=1);return e?e===n.length?"all":"some":"none"}function c(n,t,i){const e=[...n??[]];if(i){const f=new Set(e);for(const r of t)f.has(r)||(f.add(r),e.push(r));return e}const o=new Set(t);return e.filter(f=>!o.has(f))}function l(n,t,i,e="id"){const o=new Map(n??[]);for(const f of t){const r=s(f,e);r!=null&&(i?o.set(r,f):o.delete(r))}return o}function a(n){return n!=="all"}export{a as headToggleChecked,s as keyOf,u as stateOf,c as toggleKeys,l as toggleRows};

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{html as n,css as i}from"../../lit.js";import{trimTextBox as l}from"../theme.js";const d=i`
   /* 段里的对齐（用户定）：文字 align-self: center 居中；滑块撑满这一段、上下各留同样的 10（align-self: stretch + margin-block），
      高度由段的高度减去两个 10 得出（38 高的段里内容区 36 → 轨 16），**上下的距离由同一个 margin 保证对称**，不写固定高度、不做按像素的补偿 */

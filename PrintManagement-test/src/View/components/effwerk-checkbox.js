@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as i,html as t,css as o,nothing as s}from"../lit.js";import{tokens as n,resetButton as a,trimTextBox as l}from"./theme.js";import{FormControl as f}from"./utils/formControl.js";import"./effwerk-icon.js";class c extends f(i){static properties={label:{type:String},ariaLabel:{type:String,attribute:"aria-label"},checked:{type:Boolean,reflect:!0},indeterminate:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0}};static styles=[n,a,o`
       :host {
         /* inline-flex 不是 inline-block：inline-block 里那颗按钮坐在行盒的基线上、底下垫着降部，

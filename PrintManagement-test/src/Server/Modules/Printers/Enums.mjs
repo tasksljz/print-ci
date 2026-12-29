@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 const E=Object.freeze({STATUS:"STATUS",CONFIG:"CONFIG",SYSTEM:"SYSTEM"}),e=Object.freeze({FAULT:"FAULT",WARNING:"WARNING"}),T=Object.freeze({EVENT:"EVENT",SYNC:"SYNC",REMOVED:"REMOVED"}),N=Object.freeze({CONNECTED:"CONNECTED",ERROR:"ERROR",STOPPED:"STOPPED"});export{T as END_REASON,E as EVENT_KIND,e as SEVERITY,N as STREAM_STATE};

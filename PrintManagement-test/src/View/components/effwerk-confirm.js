@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as i,html as r,css as s,nothing as n}from"../lit.js";import{tokens as c}from"./theme.js";import"./effwerk-popover.js";import"./effwerk-round-button.js";import{T as o,subscribe as f,unsubscribe as a}from"./utils/i18n.js";import{stateChanged as l}from"./utils/state.js";class p extends i{static properties={message:{type:String},color:{type:String},placement:{type:String},open:{type:Boolean,reflect:!0}};static styles=[c,s`
       :host {
         display: inline-block;

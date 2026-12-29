@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 5398008ea3a671c9 */
+/*! © 2026 effwerk · build 2f25f6d877819a3d */
 import{LitElement as a,html as i,css as h,nothing as u}from"../lit.js";import{tokens as c}from"../components/theme.js";import{stateChanged as o}from"../utils/state.js";import*as r from"./api.js";import"../components/effwerk-page.js";import"../components/effwerk-form.js";import"../components/effwerk-input.js";import{T as n,subscribe as f,unsubscribe as m}from"../utils/i18n.js";class p extends a{static properties={level:{type:Number},width:{type:Number},icon:{type:String},heading:{type:String},text:{type:String},confirmLabel:{type:String,attribute:"confirm-label"},fields:{attribute:!1},submit:{attribute:!1}};static styles=[c,h`
       :host {
         display: contents;
