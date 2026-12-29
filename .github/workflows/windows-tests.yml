@@ -27,7 +27,7 @@ on:
         description: 测试跑完后开 trycloudflare 测试环境保持多少分钟（0 = 不开，最多 330）
         default: '60'
       run_stress:
-        description: 跑多台打印服务器的压力测试（假服务 10 台 30 分钟 + 真实 PrintService 4 台 10 分钟）
+        description: 跑多台打印服务器的压力测试（假服务 10 台每台每秒 1 个 30 分钟 + 真实 PrintService 4 台 10 分钟）
         type: boolean
         default: false
       bin_ref:
@@ -35,7 +35,7 @@ on:
         default: bin
       stress_fake_args:
         description: 压力测试假服务那一步的参数（空 = 不跑这一步）
-        default: '--servers 10 --seconds 1800'
+        default: '--servers 10 --seconds 1800 --rate 1'
       stress_real_args:
         description: 压力测试真实 PrintService 那一步的参数（空 = 不跑这一步）
         default: '--servers 4 --rate 1 --seconds 600'
@@ -130,7 +130,7 @@ jobs:
         shell: cmd
         working-directory: PrintManagement-test
         run: call scripts\test-printers-install.bat /q
-      - name: 假 PrintService（参数见 stress_fake_args；缺省 10 台 × 20 台打印机，每台每秒 5 个，30 分钟，反复断开、同时重启）
+      - name: 假 PrintService（参数见 stress_fake_args；缺省 10 台 × 20 台打印机，每台每秒 1 个，30 分钟，反复断开、同时重启）
         id: fake
         if: ${{ inputs.stress_fake_args != '' }}
         shell: cmd
