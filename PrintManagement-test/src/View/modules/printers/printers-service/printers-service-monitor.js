@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as o,css as n,html as r,nothing as s}from"../../../lit.js";import{tokens as a}from"../../../components/theme.js";import{source as i,subscribe as l,unsubscribe as f}from"../../../utils/i18n.js";import{streamText as u}from"../service/printersformat.js";import"../../../components/effwerk-fieldset.js";import"../../../components/effwerk-readout.js";const t=i("printers");class c extends o{static properties={monitor:{attribute:!1}};static styles=[a,n`
       :host {
         display: flex;

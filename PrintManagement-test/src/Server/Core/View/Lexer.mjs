@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 var w=Object.defineProperty;var p=(e,i)=>w(e,"name",{value:i,configurable:!0});function g(e){const i=[],l=e.length;let t=0,r=1;const c=[];let s=0;const u=p(o=>{o.line=r,i.push(o)},"push"),v=p(()=>i[i.length-1],"prevSignificant"),d=p((o,n)=>{let f=o,a="";for(;f<l;){const h=e[f];if(h==="\\"){e[f+1]===`
 `&&r++,a+=e.slice(f,f+2),f+=2;continue}if(h==="`")return u({t:"tpl",v:a,tplTag:n,end:!0}),f+1;if(h==="$"&&e[f+1]==="{")return u({t:"tpl",v:a,tplTag:n,end:!1}),c.push({depth:s,tagged:n}),s++,f+2;h===`
 `&&r++,a+=h,f++}throw new SyntaxError(`模板字面量没有闭合（第 ${r} 行）`)},"readTemplate");for(;t<l;){const o=e[t];if(o===`

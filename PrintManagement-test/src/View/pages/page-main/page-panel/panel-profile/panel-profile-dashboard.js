@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as A,html as c,css as E,nothing as u,keyed as k}from"../../../../lit.js";import{tokens as x}from"../../../../components/theme.js";import{stateChanged as d}from"../../../../utils/state.js";import{Lifetime as C}from"../../../../utils/lifetime.js";import{keepScroll as L}from"../../../../utils/keepscroll.js";import*as o from"../../../../service/api.js";import*as $ from"../../../../service/router.js";import*as a from"../../../../service/session.js";import*as w from"../../dashboardapi.js";import{chartCandidates as T,remaining as P,resolve as m,shortcutCandidates as R,tileCandidates as M}from"../../dashboardlayout.js";import"../../../../components/effwerk-page.js";import"../../../../components/effwerk-form.js";import"../../../../components/effwerk-sort-list.js";import"../../../../components/effwerk-select.js";import{T as s,subscribe as O,unsubscribe as _}from"../../../../utils/i18n.js";const N=20,D=30,I=6,p=r=>a.labelOf(r.item),y=r=>r.moduleItem?a.labelOf(r.moduleItem):r.module;class X extends A{static styles=[x,E`
       :host {
         display: contents;

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as d,html as i,css as u,nothing as c,staticHtml as f,unsafeStatic as b}from"../../lit.js";import{tokens as m,skeleton as p}from"../../components/theme.js";import{stateChanged as s}from"../../utils/state.js";import*as g from"../../service/loader.js";import"../../components/effwerk-button.js";import{T as r,subscribe as k,unsubscribe as w}from"../../utils/i18n.js";class v extends d{static properties={route:{attribute:!1},tab:{attribute:!1},module:{attribute:!1}};static styles=[m,p,u`
       :host {
         display: block;

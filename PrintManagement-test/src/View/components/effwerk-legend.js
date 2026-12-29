@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as e,html as t,css as s}from"../lit.js";import{tokens as n,trimTextBox as o}from"./theme.js";class r extends e{static styles=[n,s`
       :host {
         display: block;

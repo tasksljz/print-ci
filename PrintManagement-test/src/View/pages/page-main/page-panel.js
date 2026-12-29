@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as u,html as a,css as c,nothing as p,staticHtml as f,unsafeStatic as d}from"../../lit.js";import{tokens as m,skeleton as y}from"../../components/theme.js";import{stateChanged as n}from"../../utils/state.js";import*as g from"../../service/loader.js";import*as i from"../../service/router.js";import*as k from"../../service/session.js";import*as w from"../../service/toast.js";import{panelBarPage as b}from"./page-panel/panel-bar.js";import"../../components/effwerk-page.js";import"../../components/effwerk-button.js";import{T as r,subscribe as x,unsubscribe as v}from"../../utils/i18n.js";class $ extends u{static properties={panels:{attribute:!1},query:{attribute:!1}};static styles=[m,b,y,c`
       :host {
         display: contents;

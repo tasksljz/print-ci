@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 const e=Object.freeze(["#8b8b8b","#4a7fd6","#0f9d9a","#3a9a4c","#d2802b","#d5504a","#c2437f","#8457c4"]);function o(r){let t=0;for(const n of String(r??""))t=(t*31+n.codePointAt(0))%1000003;return e[t%e.length]}function i(r,t=""){return([...String(r??"").trim()][0]??[...String(t??"").trim()][0]??"").toUpperCase()}export{e as PALETTE,o as defaultColor,i as initialOf};

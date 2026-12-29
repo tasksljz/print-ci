@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 var n=Object.defineProperty;var t=(e,r)=>n(e,"name",{value:r,configurable:!0});import{createHash as o,randomBytes as s}from"node:crypto";const i=t(()=>`pmk_${s(24).toString("base64url")}`,"newApiKey"),c=t(e=>o("sha256").update(String(e)).digest("hex"),"hashApiKey");function m(e){const r=/^Bearer\s+(pmk_[A-Za-z0-9_-]{32})\s*$/.exec(String(e??""));return r?r[1]:null}t(m,"bearerKey");export{m as bearerKey,c as hashApiKey,i as newApiKey};

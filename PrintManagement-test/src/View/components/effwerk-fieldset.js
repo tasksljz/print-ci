@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as u,html as h,css as p,nothing as d}from"../lit.js";import{tokens as b}from"./theme.js";import{stateChanged as m}from"./utils/state.js";import{subscribe as g,unsubscribe as w}from"./utils/i18n.js";import"./effwerk-legend.js";import{layoutScale as x}from"./utils/motion.js";class y extends u{static properties={label:{type:String},labelNote:{type:String,attribute:"label-note"},inline:{type:Boolean,reflect:!0},columns:{type:Number},itemMin:{type:Number,attribute:"item-min"}};static styles=[b,p`
       /* 容器查询的锚点放在 :host 上，不能放 .box —— 容器查不到自己，
          规则只对容器的**后代**生效。判断的是框的宽度，不是屏幕宽度：

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as b,html as s,css as w,nothing as p,styleMap as v}from"../../../../lit.js";import{tokens as g}from"../../../../components/theme.js";import{stateChanged as k}from"../../../../utils/state.js";import*as u from"../../../../service/api.js";import*as f from"../../../../service/session.js";import*as c from"../../../../service/toast.js";import*as n from"./profileapi.js";import{PALETTE as h,defaultColor as y}from"../../avatarpalette.js";import"../../main-avatar.js";import"../../../../components/effwerk-button.js";import"../../../../components/effwerk-fieldset.js";import{T as r,subscribe as x,unsubscribe as $}from"../../../../utils/i18n.js";const l=256;class E extends b{static styles=[g,w`
       :host {
         display: block;

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as c,html as o,css as p,nothing as l}from"../lit.js";import{tokens as u,scrollbar as b,fieldLabel as w,fieldHint as x,fieldHelp as m,fieldRequired as k,fieldError as v}from"./theme.js";import{stateChanged as g}from"./utils/state.js";import{FormControl as y}from"./utils/formControl.js";import{DASH as $}from"./utils/format.js";import"./effwerk-icon.js";const E=new Set(["DIV","P","LI","TR"]),T=(()=>{try{const a=document.createElement("div");return a.contentEditable="plaintext-only",a.contentEditable==="plaintext-only"}catch{return!1}})();class D extends y(c){static properties={label:{type:String},required:{type:Boolean,reflect:!0},hint:{type:String},help:{type:String},rows:{type:Number},maxRows:{type:Number,attribute:"max-rows"},value:{type:String},placeholder:{type:String},readonly:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},error:{type:String}};static styles=[u,p`
       :host {
         display: block;

@@ -1,3 +1,3 @@
 PrinterService           0.1.19  （同 bin 分支）
-PrintManagement-test/    0.0.84  PrintManagement 分支 claude/project-thread-7ui36l ab823ba：只供跑测试的编译版（package.json 去掉了 build 字段）
+PrintManagement-test/    0.0.84  PrintManagement 分支 claude/project-thread-7ui36l e3aa8ed：只供跑测试的编译版（package.json 去掉了 build 字段）
 编译于 2026-12-29T01:59:39Z：都是编译后的程序，测试也压缩过，都不带源码。

@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as m,html as s,css as p,nothing as b}from"../../../../lit.js";import{tokens as k}from"../../../../components/theme.js";import{stateChanged as o}from"../../../../utils/state.js";import{Lifetime as $}from"../../../../utils/lifetime.js";import*as w from"../../../../service/api.js";import*as l from"../../../../service/router.js";import*as g from"./auditapi.js";import{actionText as y,auditTexts as d,changeParts as v,fieldLabel as x,objectText as f}from"./auditformat.js";import"../../../../components/effwerk-page.js";import"../../../../components/effwerk-fieldset.js";import"../../../../components/effwerk-readout.js";import{T as i,subscribe as I,unsubscribe as j}from"../../../../utils/i18n.js";class E extends m{static properties={auditId:{attribute:!1}};static styles=[k,p`
       :host {
         display: contents;

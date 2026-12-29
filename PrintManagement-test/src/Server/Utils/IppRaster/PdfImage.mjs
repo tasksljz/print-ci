@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 var p=Object.defineProperty;var f=(e,o)=>p(e,"name",{value:o,configurable:!0});import{Buffer as m}from"node:buffer";import{deflateSync as R}from"node:zlib";import{decode as g,RasterError as w}from"./Raster.mjs";const u=f((e,o)=>Math.round(e/o*72*1e3)/1e3,"pt");function D(e){const o=e.color==="rgb"?3:1,r=Math.ceil(e.width*o*e.bits/8);if(r===e.bytesPerLine)return e.pixels;const i=m.alloc(r*e.height);for(let n=0;n<e.height;n++)e.pixels.copy(i,n*r,n*e.bytesPerLine,n*e.bytesPerLine+r);return i}f(D,"packed");function j(e){const o=[],r=[];let i=0;const n=f(t=>{const h=typeof t=="string"?m.from(t,"latin1"):t;o.push(h),i+=h.length},"push"),c=f((t,h,d)=>{r[t]=i,n(`${t} 0 obj
 ${h}
 `),d&&(n(`stream

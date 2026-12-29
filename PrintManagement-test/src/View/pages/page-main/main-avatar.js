@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as s,html as i,svg as a,css as o}from"../../lit.js";import{tokens as l}from"../../components/theme.js";import{stateChanged as n}from"../../utils/state.js";import{defaultColor as f,initialOf as h}from"./avatarpalette.js";class m extends s{static properties={avatar:{attribute:!1},userId:{attribute:!1},name:{attribute:!1},email:{attribute:!1},size:{type:Number}};static styles=[l,o`
       :host {
         display: inline-block;

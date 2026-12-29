@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as p,html as s,css as u,nothing as d,repeat as g}from"../lit.js";import{tokens as m,trimTextBox as k,visuallyHidden as b}from"./theme.js";import{stateChanged as w}from"./utils/state.js";import{T as c,subscribe as x,unsubscribe as v}from"./utils/i18n.js";import"./effwerk-icon.js";import"./effwerk-icon-button.js";import"./effwerk-confirm.js";class y extends p{static properties={label:{type:String},ariaLabel:{type:String,attribute:"aria-label"},emptyText:{type:String,attribute:"empty-text"},columns:{attribute:!1},items:{attribute:!1},cell:{attribute:!1},removeMessage:{attribute:!1}};static styles=[m,u`
       :host {
         display: block;

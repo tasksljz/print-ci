@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{source as r}from"../../../utils/i18n.js";const E=r("openapi"),n=Object.freeze({JOB:"JOB",PRINTER:"PRINTER",SYSTEM:"SYSTEM",ALERT:"ALERT"}),s=Object.freeze({JOB:()=>E("Job status"),PRINTER:()=>E("Printer status and changes"),SYSTEM:()=>E("Print service"),ALERT:()=>E("Alerts")}),T=Object.freeze({PENDING:"PENDING",DELIVERED:"DELIVERED",GIVEN_UP:"GIVEN_UP"}),I=Object.freeze({PENDING:()=>E("Waiting to be sent"),DELIVERED:()=>E("Delivered"),GIVEN_UP:()=>E("Given up")}),N=(t,e)=>Object.hasOwn(t,e??"")?t[e]():String(e??"");export{T as DELIVERY_STATE,I as DELIVERY_STATE_LABEL,n as WEBHOOK_EVENT,s as WEBHOOK_EVENT_LABEL,N as label};

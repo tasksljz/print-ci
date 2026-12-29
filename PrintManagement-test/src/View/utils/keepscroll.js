@@ -1,2 +1,2 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 function l(t){const o=n(t);if(!o)return;const e=o.scrollTop;requestAnimationFrame(()=>{o.isConnected&&o.scrollTop!==e&&(o.scrollTop=e)})}function n(t){for(let o=t;o;o=o.assignedSlot??o.parentNode??o.host){if(o.nodeType!==Node.ELEMENT_NODE)continue;const e=getComputedStyle(o).overflowY;if((e==="auto"||e==="scroll")&&o.scrollHeight>o.clientHeight)return o}return null}export{l as keepScroll};

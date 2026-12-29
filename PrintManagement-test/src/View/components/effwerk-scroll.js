@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as m,html as x,css as y}from"../lit.js";import{tokens as k}from"./theme.js";import{registerScrollLock as L,unregisterScrollLock as E}from"./utils/scrim.js";import{hasTabbable as A}from"./utils/focus.js";import{reducedMotion as S}from"./utils/motion.js";import"./effwerk-icon.js";class c extends m{static properties={axis:{type:String,reflect:!0},bars:{type:String,reflect:!0},scrimLock:{type:Boolean,attribute:"scrim-lock"},label:{type:String},off:{type:Boolean,reflect:!0},noFocus:{type:Boolean,attribute:"no-focus"},barSpace:{type:Boolean,attribute:"bar-space",reflect:!0},noNudge:{type:Boolean,attribute:"no-nudge",reflect:!0}};static styles=[k,y`
       /* 竖排 flex：外面给宿主 max-height / height（或者把它放进定高的容器里），
          .view 作为可收缩的 flex 项就被压到那个高度、自己滚起来（同 effwerk-page 的 .body）。

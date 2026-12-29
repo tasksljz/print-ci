@@ -1,4 +1,4 @@
-/*! © 2026 effwerk · build 45e170b528d4bb83 */
+/*! © 2026 effwerk · build 5398008ea3a671c9 */
 import{LitElement as g,css as w,html as n,keyed as u,nothing as h}from"../../../lit.js";import{tokens as $}from"../../../components/theme.js";import{stateChanged as p}from"../../../utils/state.js";import{Lifetime as k}from"../../../utils/lifetime.js";import{source as v,subscribe as P,unsubscribe as y}from"../../../utils/i18n.js";import*as d from"../../../service/api.js";import*as m from"./registryapi.js";import"./printers-printer-ipp.js";import"../../../components/effwerk-page.js";import"../../../components/effwerk-form.js";import"../../../components/effwerk-fieldset.js";import"../../../components/effwerk-input.js";import"../../../components/effwerk-select.js";const e=v("printers"),l=f=>f===""||f===null||f===void 0?null:Number.parseInt(String(f),10);class S extends g{static properties={server:{attribute:!1},printerName:{attribute:!1}};static styles=[$,w`
       :host {
         display: contents;
